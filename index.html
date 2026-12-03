@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ikki uyg'onish</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ilmiy, lekin jonli — muzey ko'rgazmasi kabi, har kim kirib qiziqadigan
+   IDEA: ikki shahar va ikki qo'lyozma yonma-yon qo'yilgan ko'rgazma zali
+   PICTURE: Filadelfiya va Buxoro panoramasi, o'rtasidagi tutqich bilan suriladi
+   COLOUR and TYPE: Buxoro koshinining lojuvard ko'ki + firuza, bosmaxona qizil siyohi aksent; Spectral + Manrope
+   LAYOUT: to'liq kenglikdagi bandlar, har bo'lim bitta interaktiv narsa atrofida */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1424);--ink:light-dark(#111a2e,#e9eef8);--mute:light-dark(#4a5670,#a9b4cc);
+--lap:light-dark(#1d3f8f,#7ea2f0);--lapd:light-dark(#16306e,#0a1a3c);--tq:light-dark(#0f8f8a,#3fc9c2);
+--tqs:light-dark(#e3f5f4,#10302f);--red:light-dark(#d9432a,#ff7a5c);--card:light-dark(#f4f6fb,#151f35);--line:light-dark(#d6dcea,#26324d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Spectral,Georgia,serif;line-height:1.08;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,54px)}h2{font-size:clamp(28px,3.6vw,42px)}h3{font-size:21px}
+p{max-width:68ch}
+a{color:var(--lap)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.lead{font-size:18px;color:var(--mute)}
+.note{font-size:13.5px;color:var(--mute)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn{min-height:44px;padding:10px 18px;border-radius:999px;border:1.5px solid var(--lap);background:transparent;color:var(--lap);font-weight:700}
+.btn.on,.btn:hover{background:var(--lap);color:var(--bg)}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;align-items:center;padding:8px max(5vw,16px);overflow-x:auto}
+nav b{font-family:Spectral,serif;font-size:19px;margin-right:10px;white-space:nowrap}
+nav a{flex:none;text-decoration:none;color:var(--ink);padding:10px 12px;border-radius:8px;font-size:14.5px}
+nav a:hover{background:var(--card)}
+/* hero */
+.hero{background:var(--lapd);color:#eef3ff;padding-bottom:0}
+.hero .lead{color:#c5d3f5}
+.hero h1{color:#fff}
+.split{position:relative;height:clamp(280px,42vw,460px);border-radius:18px 18px 0 0;overflow:hidden;margin-top:28px;user-select:none;touch-action:pan-y}
+.split svg{position:absolute;inset:0;width:100%;height:100%}
+.split .r{clip-path:inset(0 0 0 var(--x,50%))}
+.handle{position:absolute;top:0;bottom:0;left:var(--x,50%);width:4px;margin-left:-2px;background:#fff;cursor:ew-resize}
+.handle span{position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:#fff;color:var(--lapd);display:grid;place-items:center;font-weight:700;box-shadow:0 4px 16px #0006}
+.tag{position:absolute;bottom:14px;padding:6px 12px;border-radius:8px;background:#0009;color:#fff;font-size:14px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-top:22px}
+.facts div{border-left:3px solid var(--tq);padding:4px 0 4px 12px;color:#dbe5fb}
+.facts strong{display:block;color:#fff;font-family:Spectral,serif;font-size:20px}
+/* timeline */
+.tl{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);row-gap:10px;margin-top:24px}
+.tl .h{font-family:Spectral,serif;font-weight:700;font-size:20px;padding-bottom:8px;border-bottom:2px solid var(--line)}
+.tl .yr{text-align:center;font-weight:700;color:var(--mute);font-size:14px;padding-top:12px;white-space:nowrap}
+.ev{background:var(--card);border-radius:12px;padding:12px 14px;border-top:3px solid var(--c);cursor:pointer}
+.ev small{color:var(--mute);display:block}
+.ev.empty{background:none;border:0;cursor:default}
+.tf{--c:var(--red)}.tz{--c:var(--tq)}
+@media(max-width:600px){.tl{grid-template-columns:minmax(0,1fr)}.tl .yr{text-align:left}.tl .h:nth-child(2){display:none}.ev.empty{display:none}}
+/* ideas map */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.cmp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.cmp>div{border-radius:14px;padding:18px;background:var(--card);opacity:0;transform:translateY(12px);transition:.45s}
+.cmp>div.show{opacity:1;transform:none}
+.cmp .k{font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--mute)}
+.cmp .f{border-top:4px solid var(--red)}.cmp .z{border-top:4px solid var(--tq)}.cmp .s{border-top:4px solid var(--lap);background:var(--tqs)}
+@media(max-width:760px){.cmp{grid-template-columns:minmax(0,1fr)}}
+/* desk */
+.desk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.ms{background:var(--card);border-radius:16px;padding:20px}
+.ms ul{list-style:none;padding:0;margin:0}
+.ms li{padding:12px 0;border-bottom:1px dashed var(--line)}
+.ms li:last-child{border:0}
+.ms em{font-style:normal;color:var(--mute);font-size:14px;white-space:nowrap}
+.pill{display:inline-block;font-size:12.5px;padding:2px 9px;border-radius:999px;background:var(--tqs);color:var(--tq);font-weight:700;margin-left:6px}
+@media(max-width:760px){.desk{grid-template-columns:minmax(0,1fr)}}
+/* journey */
+.road{display:grid;gap:16px;counter-reset:st}
+.st{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:start}
+.dot{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-family:Spectral,serif;font-size:22px;font-weight:700;background:var(--card);border:2px solid var(--lap);color:var(--lap)}
+.st.done .dot{background:var(--tq);border-color:var(--tq);color:#fff}
+.sc{background:var(--card);border-radius:14px;padding:16px 18px}
+.media{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin:12px 0}
+.media div{border:1.5px dashed var(--line);border-radius:10px;padding:14px;font-size:14px;color:var(--mute);min-height:80px}
+.media b{display:block;color:var(--ink)}
+.bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin:6px 0 18px}
+.bar i{display:block;height:100%;background:var(--tq);width:0;transition:width .4s}
+/* quiz */
+.quiz{background:var(--lap);color:#fff;border-radius:18px;padding:clamp(20px,3vw,36px)}
+.quiz h3{font-size:clamp(22px,2.6vw,30px);color:#fff}
+.qa{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.qa button{min-height:48px;padding:10px 22px;border-radius:999px;border:2px solid #fff;background:transparent;color:#fff;font-weight:700}
+.qa button.ok{background:var(--tq);border-color:var(--tq)}.qa button.no{background:var(--red);border-color:var(--red)}
+.qx{min-height:3em;color:#dfe8ff}
+/* virtues */
+.vt{width:100%;border-collapse:collapse;font-size:14.5px}
+.vt th,.vt td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:center}
+.vt th:first-child,.vt td:first-child{text-align:left;white-space:nowrap}
+.vt input{width:22px;height:22px;accent-color:var(--tq)}
+/* ask */
+.ask{display:flex;gap:8px;flex-wrap:wrap}
+.ask input{flex:1 1 240px;min-height:48px;font:inherit;font-size:16px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.ans{margin-top:14px;background:var(--card);border-radius:14px;padding:16px;min-height:60px}
+/* teachers */
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.box{background:var(--card);border-radius:14px;padding:18px}
+.box ol,.box ul{padding-left:20px;margin:0}
+textarea{width:100%;min-height:90px;font:inherit;font-size:16px;padding:10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+/* maqola */
+.abs{background:var(--card);border-radius:16px;padding:6px 20px 8px;margin:18px 0 22px}
+.dsp details{background:var(--card);border-radius:14px;margin-bottom:12px;overflow:hidden}
+.dsp summary{cursor:pointer;list-style:none;padding:16px 20px;font-family:Spectral,serif;font-size:21px;font-weight:600;display:flex;gap:14px;align-items:center}
+.dsp summary::-webkit-details-marker{display:none}
+.dsp summary::after{content:"+";margin-left:auto;color:var(--red);font-size:24px;transition:transform .2s}
+.dsp details[open] summary::after{transform:rotate(45deg)}
+.dsp summary span{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--bg);font-size:17px}
+.dg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:0 20px 20px}
+.dg>div{background:var(--bg);border-radius:12px;padding:14px 16px;border-top:4px solid var(--tq)}
+.dg>div.z{border-top-color:var(--red)}
+.dg q{display:block;font-family:Spectral,serif;font-style:italic;font-size:19px;line-height:1.3}
+.dg small{display:block;color:var(--mute);margin:6px 0 8px}
+.dg p{margin:0;font-size:15px}
+.sum{background:var(--lapd);color:#eef3ff;border-radius:14px;padding:18px 20px;margin:18px 0}
+.src{margin:6px 0 10px}.src summary{cursor:pointer;font-weight:700;color:var(--lap)}
+.src ol{font-size:14.5px;padding-left:22px}.src li{margin-bottom:5px}
+@media(max-width:760px){.dg{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--lapd);color:#c5d3f5;font-size:14px}
+.scroll{overflow-x:auto}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap scroll">
+<b>Ikki uyg'onish</b>
+<a href="#vaqt">Vaqt chizig'i</a><a href="#goyalar">G'oyalar xaritasi</a><a href="#stol">Qo'lyozmalar</a><a href="#maqola">Maqola</a><a href="#yol">Ma'rifat yo'li</a><a href="#oyin">Kimniki?</a><a href="#fazilat">13 fazilat</a><a href="#savol">Savol bering</a><a href="#ustoz">O'qituvchilarga</a>
+</div></nav>
+
+<header class="band hero"><div class="wrap">
+<h1>Ikki uyg'onish — ikki qit'a</h1>
+<p class="lead">Benjamin Franklin va Abdurauf Fitrat asarlarida ma'rifatparvarlik va milliy uyg'onish g'oyalari. Ikki shahar, ikki asr, bir savol: <b>ma'rifat millatni qanday uyg'otadi?</b></p>
+<div class="split" id="split" style="--x:50%">
+<svg viewBox="0 0 1200 460" preserveAspectRatio="xMidYMid slice" aria-label="Filadelfiya, XVIII asr">
+<defs><linearGradient id="skyF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c79a"/><stop offset="1" stop-color="#fbe7cf"/></linearGradient>
+<g id="win"><rect width="18" height="26" rx="2" fill="#fff3d6"/><path d="M9 0v26M0 13h18" stroke="#7a3b26" stroke-width="2"/></g></defs>
+<rect width="1200" height="460" fill="url(#skyF)"/>
+<circle cx="260" cy="120" r="56" fill="#fff6e4"/>
+<path d="M0 330 Q300 300 600 320 T1200 315 V460 H0Z" fill="#c98d6b"/>
+<g transform="translate(330 150)"><rect x="70" y="-70" width="60" height="110" fill="#e9e2d4"/><path d="M70 -70 L100 -130 L130 -70Z" fill="#5f6b4e"/><rect x="92" y="-160" width="16" height="32" fill="#e9e2d4"/><rect x="0" y="40" width="200" height="150" fill="#a9452f"/><rect x="0" y="40" width="200" height="12" fill="#e9e2d4"/>
+<use href="#win" x="20" y="70"/><use href="#win" x="60" y="70"/><use href="#win" x="122" y="70"/><use href="#win" x="162" y="70"/><use href="#win" x="20" y="120"/><use href="#win" x="162" y="120"/><rect x="84" y="118" width="32" height="72" rx="14" fill="#5a2418"/><circle cx="100" cy="-20" r="14" fill="#fff" stroke="#5a2418" stroke-width="3"/></g>
+<g fill="#8f3a27"><rect x="40" y="230" width="150" height="110"/><rect x="580" y="240" width="140" height="100"/><rect x="760" y="220" width="120" height="120"/></g>
+<g><use href="#win" x="60" y="260"/><use href="#win" x="100" y="260"/><use href="#win" x="140" y="260"/><use href="#win" x="600" y="270"/><use href="#win" x="650" y="270"/><use href="#win" x="780" y="250"/><use href="#win" x="830" y="250"/></g>
+<path d="M620 120 l20 -10 l-8 22 l14 -4 l-26 34 l8 -24 l-14 4z" fill="#f4d23c"/>
+<path d="M700 110 l40 -30 M740 80 l-4 70" stroke="#333" stroke-width="2" fill="none"/><path d="M700 110 l16 -40 l36 22z" fill="#d9432a"/>
+<rect y="340" width="1200" height="120" fill="#6e3524"/>
+</svg>
+<svg class="r" viewBox="0 0 1200 460" preserveAspectRatio="xMidYMid slice" aria-label="Buxoro, XX asr boshi">
+<defs><linearGradient id="skyB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2a5c"/><stop offset="1" stop-color="#3a7fb8"/></linearGradient>
+<radialGradient id="dome" cx=".35" cy=".3"><stop offset="0" stop-color="#7fe3dc"/><stop offset="1" stop-color="#0c7d78"/></radialGradient></defs>
+<rect width="1200" height="460" fill="url(#skyB)"/>
+<g fill="#fff" opacity=".8"><circle cx="980" cy="70" r="2"/><circle cx="1050" cy="120" r="1.5"/><circle cx="900" cy="40" r="1.5"/><circle cx="1120" cy="60" r="2"/></g>
+<path d="M1040 90 a40 40 0 1 0 30 60 a32 32 0 1 1 -30 -60z" fill="#ffe7a3"/>
+<path d="M0 330 Q300 310 600 325 T1200 320 V460 H0Z" fill="#c9a46a"/>
+<g transform="translate(860 40)"><path d="M10 300 L22 30 L58 30 L70 300Z" fill="#d7b27a"/><g stroke="#a67c45" stroke-width="5"><path d="M18 90h44M16 140h48M14 200h52M12 250h56"/></g><rect x="14" y="10" width="52" height="28" rx="4" fill="#e6c48c"/><path d="M14 10 Q40 -18 66 10Z" fill="#d7b27a"/></g>
+<g><rect x="600" y="230" width="220" height="110" fill="#e0c08a"/><path d="M650 230 a60 60 0 0 1 120 0Z" fill="url(#dome)"/><rect x="680" y="270" width="60" height="70" rx="30" fill="#1d3f8f"/><path d="M610 250h200" stroke="#0f8f8a" stroke-width="6"/></g>
+<g><rect x="950" y="250" width="200" height="90" fill="#d9b67c"/><path d="M990 250 a50 50 0 0 1 100 0Z" fill="url(#dome)"/><rect x="1020" y="285" width="40" height="55" rx="20" fill="#1d3f8f"/></g>
+<g fill="#cfa56a"><rect x="430" y="270" width="150" height="70"/><rect x="1140" y="280" width="80" height="60"/></g>
+<rect y="340" width="1200" height="120" fill="#8a6537"/>
+</svg>
+<div class="handle" id="handle" role="slider" tabindex="0" aria-label="Shaharlar o'rtasidagi chegara" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span>⇆</span></div>
+<div class="tag" style="left:14px">Filadelfiya · XVIII asr</div><div class="tag" style="right:14px">Buxoro · XX asr boshi</div>
+</div>
+</div></header>
+<section class="band" style="background:var(--lapd);padding-top:0"><div class="wrap facts">
+<div><strong>1706–1790</strong>Benjamin Franklin: noshir, olim, diplomat, yozuvchi</div>
+<div><strong>1886–1938</strong>Abdurauf Fitrat: shoir, dramaturg, olim, jadid islohotchisi</div>
+<div><strong>Tipologik qiyos</strong>Bevosita ta'sir emas, o'xshash tarixiy bosqichda tug'ilgan o'xshash g'oyalar</div>
+</div></section>
+
+<section class="band" id="vaqt"><div class="wrap">
+<h2>Ikki ustunli vaqt chizig'i</h2>
+<p class="lead">Ikki hayot va asarlar bir-biri yonida. Har bir voqeani bossangiz, uning g'oyalar xaritasidagi o'rni ko'rsatiladi.</p>
+<div class="tl" id="tl"></div>
+</div></section>
+
+<section class="band" id="goyalar" style="background:var(--card)"><div class="wrap">
+<h2>G'oyalar xaritasi: o'xshash — farqli — sabab</h2>
+<p class="lead">Qiyos o'qini tanlang: ikki adib bir g'oyani qanday talqin qilgani va farqning tarixiy sababi ketma-ket ochiladi.</p>
+<div class="chips" id="chips"></div>
+<div class="cmp" id="cmp"></div>
+</div></section>
+
+<section class="band" id="stol"><div class="wrap">
+<h2>Raqamli "Ikki qo'lyozma" stoli</h2>
+<p class="lead">Asosiy asarlar va ulardagi niqob (persona) usuli. Niqob yorlig'i ikki adibning eng yaqin poetik nuqtasini ko'rsatadi.</p>
+<div class="desk">
+<div class="ms" style="border-top:4px solid var(--red)"><h3>Franklin</h3><ul id="msF"></ul></div>
+<div class="ms" style="border-top:4px solid var(--tq)"><h3>Fitrat</h3><ul id="msZ"></ul></div>
+</div>
+</div></section>
+
+<section class="band" id="maqola"><div class="wrap">
+<p class="note" style="margin:0 0 6px;color:var(--red);font-weight:700;letter-spacing:.06em">FITRAT TAVALLUDINING 140 YILLIGIGA</p>
+<h2>Despotik hokimiyat tanqidi: "Abulfayzxon" va Franklin pamfletlari</h2>
+<p class="lead">Fitratning "Abulfayzxon" tarixiy dramasi (1924) va Franklinning 1773-yilgi ikki siyosiy pamfleti tipologik qiyosda. Bu yerda bevosita ta'sir emas, zulmning turli shakllarida bir xil qonuniyatni ko'rgan ikki adib qiyoslanadi.</p>
+<div class="abs">
+<div class="chips" id="absl" role="tablist"><button class="btn on" data-l="uz">O'zbekcha</button><button class="btn" data-l="ru">Русский</button><button class="btn" data-l="en">English</button></div>
+<div data-l="uz"><p><b>Annotatsiya.</b> Maqolada Fitratning "Abulfayzxon" tarixiy dramasi va B.Franklinning 1773-yilgi siyosiy pamfletlarida despotik hokimiyat tanqidi tipologik qiyoslanadi. Hokimiyat qonuniyligi inqirozi, zo'ravonlik oqibati va parchalanish talqinidagi o'xshashlik va farqlar janr hamda tarixiy sharoit bilan izohlanadi.</p></div>
+<div data-l="ru" hidden><p><b>Аннотация.</b> В статье типологически сопоставляется критика деспотической власти в исторической драме Фитрата «Абульфайз-хан» и политических памфлетах Б.Франклина 1773 года. Сходства и различия в трактовке кризиса легитимности, последствий насилия и распада объясняются жанром и историческими условиями.</p></div>
+<div data-l="en" hidden><p><b>Abstract.</b> The article offers a typological comparison of the critique of despotic power in Fitrat's historical drama "Abulfayzkhan" and Benjamin Franklin's political pamphlets of 1773. Similarities and differences in treating the crisis of legitimacy, the consequences of violence and political fragmentation are explained by genre and historical context.</p></div>
+</div>
+<div class="dsp">
+<details open><summary><span>1</span>Hokimiyat qonuniyligining inqirozi</summary><div class="dg">
+<div class="f"><q>Xon hazrat! Dunyoda har kim o'z kuchiga qarabgina o'run tutadir</q><small>Fitrat, "Abulfayzxon" [5; 205]</small><p>Qonuniylik sulolaviy va diniy: xon nomigagina xon, qozi esa kuch egasiga fatvo beradi.</p></div>
+<div class="z"><q>a great Empire, like a great Cake, is most easily diminished at the Edges</q><small>Franklin, "Rules…" [8]</small><p>Qonuniylik huquqqa tayanadi: fuqarolik huquqlari, sud mustaqilligi, vakillik.</p></div></div></details>
+<details><summary><span>2</span>Zo'ravonlikning axloqiy bahosi</summary><div class="dg">
+<div class="f"><q>Podshohliq qon bilan sug'orilaturgan bir og'ochdir</q><small>Fitrat, "Abulfayzxon" [5; 183]</small><p>Fojia orqali: zo'ravonlik zanjiri tuzumning o'zini yeb bitiradi.</p></div>
+<div class="z"><q>Such is our Pleasure</q><small>Franklin, "An Edict…" [7]</small><p>Satira orqali: qonun o'rnida hukmdorning xohishi turadi.</p></div></div></details>
+<details><summary><span>3</span>Ichki parchalanish va tashqi kuch</summary><div class="dg">
+<div class="f"><q>Har o'lkani urushub olmoq siyosat emas. Urush choralarning eng so'nggisidir</q><small>Nodirshoh tilidan [5; 198]</small><p>Saroydagi bo'linish yurtni begona hukmdorga topshiradi.</p></div>
+<div class="z"><q>Opposition to your Edicts is Treason</q><small>Franklin, "Rules…" [9]</small><p>Imperiya parchalanishni o'zi tezlashtiradi; mustamlakalar uchun bu mustaqillik istiqboli.</p></div></div></details>
+<details><summary><span>4</span>Niqob: umumiy badiiy vosita</summary><div class="dg">
+<div class="f"><q>O'tmish va begona yurt voqeasi</q><small>Tarixiy niqob</small><p>XVIII asr Buxorosi orqali zamondoshlarga saboq aytiladi.</p></div>
+<div class="z"><q>a modern Simpleton</q><small>Soxta muallif niqobi</small><p>O'quvchi o'z hukumatini begona hukmdor qiyofasida ko'radi.</p></div></div></details>
+</div>
+<div class="sum"><b>Xulosa.</b> Ikki adib ham despotik tuzum tashqi zarbadan emas, ichki tanazzuldan yemirilishini ko'rsatadi. Fitrat milliy davlatchilik tanazzulga yuz tutgan davrda, Franklin yangi davlat tug'ilishi arafasida yozgan. Umumiy xulosa: adolatsiz kuch oxir-oqibat o'zini o'zi yo'q qiladi.</div>
+<details class="src"><summary>Maqolada foydalanilgan manbalar</summary><ol>
+<li>O'zR Prezidentining 2024-yil 19-iyuldagi PQ-270-son qarori. — <a href="https://lex.uz/docs/7027939" target="_blank" rel="noopener">lex.uz</a></li>
+<li>Davurboyeva N.A. Fitrat dramalarida milliy ozodlik g'oyasining talqini: filol. fan. nomz. … diss. — T., 1999.</li>
+<li>Declaration of Independence: A Transcription, 4 July 1776. — <a href="https://www.archives.gov/founding-docs/declaration-transcript" target="_blank" rel="noopener">National Archives</a></li>
+<li>Komilova B. Historical Truth and the Semantics of the Literary Text in Fitrat's Drama "Abulfayzxon" // IJLLS. — 2026. — Vol. 5, № 11. — P. 55–59.</li>
+<li>Fitrat A. Tanlangan asarlar. I jild. — T.: Ma'naviyat, 2000. — 256 b.</li>
+<li>Fitrat A. Tanlangan asarlar: Darslik va o'quv qo'llanmalari, ilmiy maqola va tadqiqotlar. — T.: Ma'naviyat, 2009. — 336 b.</li>
+<li>Franklin B. An Edict by the King of Prussia, 22 September 1773. — <a href="https://founders.archives.gov/documents/Franklin/01-20-02-0223" target="_blank" rel="noopener">Founders Online</a></li>
+<li>Franklin B. Rules by Which a Great Empire May Be Reduced to a Small One. — <a href="https://anthology.lib.virginia.edu/work/Franklin/franklin-rules" target="_blank" rel="noopener">University of Virginia</a></li>
+<li>Franklin B. Rules…, 11 September 1773. — <a href="https://founders.archives.gov/documents/Franklin/01-20-02-0213" target="_blank" rel="noopener">Founders Online</a></li>
+<li>Franklin B. To William Franklin, 6 October 1773. — <a href="https://founders.archives.gov/documents/Franklin/01-20-02-0230" target="_blank" rel="noopener">Founders Online</a></li>
+<li>Montesquieu Ch. The Spirit of Laws. — London, 1758. — <a href="https://en.wikisource.org/wiki/The_Spirit_of_Laws_(1758)/Book_II" target="_blank" rel="noopener">Wikisource</a></li>
+<li>Naimov N. Buxoro jadidlari. — T.: Fan, 2000.</li>
+<li>Qosimov B. Abdurauf Fitrat (1886–1938). — <a href="https://ziyouz.uz/ilm-va-fan/adabiyot/milliy-uygonish/begali-qosimov-abdurauf-fitrat-1886-1938/" target="_blank" rel="noopener">Ziyouz.uz</a></li>
+<li>Xudoyberdiyev J.L. Amerika ma'rifatchilik davri va o'zbek jadid adabiyotida adabiy-siyosiy masalalar talqini: PhD diss. avtoref. — T.: O'zDJTU, 2025.</li>
+</ol></details>
+<p class="note">Muallif: Ilyasova Nadira Dosmurat qizi, O'zbekiston davlat jahon tillari universiteti mustaqil tadqiqotchisi.</p>
+</div></section>
+
+<section class="band" id="yol" style="background:var(--card)"><div class="wrap">
+<h2>Ma'rifat yo'li: dissertatsiya bekatlari</h2>
+<p class="lead">Har bir bob bitta bekat: 60 soniyalik video, qisqa slaydlar, asosiy xulosa va bitta savol. Bekatni o'tganingizni belgilang.</p>
+<div class="bar"><i id="prog"></i></div>
+<div class="road" id="road"></div>
+<p class="note">Bob va paragraf nomlari dissertatsiya rejasi kelgach aniq matn bilan almashtiriladi.</p>
+</div></section>
+
+<section class="band" id="oyin"><div class="wrap">
+<div class="quiz">
+<p style="margin:0;color:#c5d3f5">Kimniki? · <span id="qn"></span></p>
+<h3 id="qq"></h3>
+<div class="qa"><button data-a="F">Franklin</button><button data-a="Z">Fitrat</button></div>
+<div class="qx" id="qx" aria-live="polite"></div>
+<button class="btn" id="qnext" style="border-color:#fff;color:#fff">Keyingi savol</button>
+<span id="qs" style="margin-left:12px"></span>
+</div>
+</div></section>
+
+<section class="band" id="fazilat" style="background:var(--tqs)"><div class="wrap">
+<h2>O'zingni sinab ko'r: 13 fazilat haftasi</h2>
+<p class="lead">Franklin "Avtobiografiya"sida fazilatlarni jadval asosida, haftama-hafta mashq qilganini tasvirlaydi. Shu usulni 7 kun sinab ko'ring: har kuni fazilatga amal qilgan bo'lsangiz, katakchani belgilang.</p>
+<div class="scroll"><table class="vt" id="vt"></table></div>
+<p class="note">Fazilat nomlarining o'zbekcha tarjimasi tadqiqotchiniki. Belgilar faqat sizning brauzeringizda saqlanadi.</p>
+</div></section>
+
+<section class="band" id="savol"><div class="wrap">
+<h2>Savol bering</h2>
+<p class="lead">Ikki adib, asarlar yoki qiyos haqida so'rang. Javoblar faqat shu sayt materiallaridan olinadi.</p>
+<form class="ask" id="askf"><input id="askq" placeholder="Masalan: Munozara, niqob, ta'lim islohoti, Abulfayzxon" aria-label="Savolingiz"><button class="btn on">So'rash</button></form>
+<div class="ans" id="ans">Kalit so'z kiriting: javob shu yerda chiqadi.</div>
+<p class="note">Keyingi bosqichda bu bo'limga dissertatsiya matniga tayanadigan AI yordamchi ulanadi.</p>
+</div></section>
+
+<section class="band" id="ustoz" style="background:var(--card)"><div class="wrap">
+<h2>O'qituvchilar va tadqiqotchilar burchagi</h2>
+<div class="grid3">
+<div class="box"><h3>Dars ishlanmasi: "Niqob ortidagi ma'rifatparvar"</h3><ol>
+<li>Kirish (5 daq.): ikki shahar panoramasi bilan savol qo'yish.</li>
+<li>Matn bilan ishlash (15 daq.): Poor Richard va "Hind sayyohi" niqoblarini taqqoslash.</li>
+<li>Guruh ishi (15 daq.): "O'xshash — farqli — sabab" jadvalini to'ldirish.</li>
+<li>Yakun (10 daq.): "Kimniki?" o'yini va xulosa.</li></ol></div>
+<div class="box"><h3>Asosiy adabiyotlar</h3><ul id="refs"></ul></div>
+<div class="box"><h3>Fikr-mulohaza</h3><p class="note" style="margin-top:0">Saytdan darsda yoki ishda foydalangan bo'lsangiz, yozib qoldiring.</p>
+<form id="fb"><textarea id="fbt" aria-label="Fikringiz"></textarea><button class="btn on" style="margin-top:8px">Saqlash</button></form>
+<p class="note" id="fbm">Hozircha javob shu brauzerda saqlanadi. Javoblarni yig'ish uchun keyinroq forma havolasi qo'shiladi.</p></div>
+</div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<p style="margin:0">"Ikki uyg'onish — ikki qit'a" · 10.00.06 – Qiyosiy adabiyotshunoslik, chog'ishtirma tilshunoslik va tarjimashunoslik ixtisosligi bo'yicha tadqiqotning amaliy platformasi.</p>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* split slider */
+const sp=$('#split'),hd=$('#handle');
+const setX=p=>{p=Math.max(4,Math.min(96,p));sp.style.setProperty('--x',p+'%');hd.setAttribute('aria-valuenow',Math.round(p))};
+let drag=false;
+const mv=e=>{if(!drag)return;const r=sp.getBoundingClientRect();setX((e.clientX-r.left)/r.width*100)};
+sp.addEventListener('pointerdown',e=>{drag=true;sp.setPointerCapture(e.pointerId);mv(e)});
+sp.addEventListener('pointermove',mv);sp.addEventListener('pointerup',()=>drag=false);
+hd.addEventListener('keydown',e=>{const v=+hd.getAttribute('aria-valuenow');if(e.key==='ArrowLeft')setX(v-5);if(e.key==='ArrowRight')setX(v+5)});
+
+/* ideas (qiyos o'qlari) */
+const axes=[
+{n:"Shaxs kamoloti",f:"\"Avtobiografiya\" va 13 fazilat: inson o'zini mehnat, tartib va mashq orqali yaratadi.",z:"\"Rahbari najot\" va \"Oila\": axloq va ma'rifat orqali shaxs va millat najoti.",s:"Protestant etikasi va pragmatizm — islomiy axloq va ma'naviy najot g'oyasi."},
+{n:"Ta'lim islohoti",f:"Yoshlar ta'limi haqidagi taklif (1749), obuna kutubxonasi (1731), Junto klubi.",z:"\"Munozara\" (1909): yangi usul maktablarini himoya qiluvchi bahs.",s:"Fuqarolik jamiyati tashabbusi — amirlik va mustamlaka to'siqlari ostidagi islohot."},
+{n:"Niqob poetikasi",f:"Silence Dogood, Poor Richard, Ota Avraam niqoblari.",z:"Buxorolik mudarris va yevropalik, hind sayyohi niqoblari.",s:"Satirik-xalqona niqob — o'z jamiyatiga \"begona ko'z\" bilan qarash."},
+{n:"Satira va tanqid",f:"Polly Baker nutqi, imperiyaga qarshi satira (1773).",z:"\"Qiyomat\" hikoyasi, \"Hind sayyohi bayonoti\".",s:"Ma'rifat davri ratsionalizmi — jadid islohotchiligi."},
+{n:"Milliy o'zlik",f:"Britaniya mustamlaka siyosatiga satira; amerika o'zligining shakllanishi.",z:"Vatan obrazi she'riyatda; \"Abulfayzxon\" dramasida hokimiyat inqirozi.",s:"G'alaba bilan tugagan inqilob — fojiali yakun topgan uyg'onish."},
+{n:"Matbuot va ma'rifat",f:"The Pennsylvania Gazette (1729-yildan), Poor Richard almanaxi.",z:"Jadid matbuoti va noshirlik faoliyati.",s:"Bozorga asoslangan noshirlik — senzura sharoitidagi matbuot."}];
+let cur=0;
+const showAx=i=>{cur=i;
+$('#chips').innerHTML=axes.map((a,j)=>`<button class="btn${j===i?' on':''}" data-i="${j}">${esc(a.n)}</button>`).join('');
+const a=axes[i];
+$('#cmp').innerHTML=`<div class="f"><div class="k">1 · Franklin</div><p>${esc(a.f)}</p></div><div class="z"><div class="k">2 · Fitrat</div><p>${esc(a.z)}</p></div><div class="s"><div class="k">3 · Farq sababi</div><p>${esc(a.s)}</p></div>`;
+[...$('#cmp').children].forEach((d,j)=>setTimeout(()=>d.classList.add('show'),120+j*260));};
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showAx(+b.dataset.i)});
+showAx(0);
+
+/* timeline */
+const ev=[
+[1706,"F","Bostonda tug'ildi",0],[1722,"F","Silence Dogood maktublari","Niqob poetikasi"],[1727,"F","Junto klubi","Ta'lim islohoti"],[1729,"F","The Pennsylvania Gazette noshiri","Matbuot va ma'rifat"],
+[1731,"F","Filadelfiya obuna kutubxonasi","Ta'lim islohoti"],[1732,"F","Poor Richard's Almanack","Niqob poetikasi"],[1749,"F","Yoshlar ta'limi haqida taklif","Ta'lim islohoti"],
+[1758,"F","The Way to Wealth","Shaxs kamoloti"],[1771,"F","\"Avtobiografiya\" yozila boshlandi","Shaxs kamoloti"],[1773,"F","Imperiyaga qarshi satira","Satira va tanqid"],
+[1776,"F","Mustaqillik deklaratsiyasini imzoladi","Milliy o'zlik"],[1790,"F","Filadelfiyada vafot etdi",0],
+[1886,"Z","Buxoroda tug'ildi",0],[1909,"Z","\"Munozara\", Istanbul","Ta'lim islohoti"],[1912,"Z","\"Bayonoti sayyohi hindi\"","Niqob poetikasi"],
+[1918,"Z","\"Chig'atoy gurungi\" jamiyati","Milliy o'zlik"],[1923,"Z","\"Qiyomat\" hikoyasi","Satira va tanqid"],[1924,"Z","\"Abulfayzxon\" dramasi","Milliy o'zlik"],
+[1926,"Z","\"Adabiyot qoidalari\"","Ta'lim islohoti"],[1938,"Z","Qatag'on qurboni bo'ldi",0]];
+const F=ev.filter(e=>e[1]==="F"),Z=ev.filter(e=>e[1]==="Z"),n=Math.max(F.length,Z.length);
+const cell=(e,c)=>e?`<div class="ev ${c}" ${e[3]?`data-ax="${esc(e[3])}" tabindex="0"`:''}><b>${esc(e[2])}</b>${e[3]?`<small>${esc(e[3])} →</small>`:''}</div>`:`<div class="ev empty"></div>`;
+let h=`<div class="h">Benjamin Franklin</div><div class="h"></div><div class="h">Abdurauf Fitrat</div>`;
+for(let i=0;i<n;i++){const a=F[i],b=Z[i];h+=cell(a,'tf')+`<div class="yr">${a?a[0]:''}${a&&b?' · ':''}${b?b[0]:''}</div>`+cell(b,'tz')}
+$('#tl').innerHTML=h;
+const goAx=t=>{const ax=t.closest('[data-ax]');if(!ax)return;showAx(axes.findIndex(a=>a.n===ax.dataset.ax));$('#goyalar').scrollIntoView()};
+$('#tl').addEventListener('click',e=>goAx(e.target));
+$('#tl').addEventListener('keydown',e=>{if(e.key==='Enter')goAx(e.target)});
+
+/* manuscripts */
+const wf=[["Silence Dogood maktublari","1722","niqob"],["Poor Richard's Almanack","1732–1758","niqob"],["The Way to Wealth","1758","niqob"],["The Speech of Polly Baker","1747","satira"],["Rules by Which a Great Empire May Be Reduced to a Small One","1773","satira"],["Autobiography","1771–1790","shaxs"]];
+const wz=[["Munozara","1909","niqob"],["Bayonoti sayyohi hindi","1912","niqob"],["Rahbari najot","ma'rifiy risola","shaxs"],["Qiyomat","1923","satira"],["Abulfayzxon","1924","drama"],["Adabiyot qoidalari","1926","ilmiy"]];
+const li=w=>`<li><b>${esc(w[0])}</b> <em>${esc(w[1])}</em>${w[2]==='niqob'?'<span class="pill">niqob</span>':''}</li>`;
+$('#msF').innerHTML=wf.map(li).join('');$('#msZ').innerHTML=wz.map(li).join('');
+
+/* journey */
+const st=[["Kirish","Mavzuning dolzarbligi, maqsad va vazifalar, ilmiy yangilik"],["1-bob","Ma'rifatparvarlik va milliy uyg'onish: nazariy-metodologik asoslar"],["2-bob","Franklin va Fitrat asarlarida ma'rifat g'oyasining badiiy talqini"],["3-bob","Niqob, satira va didaktika: poetik vositalar qiyosi"],["Xulosa","Asosiy natijalar va amaliy tavsiyalar"]];
+let done=store.get('bekat',[]);
+const drawRoad=()=>{$('#road').innerHTML=st.map((s,i)=>`<div class="st${done.includes(i)?' done':''}"><div class="dot">${i+1}</div><div class="sc"><h3>${esc(s[0])}: ${esc(s[1])}</h3>
+<div class="media"><div><b>▶ Video</b>60 soniyalik rolik joyi</div><div><b>Slaydlar</b>5–7 slaydlik taqdimot joyi</div><div><b>Asosiy xulosa</b>Bobning bir jumlalik natijasi</div></div>
+<button class="btn${done.includes(i)?' on':''}" data-i="${i}">${done.includes(i)?"O'tildi ✓":"Bekatni o'tdim"}</button></div></div>`).join('');
+$('#prog').style.width=done.length/st.length*100+'%'};
+$('#road').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;done=done.includes(i)?done.filter(x=>x!==i):[...done,i];store.set('bekat',done);drawRoad()});
+drawRoad();
+
+/* quiz */
+const qs=[["16 yoshida beva ayol niqobi ostida satirik maktublar yozgan.","F","Silence Dogood maktublari, 1722-yil."],
+["Buxorolik mudarris va yevropalik o'rtasida yangi usul maktablari haqida bahs yozgan.","Z","\"Munozara\", Istanbul, 1909-yil."],
+["O'z jamiyatini chet ellik sayyoh ko'zi bilan tanqid qilgan.","Z","\"Bayonoti sayyohi hindi\", 1912-yil."],
+["Almanaxda maqol va hikmatlar orqali mehnatsevarlik va tejamkorlikni targ'ib qilgan.","F","Poor Richard's Almanack."],
+["Hokimiyat inqirozi va xiyonatni tarixiy dramada fojiaviy tasvirlagan.","Z","\"Abulfayzxon\", 1924-yil."],
+["Fazilatlarni jadval asosida haftama-hafta mashq qilganini yozgan.","F","\"Avtobiografiya\"ning 2-qismi."],
+["\"Chig'atoy gurungi\" adabiy-ilmiy jamiyatini tuzgan.","Z","Toshkent, 1918-yil."],
+["Obunaga asoslangan kutubxona tashkil qilgan.","F","Library Company of Philadelphia, 1731-yil."]];
+let qi=0,sc=0,ans=false;
+const showQ=()=>{ans=false;$('#qn').textContent=`${qi+1} / ${qs.length}`;$('#qq').textContent=qs[qi][0];$('#qx').textContent='';document.querySelectorAll('.qa button').forEach(b=>b.className='');$('#qs').textContent=`Ball: ${sc}`};
+document.querySelector('.qa').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||ans)return;ans=true;const ok=b.dataset.a===qs[qi][1];if(ok)sc++;b.className=ok?'ok':'no';
+$('#qx').textContent=(ok?"To'g'ri! ":"Aslida "+(qs[qi][1]==='F'?'Franklin':'Fitrat')+". ")+qs[qi][2];$('#qs').textContent=`Ball: ${sc}`});
+$('#qnext').addEventListener('click',()=>{qi=(qi+1)%qs.length;if(qi===0)sc=0;showQ()});
+showQ();
+
+/* virtues */
+const vs=["Mo'tadillik","Sukut","Tartib","Qat'iyat","Tejamkorlik","Mehnatsevarlik","Samimiyat","Adolat","Me'yor","Pokizalik","Xotirjamlik","Iffat","Kamtarlik"];
+let vk=store.get('fazilat',{});
+$('#vt').innerHTML=`<tr><th>Fazilat</th>${[1,2,3,4,5,6,7].map(d=>`<th>${d}-kun</th>`).join('')}</tr>`+vs.map((v,i)=>`<tr><td>${esc(v)}</td>${[0,1,2,3,4,5,6].map(d=>`<td><input type="checkbox" aria-label="${esc(v)}, ${d+1}-kun" data-k="${i}-${d}" ${vk[i+'-'+d]?'checked':''}></td>`).join('')}</tr>`).join('');
+$('#vt').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;vk[k]=e.target.checked;store.set('fazilat',vk)});
+
+/* ask (local knowledge) */
+const kb=[...axes.map(a=>({k:a.n,t:`${a.n}. Franklin: ${a.f} Fitrat: ${a.z} Farq sababi: ${a.s}`})),
+{k:"franklin tarjimai hol",t:"Benjamin Franklin 1706-yilda Bostonda tug'ilgan, 1790-yilda Filadelfiyada vafot etgan. Noshir, jurnalist, olim, diplomat; Mustaqillik deklaratsiyasi (1776) va AQSH Konstitutsiyasini (1787) imzolaganlardan biri."},
+{k:"fitrat tarjimai hol",t:"Abdurauf Fitrat 1886-yilda Buxoroda tug'ilgan. 1909–1913-yillarda Istanbulda tahsil olgan. 1918-yilda \"Chig'atoy gurungi\" jamiyatini tuzgan. 1938-yilda qatag'on qurboni bo'lgan."},
+{k:"munozara",t:"\"Munozara\" (Istanbul, 1909) — buxorolik mudarris va yevropalik o'rtasidagi yangi usul maktablari haqidagi bahs. G'oya ikki dunyoqarash to'qnashuvi orqali isbotlanadi."},
+{k:"abulfayzxon drama",t:"\"Abulfayzxon\" (1924) — tarixiy drama: hokimiyat inqirozi, zulm va xiyonatning fojiaviy tasviri; o'tmish orqali zamonani tanqid."},
+{k:"avtobiografiya fazilat",t:"Franklinning \"Avtobiografiya\"si 1771–1790-yillarda to'rt qismda yozilgan va tugallanmagan. 2-qismda 13 fazilatni jadval asosida mashq qilish tasvirlanadi."},
+{k:"tipologik qiyos metod kontakt ta'sir",t:"Franklin va Fitrat o'rtasida bevosita aloqa hujjatlashtirilmagan. Shuning uchun asosiy usul — tarixiy-tipologik qiyos: turli davrlarda o'xshash ijtimoiy-madaniy bosqichda o'xshash g'oyaviy-badiiy hodisalar paydo bo'ladi (Jirmunskiy konsepsiyasi)."},
+{k:"jadid jadidchilik ma'rifatparvarlik atama",t:"\"Ma'rifatparvarlik\" Franklinga nisbatan Yevropa-Amerika Ma'rifat davrini, Fitratga nisbatan jadid ma'rifatparvarligini anglatadi. Ikkisi bir xil ma'noda emas va bu farq tadqiqotda izohlanadi."}];
+$('#askf').addEventListener('submit',e=>{e.preventDefault();const q=$('#askq').value.toLowerCase().trim();const ws=q.split(/\s+/).filter(w=>w.length>2);
+const hits=kb.map(x=>({x,s:ws.filter(w=>(x.k+' '+x.t).toLowerCase().includes(w.slice(0,Math.max(4,w.length-2)))).length})).filter(h=>h.s).sort((a,b)=>b.s-a.s).slice(0,2);
+$('#ans').innerHTML=hits.length?hits.map(h=>`<p style="margin:0 0 10px">${esc(h.x.t)}</p>`).join(''):"Bu savolga hozircha material yo'q. Boshqa kalit so'z bilan urinib ko'ring: niqob, satira, ta'lim, Munozara, fazilat."});
+
+/* refs */
+const refs=["Жирмунский В.М. Сравнительное литературоведение: Восток и Запад. – Л.: Наука, 1979.","Isaacson W. Benjamin Franklin: An American Life. – New York: Simon & Schuster, 2003.","Khalid A. The Politics of Muslim Cultural Reform: Jadidism in Central Asia. – Berkeley: University of California Press, 1998.","Allworth E. Evading Reality: The Devices of 'Abdalrauf Fitrat. – Leiden: Brill, 2002.","Qosimov B. Milliy uyg'onish: jasorat, ma'rifat, fidoyilik. – T.: Ma'naviyat, 2002.","Rizayev Sh. Jadid dramasi. – T.: Sharq, 1997."];
+$('#refs').innerHTML=refs.map(r=>`<li style="margin-bottom:6px">${esc(r)}</li>`).join('');
+
+/* maqola: annotatsiya tillari */
+$('#absl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#absl button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.abs>div[data-l]').forEach(d=>d.hidden=d.dataset.l!==b.dataset.l)});
+
+/* feedback */
+$('#fbt').value=store.get('fikr','');
+$('#fb').addEventListener('submit',e=>{e.preventDefault();store.set('fikr',$('#fbt').value);$('#fbm').textContent="Saqlandi. Rahmat!"});
+}
+</script>
+</body>
+</html>
