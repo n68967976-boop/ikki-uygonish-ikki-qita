@@ -11,11 +11,11 @@ export async function POST(request) {
   let code = '';
   try { code = String((await request.json()).kod || '').replace(/\D/g, ''); } catch { /* bo'sh */ }
   const p = await verify(readCookie(request.headers.get('cookie'), PENDING));
-  if (!p) return json({ xato: 'Kodning muddati tugagan. Yangi kod soʻrang.' }, 400);
+  if (!p) return json({ xato: 'Kodning muddati tugagan. Yangi kod sörang.' }, 400);
   if (code.length !== 6 || (await hmac(`kod:${p.e}:${code}`)) !== p.h) {
     // Kichik kechikish: kodni ketma-ket taxmin qilishni sekinlashtiradi
     await new Promise((r) => setTimeout(r, 800));
-    return json({ xato: 'Kod notoʻgʻri. Pochtadagi xatni tekshiring.' }, 400);
+    return json({ xato: 'Kod notöğri. Poçtadagi xatni tekşiring.' }, 400);
   }
   const session = await sign({ e: p.e, x: Date.now() + SESSION_DAYS * 86400_000 });
   console.log('kirdi:', p.e);

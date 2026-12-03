@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kirish — Ikki uyğoniş, ikki qit'a</title>
+<title>Kiriş — Ikki uyğoniş, ikki qit'a</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,29 +43,29 @@ button:disabled{opacity:.6;cursor:wait}
   <h1>Ikki uyğoniş, <em>ikki qit'a</em></h1>
 
   <form id="f1">
-    <p>Saytga kirish uchun elektron pochtangizni yozing (Gmail, Mail.ru yoki boshqa). Pochtangizga 6 xonali kod keladi.</p>
-    <label for="email">Elektron pochta</label>
+    <p>Saytga kiriş uçun elektron poçtangizni yozing (Gmail, Mail.ru yoki boşqa). Poçtangizga 6 xonali kod keladi.</p>
+    <label for="email">Elektron poçta</label>
     <input id="email" type="email" autocomplete="email" inputmode="email" required placeholder="ism@gmail.com">
-    <button id="b1">Kod yuborish</button>
+    <button id="b1">Kod yuboriş</button>
   </form>
 
   <form id="f2" hidden>
     <p id="sent"></p>
-    <label for="kod">Pochtaga kelgan kod</label>
+    <label for="kod">Poçtaga kelgan kod</label>
     <input id="kod" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required placeholder="······">
-    <button id="b2">Kirish</button>
-    <button type="button" class="link" id="back">Boshqa manzil yoki yangi kod</button>
+    <button id="b2">Kiriş</button>
+    <button type="button" class="link" id="back">Boşqa manzil yoki yangi kod</button>
   </form>
 
   <p class="msg" id="msg" aria-live="polite"></p>
-  <p class="note">Sayt dissertatsiya qoralamalarini oʻz ichiga oladi, shuning uchun faqat pochta orqali tasdiqlangan foydalanuvchilarga ochiq. Kirganingizdan soʻng brauzeringiz sizni 30 kun eslab qoladi. Xat kelmasa, «Spam» jildini tekshiring.</p>
+  <p class="note">Sayt dissertatsiya qoralamalarini öz içiga oladi, şuning uçun faqat poçta orqali tasdiqlangan foydalanuvçilarga oçiq. Kirganingizdan söng brauzeringiz sizni 30 kun eslab qoladi. Xat kelmasa, «Spam» jildini tekşiring.</p>
 </div></main>
 <script>
 const $=s=>document.querySelector(s), msg=(t,err)=>{$('#msg').textContent=t||'';$('#msg').className='msg'+(err?' err':'')};
 async function post(url,data){
   const r=await fetch(url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(data),credentials:'same-origin'});
   let j={};try{j=await r.json()}catch(e){}
-  if(!r.ok)throw new Error(j.xato||'Xatolik yuz berdi. Qayta urinib koʻring.');
+  if(!r.ok)throw new Error(j.xato||'Xatolik yuz berdi. Qayta urinib köring.');
   return j;
 }
 $('#f1').addEventListener('submit',async e=>{
@@ -75,8 +75,8 @@ $('#f1').addEventListener('submit',async e=>{
   catch(err){msg(err.message,true)}finally{$('#b1').disabled=false}
 });
 $('#f2').addEventListener('submit',async e=>{
-  e.preventDefault();$('#b2').disabled=true;msg('Tekshirilmoqda…');
-  try{await post('/api/tasdiq',{kod:$('#kod').value});msg('Xush kelibsiz!');location.replace('/');}
+  e.preventDefault();$('#b2').disabled=true;msg('Tekşirilmoqda…');
+  try{await post('/api/tasdiq',{kod:$('#kod').value});msg('Xuş kelibsiz!');location.replace('/');}
   catch(err){msg(err.message,true);$('#b2').disabled=false}
 });
 $('#kod').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,6)});
