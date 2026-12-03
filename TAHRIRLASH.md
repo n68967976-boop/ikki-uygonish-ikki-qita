@@ -77,3 +77,23 @@ Oxiridagi `0` o'rniga g'oyalar xaritasidagi o'q nomini yozsangiz, masalan `"Ta'l
 2. Matn ichida qo'shtirnoq kerak bo'lsa, oldiga teskari chiziq qo'ying: `\"Munozara\"`.
 3. Qator oxiridagi vergul `,` va qavslar `[ ]` `{ }` o'chib ketmasin.
 4. Agar saytning bir bo'limi bo'sh chiqsa, qavs yoki vergul tushib qolgan bo'ladi. GitHub'da faylning **History** bo'limidan oldingi versiyaga qaytish mumkin yoki Claude'ga "saytni tekshir" deb yozing.
+
+---
+
+## Saytga kirish (pochta kodi bilan)
+
+Sayt faqat elektron pochtasini tasdiqlagan foydalanuvchilarga ochiq: `/kirish` sahifasida pochta yoziladi, unga 6 xonali kod keladi, kod bilan kiriladi (brauzer 30 kun eslab qoladi). Shu sababli qoralama matnlarini qidiruv tizimlari va antiplagiat dasturlari ko'rmaydi.
+
+| Fayl | Vazifasi |
+|---|---|
+| `middleware.js` | Kirmagan foydalanuvchini `/kirish` sahifasiga yo'naltiradi |
+| `kirish.html` | Kirish sahifasi |
+| `api/kod.js`, `api/tasdiq.js`, `api/chiqish.js` | Kod yuborish, tekshirish, chiqish |
+
+Vercel → Project → Settings → Environment Variables dagi sozlamalar:
+- `AUTH_SECRET` — o'rnatilgan, tegmang.
+- `SMTP_USER` — kod yuboriladigan Gmail manzili.
+- `SMTP_PASS` — shu Gmail'ning **ilova paroli** (App password, 16 belgi), oddiy parol emas.
+- (ixtiyoriy) `SMTP_HOST`, `SMTP_PORT` — Gmail bo'lmasa (masalan, Mail.ru: `smtp.mail.ru`, `465`).
+
+Kim kirganini Vercel → Logs bo'limida "kirdi:" yozuvi bo'yicha ko'rish mumkin.
