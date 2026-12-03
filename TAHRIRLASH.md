@@ -5,6 +5,8 @@
 
 GitHub'da faylni o'zgartirsangiz, sayt taxminan 1 daqiqada **o'zi yangilanadi**.
 
+**Yozuv:** saytdagi matnlar yangi lotin yozuvida: **ö, ğ, ş, ç** (oʻ, gʻ, sh, ch o'rniga). Yangi matn qo'shganda ham shu harflardan foydalaning. Inglizcha va ruscha nomlar, sarlavhalar (masalan, *Poor Richard*, *Which*, *Prosveshcheniye*) o'zgarmaydi. "Savol bering" qidiruvi eski yozuvda (o', sh) yozilgan savolni ham tushunadi.
+
 ---
 
 ## Qaysi fayl nima uchun
