@@ -43,22 +43,18 @@ button:disabled{opacity:.6;cursor:wait}
   <h1>Ikki uyğoniş, <em>ikki qit'a</em></h1>
 
   <form id="f1">
-    <p>Saytga kiriş uçun elektron poçtangizni yozing (Gmail, Mail.ru yoki boşqa). Poçtangizga 6 xonali kod keladi.</p>
-    <label for="email">Elektron poçta</label>
-    <input id="email" type="email" autocomplete="email" inputmode="email" required placeholder="ism@gmail.com">
-    <button id="b1">Kod yuboriş</button>
-  </form>
-
-  <form id="f2" hidden>
-    <p id="sent"></p>
-    <label for="kod">Poçtaga kelgan kod</label>
-    <input id="kod" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required placeholder="······">
-    <button id="b2">Kiriş</button>
-    <button type="button" class="link" id="back">Boşqa manzil yoki yangi kod</button>
+    <p>Saytga kiriş uçun familiyangiz, ismingiz va sayt parolini yozing. Parolni sayt muallifidan oling.</p>
+    <label for="fam">Familiya</label>
+    <input id="fam" autocomplete="family-name" required minlength="2" maxlength="60">
+    <label for="ism" style="margin-top:12px">Ism</label>
+    <input id="ism" autocomplete="given-name" required minlength="2" maxlength="60">
+    <label for="parol" style="margin-top:12px">Parol</label>
+    <input id="parol" type="password" autocomplete="current-password" required>
+    <button id="b1">Kiriş</button>
   </form>
 
   <p class="msg" id="msg" aria-live="polite"></p>
-  <p class="note">Sayt dissertatsiya qoralamalarini öz içiga oladi, şuning uçun faqat poçta orqali tasdiqlangan foydalanuvçilarga oçiq. Kirganingizdan söng brauzeringiz sizni 30 kun eslab qoladi. Xat kelmasa, «Spam» jildini tekşiring.</p>
+  <p class="note">Sayt dissertatsiya qoralamalarini öz içiga oladi, şuning uçun faqat parolni bilganlarga oçiq. Kirganingizdan söng brauzeringiz sizni 30 kun eslab qoladi.</p>
 </div></main>
 <script>
 const $=s=>document.querySelector(s), msg=(t,err)=>{$('#msg').textContent=t||'';$('#msg').className='msg'+(err?' err':'')};
@@ -69,18 +65,10 @@ async function post(url,data){
   return j;
 }
 $('#f1').addEventListener('submit',async e=>{
-  e.preventDefault();const email=$('#email').value.trim();$('#b1').disabled=true;msg('Kod yuborilmoqda…');
-  try{await post('/api/kod',{email});$('#sent').textContent=email+' manziliga kod yuborildi. Kod 10 daqiqa amal qiladi.';
-    $('#f1').hidden=true;$('#f2').hidden=false;msg('');$('#kod').focus();}
-  catch(err){msg(err.message,true)}finally{$('#b1').disabled=false}
+  e.preventDefault();$('#b1').disabled=true;msg('Tekşirilmoqda…');
+  try{await post('/api/kirish',{familiya:$('#fam').value,ism:$('#ism').value,parol:$('#parol').value});msg('Xuş kelibsiz!');location.replace('/');}
+  catch(err){msg(err.message,true);$('#b1').disabled=false}
 });
-$('#f2').addEventListener('submit',async e=>{
-  e.preventDefault();$('#b2').disabled=true;msg('Tekşirilmoqda…');
-  try{await post('/api/tasdiq',{kod:$('#kod').value});msg('Xuş kelibsiz!');location.replace('/');}
-  catch(err){msg(err.message,true);$('#b2').disabled=false}
-});
-$('#kod').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,6)});
-$('#back').addEventListener('click',()=>{$('#f2').hidden=true;$('#f1').hidden=false;$('#kod').value='';msg('');$('#email').focus()});
 </script>
 </body>
 </html>

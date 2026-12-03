@@ -80,20 +80,18 @@ Oxiridagi `0` o'rniga g'oyalar xaritasidagi o'q nomini yozsangiz, masalan `"Ta'l
 
 ---
 
-## Saytga kirish (pochta kodi bilan)
+## Saytga kirish (umumiy parol bilan)
 
-Sayt faqat elektron pochtasini tasdiqlagan foydalanuvchilarga ochiq: `/kirish` sahifasida pochta yoziladi, unga 6 xonali kod keladi, kod bilan kiriladi (brauzer 30 kun eslab qoladi). Shu sababli qoralama matnlarini qidiruv tizimlari va antiplagiat dasturlari ko'rmaydi.
+Sayt faqat parolni bilganlarga ochiq: `/kirish` sahifasida familiya, ism va umumiy parol yoziladi, brauzer 30 kun eslab qoladi. Shu sababli qoralama matnlarini qidiruv tizimlari va antiplagiat dasturlari ko'rmaydi.
 
 | Fayl | Vazifasi |
 |---|---|
 | `middleware.js` | Kirmagan foydalanuvchini `/kirish` sahifasiga yo'naltiradi |
 | `kirish.html` | Kirish sahifasi |
-| `api/kod.js`, `api/tasdiq.js`, `api/chiqish.js` | Kod yuborish, tekshirish, chiqish |
+| `api/kirish.js`, `api/chiqish.js` | Parolni tekshirish, chiqish |
 
-Vercel → Project → Settings → Environment Variables dagi sozlamalar:
-- `AUTH_SECRET` — o'rnatilgan, tegmang.
-- `SMTP_USER` — kod yuboriladigan Gmail manzili.
-- `SMTP_PASS` — shu Gmail'ning **ilova paroli** (App password, 16 belgi), oddiy parol emas.
-- (ixtiyoriy) `SMTP_HOST`, `SMTP_PORT` — Gmail bo'lmasa (masalan, Mail.ru: `smtp.mail.ru`, `465`).
+Vercel → Project → Settings → Environment Variables:
+- `SITE_PASSWORD` — saytning umumiy paroli. Almashtirmoqchi bo'lsangiz, shu yerda o'zgartirib, **Deployments → Redeploy** qiling.
+- `AUTH_SECRET` — tegmang. Uni o'zgartirsangiz, hamma qaytadan kirishi kerak bo'ladi.
 
-Kim kirganini Vercel → Logs bo'limida "kirdi:" yozuvi bo'yicha ko'rish mumkin.
+Kim kirganini Vercel → **Logs** bo'limida "kirdi:" yozuvi bo'yicha ko'rish mumkin (familiya va ism bilan). Noto'g'ri parol urinishlari "notogri parol:" deb yoziladi.
