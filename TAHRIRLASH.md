@@ -13,6 +13,7 @@ GitHub'da faylni o'zgartirsangiz, sayt taxminan 1 daqiqada **o'zi yangilanadi**.
 |---|---|
 | `content.js` | Mavzu, dolzarblik va ilmiy yangilik, boblar, 9 ta bekat (reja paragraflari), adabiyot va siyosat juftliklari, vaqt chizig'i, g'oyalar xaritasi, asarlar, "Kimniki?" savollari, 13 fazilat, "Savol bering" javoblari, adabiyotlar |
 | `index.html` | Bo'lim sarlavhalari, "Maqola" bo'limi, rasmlar manbasi, dizayn |
+| `data/`, `video/` | Bob qoralamalarining to'liq matni va bekat videolari |
 | `img/` | Rasmlar (Wikimedia Commons, jamoat mulki). Yangi rasm qo'shsangiz, shu papkaga yuklang |
 | `vercel.json`, `.gitignore` | Sozlamalar, ularga tegmang |
 
@@ -49,6 +50,8 @@ Shu papkada Claude'ga nima o'zgarishi kerakligini yozing, masalan "1-bob nomini 
 - `rF`, `iF` — Franklin tomonidagi rasm va uning izohi; `rZ`, `iZ` — Fitrat tomonidagi rasm va izohi.
 
 Rasmni almashtirish: rasmni `img/` papkasiga yuklang (GitHub'da **Add file → Upload files**), so'ng `rF:"img/yangi-rasm.jpg"` deb yozing.
+
+**Bob qoralamasi (I bob):** bekatdagi `qoralama:` qismida holat yozuvi, video manzili va tezislar bor. To'liq matn `data/bob1.json` faylida. Qoralama yangilansa, Claude'ga yangi .docx faylni berib "qoralamani yangila" deb yozing: matn, tezislar va video qayta tayyorlanadi.
 
 **Dolzarblik yoki ilmiy yangilik matni** (`tadqiqot:` bo'limi): `t:` dan keyingi matnni o'zgartiring.
 

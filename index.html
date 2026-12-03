@@ -202,6 +202,26 @@ nav.top a:hover{background:var(--surface)}
 .st-foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-top:1px dashed var(--line);padding-top:14px}
 .st-foot p{margin:0;font-size:14.5px;color:var(--mute);flex:1 1 300px}
 .st-foot p b{color:var(--ink)}
+.draft-tag{display:inline-flex;align-items:center;gap:8px;font:500 11.5px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--west);background:var(--west-soft);padding:6px 11px;border-radius:999px;margin:16px 0 0}
+.draft-tag::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.st-media{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;margin-top:16px;align-items:start}
+.st-media video{width:100%;aspect-ratio:16/9;border-radius:12px;background:#000;display:block}
+.st-media .vcap{font-size:12.5px;color:var(--mute);margin:6px 0 0}
+.tezis-h{font:500 11.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:0 0 8px}
+.tezis{margin:0;padding-left:20px;font-size:14.5px;display:grid;gap:8px}
+details.full{margin:0 0 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+details.full>summary{cursor:pointer;padding:12px 16px;font-weight:700;color:var(--east);min-height:44px}
+.full-body{padding:4px 18px 18px;font-size:15.5px;max-height:75vh;overflow:auto;border-top:1px solid var(--line)}
+.full-body p{max-width:74ch;margin:.9em 0 0}
+.full-body ul{max-width:74ch;margin:.6em 0 0;padding-left:20px}
+.full-body table{border-collapse:collapse;font-size:14px;margin:14px 0 4px;min-width:560px;width:100%}
+.full-body th,.full-body td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+.full-body th{background:var(--bg)}
+.full-body h4{font:700 15px var(--body);margin:1.2em 0 0}
+.bobx details.full{margin:14px 0 0;background:transparent;border-color:rgba(255,255,255,.2)}
+.bobx details.full>summary{color:var(--seam)}
+.bobx .full-body{border-color:rgba(255,255,255,.2)}
+@media(max-width:760px){.st-media{grid-template-columns:1fr}}
 .bobx{border-radius:18px;padding:22px 24px;background:var(--night);color:var(--on-night)}
 .bobx b{font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--seam);display:block;margin-bottom:6px}
 .bobx p{margin:0;color:var(--on-night)}
@@ -399,7 +419,7 @@ footer a{color:var(--seam)}
     <div>
       <p class="kicker">Ma'rifat yo'li · dissertatsiya rejasi bo'yicha</p>
       <h2>To'qqiz bekat, uch bob</h2>
-      <p class="lead" style="margin:0">Har bir bekat rejadagi bitta paragraf: asosiy g'oya, Franklin, Fitrat, qiyosiy xulosa va muhokama uchun savol.</p>
+      <p class="lead" style="margin:0">Har bir bekat rejadagi bitta paragraf: asosiy g'oya, Franklin, Fitrat, qiyosiy xulosa va muhokama uchun savol. I bob bekatlarida qoralama asosidagi videoma'ruza, tezislar va to'liq matn bor.</p>
     </div>
     <div class="progress"><span class="note" id="progT">0 / 9 bekat o'tildi</span><div class="bar"><i id="prog"></i></div></div>
   </div>
@@ -579,6 +599,23 @@ let cur=0;
 const total=S.bekatlar.length;
 $('#bobtabs').innerHTML=S.boblar.map((b,i)=>`<button role="tab" aria-selected="${i===0}" data-i="${i}"><b>${esc(b.bob)} BOB</b><span>${inBob(i).map(s=>esc(s.raqam)).join(' · ')}</span></button>`).join('');
 const fig=(src,cap,cls)=>`<figure class="ph ${cls}"><img src="${esc(src)}" alt="${esc(cap)}" loading="lazy"><figcaption>${esc(cap)}</figcaption></figure>`;
+const draftBlock=s=>{const d=s.qoralama;return `<p class="draft-tag">${esc(d.holat)}</p>
+   <div class="st-media"><div><video controls preload="none" playsinline poster="${esc(d.poster)}"><source src="${esc(d.video)}" type="video/mp4"></video><p class="vcap">Videoma'ruza: ${esc(s.raqam)}-paragraf qoralamasi asosida, o'zbek tilida ovozli.</p></div>
+   <div><p class="tezis-h">Asosiy tezislar</p><ol class="tezis">${d.tezislar.map(t=>`<li>${esc(t)}</li>`).join('')}</ol></div></div>`};
+let bob1=null;
+const loadBob1=()=>bob1||(bob1=fetch('data/bob1.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>{bob1=null;return null}));
+const blocksHtml=arr=>{let h='',ul=false;for(const x of arr){
+  if(x.li!==undefined){if(!ul){h+='<ul>';ul=true}h+=`<li>${esc(x.li)}</li>`;continue}
+  if(ul){h+='</ul>';ul=false}
+  if(x.jadval){const [hd,...rows]=x.jadval;h+=`<div class="scroll"><table><tr>${hd.map(c=>`<th>${esc(c)}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>`}
+  else if(x.h)h+=`<h4>${esc(x.h)}</h4>`;
+  else if(x.b)h+=`<p><b>${esc(x.b)}</b> ${esc(x.p)}</p>`;
+  else h+=`<p>${esc(x.p)}</p>`}
+  return h+(ul?'</ul>':'')};
+document.addEventListener('toggle',async e=>{const d=e.target;if(!d.matches||!d.matches('details.full[data-sec]')||!d.open||d.dataset.ok)return;
+  const j=await loadBob1();const box=d.querySelector('.full-body');
+  if(!j||!j[d.dataset.sec]){box.textContent="Matnni yuklab bo'lmadi. Sahifani yangilab ko'ring.";return}
+  box.innerHTML=`<p class="note">${esc(j.manba)}</p>`+blocksHtml(j[d.dataset.sec]);d.dataset.ok=1},true);
 const drawRoad=()=>{
   const b=S.boblar[cur];
   $('#bobname').textContent=b.bob+' BOB. '+b.nom;
@@ -588,10 +625,12 @@ const drawRoad=()=>{
   <div class="st-pics">${fig(s.rF,s.iF,'wst')}${fig(s.rZ,s.iZ,'est')}</div>
   <div class="st-body">
    <div class="st-top"><span class="st-num">${esc(s.raqam)}</span><div><h3>${esc(s.nom)}</h3><p class="st-idea">${esc(s.g)}</p></div></div>
+   ${s.qoralama?draftBlock(s):''}
    <div class="st-cols"><div class="f"><small>Franklin</small>${esc(s.f)}</div><div class="z"><small>Fitrat</small>${esc(s.z)}</div></div>
    <p class="st-q"><b>Qiyosiy xulosa</b>${esc(s.q)}</p>
+   ${s.qoralama?`<details class="full" data-sec="${esc(s.qoralama.matn)}"><summary>${esc(s.raqam)}-paragrafning to'liq matni (qoralama)</summary><div class="full-body">Yuklanmoqda…</div></details>`:''}
    <div class="st-foot"><p><b>Savol:</b> ${esc(s.savol)}</p><button class="btn${d?' on':''}" data-done="${esc(s.raqam)}" aria-pressed="${d}">${d?"O'tildi ✓":"Bekatni o'tdim"}</button></div>
-  </div></article>`}).join('')+`<div class="bobx" id="bx${cur}"><b>${esc(b.bob)} bob bo'yicha xulosa</b><p>${esc(b.xulosa)}</p></div>`+nav;
+  </div></article>`}).join('')+`<div class="bobx" id="bx${cur}"><b>${esc(b.bob)} bob bo'yicha xulosa</b><p>${esc(b.xulosa)}</p>${inBob(cur).some(x=>x.qoralama)?`<details class="full" data-sec="xulosa"><summary>Bob xulosalarining to'liq matni (qoralama)</summary><div class="full-body">Yuklanmoqda…</div></details><details class="full" data-sec="adabiyot"><summary>Bobda foydalanilgan adabiyotlar</summary><div class="full-body">Yuklanmoqda…</div></details>`:''}</div>`+nav;
   $('#prog').style.width=done.length/total*100+'%';
   $('#progT').textContent=`${done.length} / ${total} bekat o'tildi`;
 };
