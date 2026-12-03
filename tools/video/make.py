@@ -5,6 +5,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import edge_tts
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+WORK = os.environ.get('VIDEO_WORK', os.path.join(os.environ.get('TEMP', HERE), 'ikki-video'))
 SITE = sys.argv[1]
 W, H, FPS = 1280, 720, 25
 F = 'C:/Windows/Fonts/'
@@ -13,7 +14,23 @@ f_body = ImageFont.truetype(F + 'segoeui.ttf', 27)
 f_kick = ImageFont.truetype(F + 'seguisb.ttf', 21)
 f_foot = ImageFont.truetype(F + 'segoeui.ttf', 17)
 GOLD = (226, 183, 92)
-fix = lambda t: t.replace('ʻ', '‘').replace('ʼ', '’')
+import re
+def fix(t):
+    """Slide text in the new Uzbek Latin alphabet: oʻ→ö, gʻ→ğ, sh→ş, ch→ç."""
+    for q in ("ʻ", "'", "‘"):
+        t = t.replace("o" + q, "ö").replace("O" + q, "Ö").replace("g" + q, "ğ").replace("G" + q, "Ğ")
+    t = t.replace("SH", "Ş").replace("Sh", "Ş").replace("sh", "ş").replace("CH", "Ç").replace("Ch", "Ç").replace("ch", "ç")
+    return t.replace("ʼ", "’").replace("'", "’")
+
+RESPELL = {"Silence Dogood": "Saylens Dugud", "Richard Saunders": "Richard Sonders", "Historicus": "Historikus"}
+def speech(t):
+    """Narration text for the Uzbek voice: standard spelling with proper ʻ/ʼ marks (clearer than ASCII ', and the
+    voice drops ş/ç if given the new alphabet), phonetic spelling of foreign names, year ranges spelled out."""
+    for a, b in RESPELL.items(): t = t.replace(a, b)
+    t = re.sub(r"(\d{4})[–-](\d{4})-yillar(da)?", lambda m: m.group(1) + "-yildan " + m.group(2) + "-yilgacha", t) #-yildan -yilgacha", t)
+    for q in ("'", "‘", "’"):
+        t = t.replace("o" + q, "oʻ").replace("O" + q, "Oʻ").replace("g" + q, "gʻ").replace("G" + q, "Gʻ")
+    return t.replace("'", "ʼ").replace("’", "ʼ")
 
 def cover(im, w, h):
     r = max(w / im.width, h / im.height)
@@ -78,11 +95,11 @@ def dur(p):
     return float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', p]).strip())
 
 async def tts(text, p):
-    await edge_tts.Communicate(text, 'uz-UZ-MadinaNeural', rate='+2%').save(p)
+    await edge_tts.Communicate(speech(text), 'uz-UZ-MadinaNeural', rate='-8%').save(p)
 
 def run(st):
     data = json.load(open(os.path.join(HERE, 'scenes.json'), encoding='utf-8'))[st]
-    work = os.path.join(HERE, st); os.makedirs(work, exist_ok=True)
+    work = os.path.join(WORK, st); os.makedirs(work, exist_ok=True)
     parts = []
     for i, sc in enumerate(data['scenes']):
         png, mp3, mp4 = [os.path.join(work, f'{i:02d}.{e}') for e in ('png', 'mp3', 'mp4')]
