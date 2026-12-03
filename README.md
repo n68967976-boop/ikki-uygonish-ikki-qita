@@ -7,3 +7,6 @@ Benjamin Franklin va Abdurauf Fitrat asarlarida ma'rifatparvarlik va milliy uyg'
 - `vercel.json` — Vercel sozlamasi
 
 Yangilash: `index.html` ni tahrirlab, Vercel'ga qayta joylash.
+
+Sayt: https://ikki-uygonish.vercel.app
+GitHub `main` tarmog'iga har bir push saytni avtomatik yangilaydi.
