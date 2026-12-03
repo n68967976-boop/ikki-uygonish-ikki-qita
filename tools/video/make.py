@@ -1,0 +1,107 @@
+"""Render narrated slide videos for stations from scenes.json.
+usage: python make.py <site_dir> <station> [<station>...]"""
+import json, os, subprocess, sys, asyncio, textwrap
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+import edge_tts
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SITE = sys.argv[1]
+W, H, FPS = 1280, 720, 25
+F = 'C:/Windows/Fonts/'
+f_head = lambda s: ImageFont.truetype(F + 'georgiab.ttf', s)
+f_body = ImageFont.truetype(F + 'segoeui.ttf', 27)
+f_kick = ImageFont.truetype(F + 'seguisb.ttf', 21)
+f_foot = ImageFont.truetype(F + 'segoeui.ttf', 17)
+GOLD = (226, 183, 92)
+fix = lambda t: t.replace('ʻ', '‘').replace('ʼ', '’')
+
+def cover(im, w, h):
+    r = max(w / im.width, h / im.height)
+    im = im.resize((int(im.width * r + 1), int(im.height * r + 1)), Image.LANCZOS)
+    x, y = (im.width - w) // 2, int((im.height - h) * 0.3)
+    return im.crop((x, y, x + w, y + h))
+
+def background(imgs):
+    ims = [Image.open(os.path.join(SITE, 'img', i)).convert('RGB') for i in imgs]
+    if len(ims) == 1:
+        bg = cover(ims[0], W, H)
+    else:
+        bg = Image.new('RGB', (W, H))
+        bg.paste(cover(ims[0], W // 2, H), (0, 0))
+        bg.paste(cover(ims[1], W // 2, H), (W // 2, 0))
+    # darkening gradient: strong at left/bottom so text reads
+    ov = Image.new('L', (W, H))
+    px = ov.load()
+    for x in range(W):
+        for y in range(0, H, 1):
+            a = max(0.0, 0.95 - (x / W) ** 2 * 0.95) * 255
+            b = max(0.0, (y - H * 0.55) / (H * 0.45)) * 200
+            px[x, y] = int(min(235, max(a, b, 70)))
+    dark = Image.new('RGB', (W, H), (8, 12, 24))
+    bg = Image.composite(dark, bg, ov)
+    if len(ims) == 2:
+        ImageDraw.Draw(bg).rectangle([W // 2 - 2, 0, W // 2 + 2, H], fill=GOLD)
+    return bg
+
+def wrap(draw, text, font, width):
+    words, out, cur = text.split(), [], ''
+    for w in words:
+        t = (cur + ' ' + w).strip()
+        if draw.textlength(t, font=font) <= width: cur = t
+        else: out.append(cur); cur = w
+    if cur: out.append(cur)
+    return out
+
+def slide(sc, label, path):
+    im = background(sc['img'])
+    d = ImageDraw.Draw(im)
+    x, y = 72, 120
+    maxw = 520 if len(sc['img']) == 2 else 700
+    d.text((x, y), fix(sc['kicker']), font=f_kick, fill=GOLD, spacing=4)
+    y += 44
+    hs = (40 if len(sc['img']) == 2 else 50) if sc['lines'] else (44 if len(sc['img']) == 2 else 56)
+    hf = f_head(hs)
+    for ln in wrap(d, fix(sc['head']), hf, maxw):
+        d.text((x, y), ln, font=hf, fill='white'); y += int(hs * 1.18)
+    y += 24
+    for t in sc['lines']:
+        rows = wrap(d, fix(t), f_body, maxw - 26)
+        d.rectangle([x, y + 10, x + 5, y + 10 + 34 * len(rows) - 14], fill=GOLD)
+        for r in rows:
+            d.text((x + 24, y), r, font=f_body, fill=(233, 238, 251)); y += 34
+        y += 12
+    d.text((x, H - 50), fix("Ikki uygʻonish — ikki qitʼa · " + label + " · I bob qoralamasi asosida"), font=f_foot, fill=(174, 185, 212))
+    d.text((W - 72 - d.textlength("Rasmlar: Wikimedia Commons", font=f_foot), H - 50), "Rasmlar: Wikimedia Commons", font=f_foot, fill=(174, 185, 212))
+    im.save(path)
+
+def dur(p):
+    return float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', p]).strip())
+
+async def tts(text, p):
+    await edge_tts.Communicate(text, 'uz-UZ-MadinaNeural', rate='+2%').save(p)
+
+def run(st):
+    data = json.load(open(os.path.join(HERE, 'scenes.json'), encoding='utf-8'))[st]
+    work = os.path.join(HERE, st); os.makedirs(work, exist_ok=True)
+    parts = []
+    for i, sc in enumerate(data['scenes']):
+        png, mp3, mp4 = [os.path.join(work, f'{i:02d}.{e}') for e in ('png', 'mp3', 'mp4')]
+        slide(sc, st + '-bekat', png)
+        asyncio.run(tts(sc['say'], mp3))
+        D = dur(mp3) + 0.9
+        n = int(D * FPS)
+        vf = (f"fade=t=in:st=0:d=0.35,fade=t=out:st={D-0.35:.2f}:d=0.35,format=yuv420p")
+        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-loop', '1', '-i', png, '-i', mp3, '-vf', vf,
+                        '-af', 'adelay=350|350,apad', '-t', f'{D:.2f}', '-r', str(FPS),
+                        '-c:v', 'libx264', '-preset', 'medium', '-crf', '30', '-tune', 'stillimage', '-c:a', 'aac', '-b:a', '96k', '-ar', '44100', '-ac', '1', mp4], check=True)
+        parts.append(mp4)
+        if i == 0: Image.open(png).convert('RGB').resize((960, 540)).save(os.path.join(SITE, 'video', f'bekat-{st.replace(".", "-")}.jpg'), quality=82)
+    lst = os.path.join(work, 'list.txt')
+    open(lst, 'w').write(''.join(f"file '{p}'\n".replace('\\', '/') for p in parts))
+    out = os.path.join(SITE, 'video', f'bekat-{st.replace(".", "-")}.mp4')
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', '-movflags', '+faststart', out], check=True)
+    print(st, round(dur(out), 1), 's', os.path.getsize(out) // 1024, 'KB')
+
+os.makedirs(os.path.join(SITE, 'video'), exist_ok=True)
+for st in sys.argv[2:]:
+    run(st)
