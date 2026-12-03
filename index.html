@@ -2,214 +2,419 @@
 <html lang="uz">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ikki uyg'onish</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ikki uyg'onish — ikki qit'a</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Benjamin Franklin va Abdurauf Fitrat: Amerika ma'rifatparvarligi va o'zbek milliy uyg'onishi qiyosiy adabiyotshunoslik nigohida.">
+<meta property="og:title" content="Ikki uyg'onish — ikki qit'a">
+<meta property="og:description" content="Franklin va Fitrat asarlarida ma'rifatparvarlik va milliy uyg'onish g'oyalari.">
+<meta property="og:image" content="https://ikki-uygonish.vercel.app/img/buxoro-kalon.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<!-- Matnlarni o'zgartirish bo'yicha qo'llanma: TAHRIRLASH.md
+     Bekatlar, ro'yxatlar va tadqiqot matnlari content.js faylida. Bu faylda dizayn va bo'lim sarlavhalari. -->
 <style>
-/* VOICE: ilmiy, lekin jonli — muzey ko'rgazmasi kabi, har kim kirib qiziqadigan
-   IDEA: ikki shahar va ikki qo'lyozma yonma-yon qo'yilgan ko'rgazma zali
-   PICTURE: Filadelfiya va Buxoro panoramasi, o'rtasidagi tutqich bilan suriladi
-   COLOUR and TYPE: Buxoro koshinining lojuvard ko'ki + firuza, bosmaxona qizil siyohi aksent; Spectral + Manrope
-   LAYOUT: to'liq kenglikdagi bandlar, har bo'lim bitta interaktiv narsa atrofida */
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0d1424);--ink:light-dark(#111a2e,#e9eef8);--mute:light-dark(#4a5670,#a9b4cc);
---lap:light-dark(#1d3f8f,#7ea2f0);--lapd:light-dark(#16306e,#0a1a3c);--tq:light-dark(#0f8f8a,#3fc9c2);
---tqs:light-dark(#e3f5f4,#10302f);--red:light-dark(#d9432a,#ff7a5c);--card:light-dark(#f4f6fb,#151f35);--line:light-dark(#d6dcea,#26324d)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* LAYOUT: "ikki qirg'oq" — har bir asosiy band g'arb (Filadelfiya, bosmaxona qizili) va
+   sharq (Buxoro, lojuvard) qismlarga bo'linadi, o'rtada oltin chok. Rasmlar to'liq kenglikda. */
+:root{
+  --bg:#f5f6f9; --surface:#ffffff; --ink:#131a2b; --mute:#55607a; --line:#dce1eb;
+  --west:#b2381f; --west-soft:#f7e7e2; --east:#1b4f9c; --east-soft:#e2eaf7;
+  --tq:#0d827c; --gold:#9a7020; --seam:#e2b75c; --night:#0f1830; --on-night:#e9eefb; --on-night-mute:#aeb9d4;
+  --display:"Spectral", Georgia, "Times New Roman", serif;
+  --body:"Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Consolas, monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0b101b; --surface:#131a29; --ink:#e7ebf4; --mute:#9ea9c0; --line:#253049;
+  --west:#ff7b5e; --west-soft:#2b1a17; --east:#86aaf2; --east-soft:#162440;
+  --tq:#41c7bf; --gold:#e2b75c; --night:#080d18; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0b101b; --surface:#131a29; --ink:#e7ebf4; --mute:#9ea9c0; --line:#253049;
+  --west:#ff7b5e; --west-soft:#2b1a17; --east:#86aaf2; --east-soft:#162440;
+  --tq:#41c7bf; --gold:#e2b75c; --night:#080d18; color-scheme:dark}
+
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Spectral,Georgia,serif;line-height:1.08;text-wrap:balance;margin:0 0 .5em}
-h1{font-size:clamp(34px,5vw,54px)}h2{font-size:clamp(28px,3.6vw,42px)}h3{font-size:21px}
-p{max-width:68ch}
-a{color:var(--lap)}
-.wrap{max-width:1240px;margin:0 auto}
-.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
-.lead{font-size:18px;color:var(--mute)}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 var(--body);overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--display);line-height:1.12;text-wrap:balance;margin:0 0 .45em;font-weight:600}
+h2{font-size:clamp(30px,4vw,48px);letter-spacing:-.01em}
+h3{font-size:clamp(20px,2vw,24px)}
+p{margin:0 0 1em;max-width:68ch}
+a{color:var(--east)}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--seam);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(56px,8vw,104px)}
+.band.alt{background:var(--surface)}
+.kicker{font:500 12.5px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mute)}
 .note{font-size:13.5px;color:var(--mute)}
-button{font:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.btn{min-height:44px;padding:10px 18px;border-radius:999px;border:1.5px solid var(--lap);background:transparent;color:var(--lap);font-weight:700}
-.btn.on,.btn:hover{background:var(--lap);color:var(--bg)}
-/* nav */
-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;gap:6px;align-items:center;padding:8px max(5vw,16px);overflow-x:auto}
-nav b{font-family:Spectral,serif;font-size:19px;margin-right:10px;white-space:nowrap}
-nav a{flex:none;text-decoration:none;color:var(--ink);padding:10px 12px;border-radius:8px;font-size:14.5px}
-nav a:hover{background:var(--card)}
-/* hero */
-.hero{background:var(--lapd);color:#eef3ff;padding-bottom:0}
-.hero .lead{color:#c5d3f5}
-.hero h1{color:#fff}
-.split{position:relative;height:clamp(280px,42vw,460px);border-radius:18px 18px 0 0;overflow:hidden;margin-top:28px;user-select:none;touch-action:pan-y}
-.split svg{position:absolute;inset:0;width:100%;height:100%}
-.split .r{clip-path:inset(0 0 0 var(--x,50%))}
-.handle{position:absolute;top:0;bottom:0;left:var(--x,50%);width:4px;margin-left:-2px;background:#fff;cursor:ew-resize}
-.handle span{position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:#fff;color:var(--lapd);display:grid;place-items:center;font-weight:700;box-shadow:0 4px 16px #0006}
-.tag{position:absolute;bottom:14px;padding:6px 12px;border-radius:8px;background:#0009;color:#fff;font-size:14px}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-top:22px}
-.facts div{border-left:3px solid var(--tq);padding:4px 0 4px 12px;color:#dbe5fb}
-.facts strong{display:block;color:#fff;font-family:Spectral,serif;font-size:20px}
-/* timeline */
-.tl{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);row-gap:10px;margin-top:24px}
-.tl .h{font-family:Spectral,serif;font-weight:700;font-size:20px;padding-bottom:8px;border-bottom:2px solid var(--line)}
-.tl .yr{text-align:center;font-weight:700;color:var(--mute);font-size:14px;padding-top:12px;white-space:nowrap}
-.ev{background:var(--card);border-radius:12px;padding:12px 14px;border-top:3px solid var(--c);cursor:pointer}
-.ev small{color:var(--mute);display:block}
-.ev.empty{background:none;border:0;cursor:default}
-.tf{--c:var(--red)}.tz{--c:var(--tq)}
-@media(max-width:600px){.tl{grid-template-columns:minmax(0,1fr)}.tl .yr{text-align:left}.tl .h:nth-child(2){display:none}.ev.empty{display:none}}
-/* ideas map */
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
-.cmp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.cmp>div{border-radius:14px;padding:18px;background:var(--card);opacity:0;transform:translateY(12px);transition:.45s}
-.cmp>div.show{opacity:1;transform:none}
-.cmp .k{font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--mute)}
-.cmp .f{border-top:4px solid var(--red)}.cmp .z{border-top:4px solid var(--tq)}.cmp .s{border-top:4px solid var(--lap);background:var(--tqs)}
-@media(max-width:760px){.cmp{grid-template-columns:minmax(0,1fr)}}
-/* desk */
-.desk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
-.ms{background:var(--card);border-radius:16px;padding:20px}
-.ms ul{list-style:none;padding:0;margin:0}
-.ms li{padding:12px 0;border-bottom:1px dashed var(--line)}
-.ms li:last-child{border:0}
-.ms em{font-style:normal;color:var(--mute);font-size:14px;white-space:nowrap}
-.pill{display:inline-block;font-size:12.5px;padding:2px 9px;border-radius:999px;background:var(--tqs);color:var(--tq);font-weight:700;margin-left:6px}
-@media(max-width:760px){.desk{grid-template-columns:minmax(0,1fr)}}
-/* journey */
-.road{display:grid;gap:16px;counter-reset:st}
-.st{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:start}
-.dot{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-family:Spectral,serif;font-size:22px;font-weight:700;background:var(--card);border:2px solid var(--lap);color:var(--lap)}
-.st.done .dot{background:var(--tq);border-color:var(--tq);color:#fff}
-.sc{background:var(--card);border-radius:14px;padding:16px 18px}
-.media{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin:12px 0}
-.media div{border:1.5px dashed var(--line);border-radius:10px;padding:14px;font-size:14px;color:var(--mute);min-height:80px}
-.media b{display:block;color:var(--ink)}
-.bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin:6px 0 18px}
-.bar i{display:block;height:100%;background:var(--tq);width:0;transition:width .4s}
-/* quiz */
-.quiz{background:var(--lap);color:#fff;border-radius:18px;padding:clamp(20px,3vw,36px)}
-.quiz h3{font-size:clamp(22px,2.6vw,30px);color:#fff}
-.qa{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
-.qa button{min-height:48px;padding:10px 22px;border-radius:999px;border:2px solid #fff;background:transparent;color:#fff;font-weight:700}
-.qa button.ok{background:var(--tq);border-color:var(--tq)}.qa button.no{background:var(--red);border-color:var(--red)}
-.qx{min-height:3em;color:#dfe8ff}
-/* virtues */
-.vt{width:100%;border-collapse:collapse;font-size:14.5px}
-.vt th,.vt td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:center}
-.vt th:first-child,.vt td:first-child{text-align:left;white-space:nowrap}
-.vt input{width:22px;height:22px;accent-color:var(--tq)}
-/* ask */
-.ask{display:flex;gap:8px;flex-wrap:wrap}
-.ask input{flex:1 1 240px;min-height:48px;font:inherit;font-size:16px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
-.ans{margin-top:14px;background:var(--card);border-radius:14px;padding:16px;min-height:60px}
-/* teachers */
-.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
-.box{background:var(--card);border-radius:14px;padding:18px}
-.box ol,.box ul{padding-left:20px;margin:0}
-textarea{width:100%;min-height:90px;font:inherit;font-size:16px;padding:10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
-/* maqola */
-.abs{background:var(--card);border-radius:16px;padding:6px 20px 8px;margin:18px 0 22px}
-.dsp details{background:var(--card);border-radius:14px;margin-bottom:12px;overflow:hidden}
-.dsp summary{cursor:pointer;list-style:none;padding:16px 20px;font-family:Spectral,serif;font-size:21px;font-weight:600;display:flex;gap:14px;align-items:center}
+.w{color:var(--west)} .e{color:var(--east)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;font-weight:700;font-size:15px;text-decoration:none;color:var(--ink)}
+.btn:hover,.btn.on{background:var(--ink);color:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+
+/* ---------- nav ---------- */
+nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:none;padding-block:8px}
+nav.top .wrap::-webkit-scrollbar{display:none}
+nav.top b{flex:none;font-family:var(--display);font-size:19px;white-space:nowrap;margin-right:12px}
+nav.top b span{color:var(--gold)}
+nav.top a{flex:none;text-decoration:none;color:var(--ink);font-size:14.5px;padding:9px 11px;border-radius:8px}
+nav.top a:hover{background:var(--surface)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;background:var(--night);color:var(--on-night)}
+.split{position:relative;height:clamp(460px,76vh,720px);overflow:hidden;user-select:none;touch-action:pan-y;cursor:ew-resize}
+.split>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.split .west-img{object-position:50% 8%;filter:sepia(.25) saturate(.9) contrast(1.05)}
+.split .east-img{left:30%;width:70%;object-position:50% 22%;clip-path:inset(0 0 0 var(--ex,28.6%))}
+.split::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,24,.25) 0%,rgba(8,12,24,0) 30%,rgba(8,12,24,.88) 100%);pointer-events:none}
+.seam{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;margin-left:-1px;background:var(--seam);z-index:2}
+.seam span{position:absolute;top:34%;left:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:var(--seam);color:#0f1830;display:grid;place-items:center;font-weight:700;font-size:20px;box-shadow:0 6px 24px rgba(0,0,0,.4)}
+.place{position:absolute;top:18px;z-index:2;font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:8px 12px;border-radius:6px;background:rgba(8,12,24,.62);color:#fff}
+.place.l{left:max(16px,env(safe-area-inset-left,0px))}
+.place.r{right:max(16px,env(safe-area-inset-right,0px))}
+.hero-text{position:absolute;inset:auto 0 0 0;z-index:3;pointer-events:none;padding-block:0 clamp(26px,4.5vw,52px)}
+.hero-text .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(14px,3vw,36px);align-items:end}
+.portrait{margin:0;width:clamp(84px,10vw,138px);aspect-ratio:4/5;border-radius:999px 999px 14px 14px;overflow:hidden;border:3px solid var(--seam);box-shadow:0 10px 30px rgba(0,0,0,.45);background:#222}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.portrait figcaption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.hero h1{font-size:clamp(42px,7.4vw,98px);font-weight:700;color:#fff;margin:0;line-height:.98;letter-spacing:-.02em;text-align:center;text-shadow:0 4px 30px rgba(0,0,0,.4)}
+.hero h1 em{font-style:italic;font-weight:500;color:var(--seam)}
+.hero-sub{text-align:center;margin:16px auto 0;color:#d5def2;font-size:clamp(14px,1.5vw,17px);max-width:62ch}
+.hero-foot{background:var(--night);border-top:1px solid rgba(255,255,255,.08)}
+.hero-foot .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;padding-block:22px 26px}
+.hero-foot div{border-left:2px solid var(--seam);padding-left:14px;color:var(--on-night-mute);font-size:14.5px}
+.hero-foot strong{display:block;font-family:var(--display);font-size:21px;color:var(--on-night);font-weight:600}
+@media(max-width:640px){.hero-text .wrap{grid-template-columns:1fr 1fr}.hero-text .wrap>div{grid-column:1/-1;grid-row:1}.portrait{width:70px;justify-self:start}.portrait:last-child{justify-self:end}.place{top:12px}}
+
+/* ---------- mavzu / tadqiqot ---------- */
+.thesis{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.thesis h2{font-size:clamp(27px,3.3vw,40px)}
+.thesis .meta{display:grid;gap:4px;font-size:14.5px;color:var(--mute);border-top:1px solid var(--line);padding-top:16px;margin-top:20px}
+.pillars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.pillars div{background:var(--surface);padding:20px 22px}
+.pillars h3{font-size:19px;margin-bottom:.35em;display:flex;gap:10px;align-items:center}
+.pillars h3::before{content:"";width:10px;height:10px;border-radius:50%;background:currentColor;flex:none}
+.pillars p{font-size:14.8px;margin:0;color:var(--mute)}
+.pillars div:nth-child(4n+1) h3{color:var(--west)} .pillars div:nth-child(4n+2) h3{color:var(--gold)}
+.pillars div:nth-child(4n+3) h3{color:var(--east)} .pillars div:nth-child(4n+4) h3{color:var(--tq)}
+@media(max-width:900px){.thesis{grid-template-columns:1fr}}
+@media(max-width:560px){.pillars{grid-template-columns:1fr}}
+.plan-h{margin-top:clamp(40px,6vw,64px)}
+.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.plan section{border-top:3px solid var(--ink);padding-top:14px}
+.plan .bn{font:500 12px var(--mono);letter-spacing:.12em;color:var(--gold)}
+.plan h3{font-size:17px;line-height:1.35;margin:6px 0 12px;font-family:var(--body);font-weight:700}
+.plan ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.plan button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:36px 1fr;gap:6px;font-size:14.5px;line-height:1.45;padding:7px 8px;margin:0 -8px;border-radius:8px;width:calc(100% + 16px)}
+.plan button:hover{background:var(--surface)}
+.plan button:focus-visible{outline:3px solid var(--seam)}
+.plan button b{font-family:var(--mono);font-weight:500;color:var(--mute)}
+@media(max-width:900px){.plan{grid-template-columns:1fr}}
+
+/* ---------- photo treatment ---------- */
+.ph{position:relative;margin:0;overflow:hidden;background:var(--line)}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .9s ease}
+.ph::after{content:"";position:absolute;inset:0;mix-blend-mode:multiply;opacity:.3;transition:opacity .5s;pointer-events:none}
+.ph.wst::after{background:linear-gradient(160deg,transparent 35%,#b2381f)}
+.ph.est::after{background:linear-gradient(200deg,transparent 35%,#1b4f9c)}
+.ph:hover img{transform:scale(1.04)} .ph:hover::after{opacity:0}
+.ph figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 14px 10px;font-size:12.5px;line-height:1.35;color:#fff;background:linear-gradient(transparent,rgba(5,8,16,.8));z-index:1}
+@media(prefers-reduced-motion:reduce){.ph img{transition:none}.ph:hover img{transform:none}}
+
+/* ---------- adiblar ---------- */
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,32px)}
+.figure{display:grid;grid-template-columns:minmax(120px,36%) minmax(0,1fr);gap:22px;background:var(--bg);border-radius:20px;padding:18px;border:1px solid var(--line)}
+.figure>.ph{border-radius:12px;aspect-ratio:4/5;align-self:start}
+.figure .tag{font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;margin:0}
+.figure h3{font-size:clamp(25px,2.6vw,32px);margin:.2em 0 .1em}
+.figure .yrs{font-family:var(--display);font-style:italic;color:var(--mute);font-size:18px;margin-bottom:10px}
+.figure>div>p{font-size:15px}
+.figure ul{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:7px;font-size:14.5px;border-top:1px solid var(--line);padding-top:12px}
+.figure li{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.figure li em{font-style:normal;font-family:var(--mono);font-size:12.5px;color:var(--mute)}
+.pill{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--east-soft);color:var(--east)}
+.figure.wst .pill{background:var(--west-soft);color:var(--west)}
+.group{margin-top:22px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:0;border-radius:20px;overflow:hidden;background:var(--night);color:var(--on-night)}
+.group .ph{min-height:260px}
+.group .ph img{filter:grayscale(1) contrast(1.05)}
+.group .txt{padding:clamp(20px,3vw,34px);align-self:center}
+.group .txt p{color:var(--on-night-mute);margin:0}
+.group .txt h3{color:#fff}
+@media(max-width:980px){.duo{grid-template-columns:1fr}}
+@media(max-width:760px){.group{grid-template-columns:1fr}.group .ph{min-height:0;aspect-ratio:16/10}}
+@media(max-width:520px){.figure{grid-template-columns:1fr}.figure>.ph{aspect-ratio:1/1}}
+
+/* ---------- siyosat ---------- */
+.politics-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end;margin-bottom:28px}
+.triptych{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:6px;border-radius:18px;overflow:hidden;height:clamp(240px,30vw,370px)}
+.triptych .ph{height:100%}
+.pairs{display:grid;gap:12px;margin-top:26px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) 210px minmax(0,1fr);background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.pair .side{padding:18px 20px}
+.pair .side small{display:block;font:500 11.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.pair .side b{font-family:var(--display);font-size:19px;font-weight:600;line-height:1.25;display:block;font-style:italic}
+.pair .side.f small{color:var(--west)} .pair .side.z small{color:var(--east)}
+.pair .mid{display:grid;place-items:center;text-align:center;padding:14px;background:var(--night);color:var(--seam);font-weight:700;font-size:14.5px;font-family:var(--mono);letter-spacing:.04em}
+.pair .t{grid-column:1/-1;border-top:1px solid var(--line);padding:12px 20px;margin:0;max-width:none;font-size:15px;color:var(--mute)}
+.method{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.method div{border-left:3px solid var(--gold);padding:4px 0 4px 16px;font-size:15px;color:var(--mute)}
+.method b{display:block;color:var(--ink);font-family:var(--display);font-size:18px;font-weight:600}
+@media(max-width:820px){.politics-head{grid-template-columns:1fr}.triptych{grid-template-columns:1fr 1fr;height:auto}.triptych .ph{aspect-ratio:4/3}.triptych .ph:first-child{grid-column:1/-1;aspect-ratio:16/9}
+.pair{grid-template-columns:1fr}.pair .mid{order:-1}.pair .side.z{border-top:1px solid var(--line)}}
+
+/* ---------- ma'rifat yo'li ---------- */
+.road-head{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:end;justify-content:space-between;margin-bottom:22px}
+.progress{min-width:min(100%,260px)}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--west),var(--seam),var(--east));transition:width .4s}
+.bobtabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.bobtabs button{border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 14px;text-align:left;min-height:48px}
+.bobtabs button b{font:500 12px var(--mono);letter-spacing:.1em;color:var(--gold);display:block}
+.bobtabs button span{font-size:13.5px;font-weight:600}
+.bobtabs button[aria-selected="true"]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.bobtabs button[aria-selected="true"] b{color:var(--seam)}
+.bobname{font-family:var(--display);font-size:clamp(20px,2.2vw,26px);margin:22px 0 18px;max-width:46ch;line-height:1.3}
+.stations{display:grid;gap:22px}
+.station{background:var(--bg);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.station.done{border-color:var(--tq)}
+.st-pics{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:var(--seam);height:clamp(190px,25vw,290px)}
+.st-pics .ph{height:100%}
+.st-body{padding:clamp(18px,3vw,32px)}
+.st-top{display:flex;gap:14px;align-items:flex-start}
+.st-num{flex:none;font:500 15px var(--mono);padding:8px 10px;border-radius:10px;background:var(--ink);color:var(--bg)}
+.station.done .st-num{background:var(--tq);color:#fff}
+.st-top h3{font-size:clamp(19px,2vw,24px);margin:2px 0 6px;line-height:1.25}
+.st-idea{font-family:var(--display);font-style:italic;font-size:19px;color:var(--gold);margin:0}
+.st-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0 14px}
+.st-cols div{border-radius:12px;padding:14px 16px;font-size:15px}
+.st-cols .f{background:var(--west-soft)} .st-cols .z{background:var(--east-soft)}
+.st-cols small{display:block;font:500 11.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.st-cols .f small{color:var(--west)} .st-cols .z small{color:var(--east)}
+.st-q{border-left:3px solid var(--seam);padding:4px 0 4px 14px;margin:0 0 16px;font-size:15.5px;max-width:none}
+.st-q b{font:500 11.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:4px}
+.st-foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-top:1px dashed var(--line);padding-top:14px}
+.st-foot p{margin:0;font-size:14.5px;color:var(--mute);flex:1 1 300px}
+.st-foot p b{color:var(--ink)}
+.bobx{border-radius:18px;padding:22px 24px;background:var(--night);color:var(--on-night)}
+.bobx b{font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--seam);display:block;margin-bottom:6px}
+.bobx p{margin:0;color:var(--on-night)}
+.bobnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.final{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);border-radius:20px;overflow:hidden;background:var(--night);color:var(--on-night)}
+.final .ph{min-height:240px}
+.final .txt{padding:clamp(20px,3vw,36px)}
+.final h3{color:var(--seam)}
+.final p{color:var(--on-night);margin:0}
+@media(max-width:760px){.st-cols{grid-template-columns:1fr}.final{grid-template-columns:1fr}.final .ph{aspect-ratio:16/9;min-height:0}.bobtabs{grid-template-columns:1fr}}
+
+/* ---------- maqola ---------- */
+.abs{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 20px 6px;margin:18px 0 22px}
+.abs .chips{margin-bottom:12px}
+.dsp details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
+.dsp summary{cursor:pointer;list-style:none;padding:16px 20px;font-family:var(--display);font-size:21px;font-weight:600;display:flex;gap:14px;align-items:center}
 .dsp summary::-webkit-details-marker{display:none}
-.dsp summary::after{content:"+";margin-left:auto;color:var(--red);font-size:24px;transition:transform .2s}
+.dsp summary::after{content:"+";margin-left:auto;color:var(--gold);font-size:24px;transition:transform .2s}
 .dsp details[open] summary::after{transform:rotate(45deg)}
-.dsp summary span{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--bg);font-size:17px}
-.dg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:0 20px 20px}
-.dg>div{background:var(--bg);border-radius:12px;padding:14px 16px;border-top:4px solid var(--tq)}
-.dg>div.z{border-top-color:var(--red)}
-.dg q{display:block;font-family:Spectral,serif;font-style:italic;font-size:19px;line-height:1.3}
+.dsp summary span{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--bg);font:500 15px var(--mono)}
+.dg{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 20px 20px}
+.dg>div{border-radius:12px;padding:14px 16px}
+.dg>div.f{background:var(--east-soft)} .dg>div.z{background:var(--west-soft)}
+.dg q{display:block;font-family:var(--display);font-style:italic;font-size:19px;line-height:1.3}
 .dg small{display:block;color:var(--mute);margin:6px 0 8px}
 .dg p{margin:0;font-size:15px}
-.sum{background:var(--lapd);color:#eef3ff;border-radius:14px;padding:18px 20px;margin:18px 0}
-.src{margin:6px 0 10px}.src summary{cursor:pointer;font-weight:700;color:var(--lap)}
+.sum{background:var(--night);color:var(--on-night);border-radius:14px;padding:18px 20px;margin:18px 0}
+.src{margin:6px 0 10px}.src summary{cursor:pointer;font-weight:700;color:var(--east)}
 .src ol{font-size:14.5px;padding-left:22px}.src li{margin-bottom:5px}
-@media(max-width:760px){.dg{grid-template-columns:minmax(0,1fr)}}
-footer{background:var(--lapd);color:#c5d3f5;font-size:14px}
+@media(max-width:760px){.dg{grid-template-columns:1fr}}
+
+/* ---------- timeline ---------- */
+.tl{display:grid;grid-template-columns:minmax(0,1fr) 96px minmax(0,1fr);row-gap:10px;margin-top:24px}
+.tl .h{font-family:var(--display);font-weight:700;font-size:20px;padding-bottom:8px;border-bottom:2px solid var(--line)}
+.tl .h.w{color:var(--west)} .tl .h.e{color:var(--east)}
+.tl .yr{text-align:center;font:500 13px var(--mono);color:var(--mute);padding-top:13px;white-space:nowrap}
+.ev{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 14px;border-top:3px solid var(--c);font-size:15px}
+.ev[data-ax]{cursor:pointer}
+.ev[data-ax]:hover{border-color:var(--c)}
+.ev small{color:var(--mute);display:block;font-size:12.5px}
+.ev.empty{background:none;border:0}
+.tf{--c:var(--west)}.tz{--c:var(--east)}
+@media(max-width:600px){.tl{grid-template-columns:minmax(0,1fr)}.tl .yr{text-align:left;padding-top:6px}.tl .h:nth-child(2){display:none}.ev.empty{display:none}}
+
+/* ---------- ideas map ---------- */
+.cmp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.cmp>div{border-radius:14px;padding:18px;background:var(--surface);border:1px solid var(--line);transition:opacity .45s,transform .45s}
+.cmp>div.pre{opacity:.35;transform:translateY(8px)}
+.cmp .k{font:500 11.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.cmp p{margin:0}
+.cmp .f{border-top:4px solid var(--west)}.cmp .z{border-top:4px solid var(--east)}.cmp .s{border-top:4px solid var(--seam)}
+@media(max-width:760px){.cmp{grid-template-columns:1fr}}
+
+/* ---------- quiz ---------- */
+.quiz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:22px;overflow:hidden;background:var(--night);color:var(--on-night)}
+.quiz .ph{min-height:300px}
+.quiz .qbody{padding:clamp(22px,3.4vw,40px)}
+.quiz h3{font-size:clamp(22px,2.6vw,30px);color:#fff;min-height:2.3em}
+.qa{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.qa button{min-height:48px;padding:10px 22px;border-radius:999px;border:2px solid #fff;background:transparent;color:#fff;font-weight:700}
+.qa button.ok{background:#0d827c;border-color:#0d827c}.qa button.no{background:#b2381f;border-color:#b2381f}
+.qx{min-height:3em;color:var(--on-night-mute)}
+.quiz .btn{border-color:var(--seam);color:var(--seam)}.quiz .btn:hover{background:var(--seam);color:#0f1830}
+@media(max-width:760px){.quiz{grid-template-columns:1fr}.quiz .ph{min-height:0;aspect-ratio:16/9}}
+
+/* ---------- virtues / ask / teachers ---------- */
 .scroll{overflow-x:auto}
+.vt{width:100%;border-collapse:collapse;font-size:14.5px;min-width:560px}
+.vt th,.vt td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:center}
+.vt th{font:500 12px var(--mono);color:var(--mute)}
+.vt th:first-child,.vt td:first-child{text-align:left;white-space:nowrap}
+.vt input{width:22px;height:22px;accent-color:var(--tq)}
+.ask{display:flex;gap:8px;flex-wrap:wrap}
+.ask input{flex:1 1 240px;min-height:48px;font:inherit;font-size:16px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.ans{margin-top:14px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;min-height:60px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+.box ol,.box ul{padding-left:20px;margin:0}
+.box li{margin-bottom:6px;font-size:14.5px}
+textarea{width:100%;min-height:90px;font:inherit;font-size:16px;padding:10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.credits{columns:2 320px;column-gap:28px;font-size:13.5px;color:var(--mute);padding-left:18px}
+.credits li{break-inside:avoid;margin-bottom:6px}
+
+footer{background:var(--night);color:var(--on-night-mute);font-size:14px}
+footer .wrap{padding-block:34px;display:grid;gap:8px}
+footer a{color:var(--seam)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<!-- Matnlarni o'zgartirish bo'yicha qo'llanma: TAHRIRLASH.md
-     Ro'yxatlar (vaqt chizig'i, o'yin, manbalar...) content.js faylida. -->
-<nav><div class="wrap scroll">
-<b>Ikki uyg'onish</b>
-<a href="#vaqt">Vaqt chizig'i</a><a href="#goyalar">G'oyalar xaritasi</a><a href="#stol">Qo'lyozmalar</a><a href="#maqola">Maqola</a><a href="#yol">Ma'rifat yo'li</a><a href="#oyin">Kimniki?</a><a href="#fazilat">13 fazilat</a><a href="#savol">Savol bering</a><a href="#ustoz">O'qituvchilarga</a>
+
+<nav class="top" aria-label="Bo'limlar"><div class="wrap">
+<b>Ikki uyg'onish <span>·</span> ikki qit'a</b>
+<a href="#mavzu">Tadqiqot</a><a href="#adiblar">Ikki adib</a><a href="#siyosat">Adabiyot va siyosat</a><a href="#yol">Reja bekatlari</a><a href="#maqola">Maqola</a><a href="#vaqt">Vaqt chizig'i</a><a href="#goyalar">G'oyalar xaritasi</a><a href="#oyin">Kimniki?</a><a href="#fazilat">13 fazilat</a><a href="#savol">Savol bering</a><a href="#ustoz">O'qituvchilarga</a>
 </div></nav>
 
-<!-- ============ BOSH QISM: sarlavha va kirish matni ============ -->
-<header class="band hero"><div class="wrap">
-<h1>Ikki uyg'onish — ikki qit'a</h1>
-<p class="lead">Benjamin Franklin va Abdurauf Fitrat asarlarida ma'rifatparvarlik va milliy uyg'onish g'oyalari. Ikki shahar, ikki asr, bir savol: <b>ma'rifat millatni qanday uyg'otadi?</b></p>
+<!-- ============ BOSH QISM: ikki shahar panoramasi ============ -->
+<header class="hero">
 <div class="split" id="split" style="--x:50%">
-<svg viewBox="0 0 1200 460" preserveAspectRatio="xMidYMid slice" aria-label="Filadelfiya, XVIII asr">
-<defs><linearGradient id="skyF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c79a"/><stop offset="1" stop-color="#fbe7cf"/></linearGradient>
-<g id="win"><rect width="18" height="26" rx="2" fill="#fff3d6"/><path d="M9 0v26M0 13h18" stroke="#7a3b26" stroke-width="2"/></g></defs>
-<rect width="1200" height="460" fill="url(#skyF)"/>
-<circle cx="260" cy="120" r="56" fill="#fff6e4"/>
-<path d="M0 330 Q300 300 600 320 T1200 315 V460 H0Z" fill="#c98d6b"/>
-<g transform="translate(330 150)"><rect x="70" y="-70" width="60" height="110" fill="#e9e2d4"/><path d="M70 -70 L100 -130 L130 -70Z" fill="#5f6b4e"/><rect x="92" y="-160" width="16" height="32" fill="#e9e2d4"/><rect x="0" y="40" width="200" height="150" fill="#a9452f"/><rect x="0" y="40" width="200" height="12" fill="#e9e2d4"/>
-<use href="#win" x="20" y="70"/><use href="#win" x="60" y="70"/><use href="#win" x="122" y="70"/><use href="#win" x="162" y="70"/><use href="#win" x="20" y="120"/><use href="#win" x="162" y="120"/><rect x="84" y="118" width="32" height="72" rx="14" fill="#5a2418"/><circle cx="100" cy="-20" r="14" fill="#fff" stroke="#5a2418" stroke-width="3"/></g>
-<g fill="#8f3a27"><rect x="40" y="230" width="150" height="110"/><rect x="580" y="240" width="140" height="100"/><rect x="760" y="220" width="120" height="120"/></g>
-<g><use href="#win" x="60" y="260"/><use href="#win" x="100" y="260"/><use href="#win" x="140" y="260"/><use href="#win" x="600" y="270"/><use href="#win" x="650" y="270"/><use href="#win" x="780" y="250"/><use href="#win" x="830" y="250"/></g>
-<path d="M620 120 l20 -10 l-8 22 l14 -4 l-26 34 l8 -24 l-14 4z" fill="#f4d23c"/>
-<path d="M700 110 l40 -30 M740 80 l-4 70" stroke="#333" stroke-width="2" fill="none"/><path d="M700 110 l16 -40 l36 22z" fill="#d9432a"/>
-<rect y="340" width="1200" height="120" fill="#6e3524"/>
-</svg>
-<svg class="r" viewBox="0 0 1200 460" preserveAspectRatio="xMidYMid slice" aria-label="Buxoro, XX asr boshi">
-<defs><linearGradient id="skyB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2a5c"/><stop offset="1" stop-color="#3a7fb8"/></linearGradient>
-<radialGradient id="dome" cx=".35" cy=".3"><stop offset="0" stop-color="#7fe3dc"/><stop offset="1" stop-color="#0c7d78"/></radialGradient></defs>
-<rect width="1200" height="460" fill="url(#skyB)"/>
-<g fill="#fff" opacity=".8"><circle cx="980" cy="70" r="2"/><circle cx="1050" cy="120" r="1.5"/><circle cx="900" cy="40" r="1.5"/><circle cx="1120" cy="60" r="2"/></g>
-<path d="M1040 90 a40 40 0 1 0 30 60 a32 32 0 1 1 -30 -60z" fill="#ffe7a3"/>
-<path d="M0 330 Q300 310 600 325 T1200 320 V460 H0Z" fill="#c9a46a"/>
-<g transform="translate(860 40)"><path d="M10 300 L22 30 L58 30 L70 300Z" fill="#d7b27a"/><g stroke="#a67c45" stroke-width="5"><path d="M18 90h44M16 140h48M14 200h52M12 250h56"/></g><rect x="14" y="10" width="52" height="28" rx="4" fill="#e6c48c"/><path d="M14 10 Q40 -18 66 10Z" fill="#d7b27a"/></g>
-<g><rect x="600" y="230" width="220" height="110" fill="#e0c08a"/><path d="M650 230 a60 60 0 0 1 120 0Z" fill="url(#dome)"/><rect x="680" y="270" width="60" height="70" rx="30" fill="#1d3f8f"/><path d="M610 250h200" stroke="#0f8f8a" stroke-width="6"/></g>
-<g><rect x="950" y="250" width="200" height="90" fill="#d9b67c"/><path d="M990 250 a50 50 0 0 1 100 0Z" fill="url(#dome)"/><rect x="1020" y="285" width="40" height="55" rx="20" fill="#1d3f8f"/></g>
-<g fill="#cfa56a"><rect x="430" y="270" width="150" height="70"/><rect x="1140" y="280" width="80" height="60"/></g>
-<rect y="340" width="1200" height="120" fill="#8a6537"/>
-</svg>
-<div class="handle" id="handle" role="slider" tabindex="0" aria-label="Shaharlar o'rtasidagi chegara" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span>⇆</span></div>
-<div class="tag" style="left:14px">Filadelfiya · XVIII asr</div><div class="tag" style="right:14px">Buxoro · XX asr boshi</div>
+  <img class="west-img" src="img/phila-prospect.jpg" alt="Filadelfiyaning sharqiy manzarasi, XVIII asr gravyurasi">
+  <img class="east-img" src="img/buxoro-kalon.jpg" alt="Buxoro, Minorai Kalon, S.Prokudin-Gorskiy rangli surati">
+  <div class="place l">Filadelfiya · 1768</div>
+  <div class="place r">Buxoro · 1911</div>
+  <div class="seam" id="seam" role="slider" tabindex="0" aria-label="Ikki shahar o'rtasidagi chegara" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span>⇆</span></div>
+  <div class="hero-text"><div class="wrap">
+    <figure class="portrait"><img src="img/franklin.jpg" alt="Benjamin Franklin portreti"><figcaption>Benjamin Franklin</figcaption></figure>
+    <div>
+      <h1>Ikki uyg'onish,<br><em>ikki qit'a</em></h1>
+      <p class="hero-sub">Benjamin Franklin va Abdurauf Fitrat: Amerika ma'rifatparvarligi va o'zbek milliy uyg'onishi qiyosiy adabiyotshunoslik nigohida</p>
+    </div>
+    <figure class="portrait"><img src="img/fitrat-portret.jpg" alt="Abdurauf Fitrat, 1908-yilgi surat"><figcaption>Abdurauf Fitrat</figcaption></figure>
+  </div></div>
 </div>
-</div></header>
-<section class="band" style="background:var(--lapd);padding-top:0"><div class="wrap facts">
-<div><strong>1706–1790</strong>Benjamin Franklin: noshir, olim, diplomat, yozuvchi</div>
-<div><strong>1886–1938</strong>Abdurauf Fitrat: shoir, dramaturg, olim, jadid islohotchisi</div>
-<div><strong>Tipologik qiyos</strong>Bevosita ta'sir emas, o'xshash tarixiy bosqichda tug'ilgan o'xshash g'oyalar</div>
+<div class="hero-foot"><div class="wrap">
+  <div><strong>1706–1790</strong>Benjamin Franklin: noshir, olim, diplomat, Amerika ma'rifatparvari</div>
+  <div><strong>1886–1938</strong>Abdurauf Fitrat: shoir, dramaturg, olim, jadid islohotchisi</div>
+  <div><strong>Tipologik qiyos</strong>Bevosita ta'sir emas: o'xshash tarixiy bosqichda tug'ilgan o'xshash g'oyalar</div>
+</div></div>
+</header>
+
+<!-- ============ BO'LIM: TADQIQOT (matnlar: content.js, 0–1-bo'limlar) ============ -->
+<section class="band" id="mavzu"><div class="wrap">
+  <div class="thesis">
+    <div>
+      <p class="kicker">Dissertatsiya mavzusi</p>
+      <h2 id="mavzuT"></h2>
+      <p class="lead" id="mavzuI"></p>
+      <div class="meta" id="mavzuMeta"></div>
+    </div>
+    <div class="pillars" id="pillars"></div>
+  </div>
+  <div class="plan-h">
+    <p class="kicker">Dissertatsiya rejasi · bandni bossangiz, bekatga o'tasiz</p>
+  </div>
+  <div class="plan" id="plan" aria-label="Dissertatsiya rejasi"></div>
 </div></section>
 
-<!-- ============ BO'LIM: VAQT CHIZIG'I (ro'yxat: content.js, 2-bo'lim) ============ -->
-<section class="band" id="vaqt"><div class="wrap">
-<h2>Ikki ustunli vaqt chizig'i</h2>
-<p class="lead">Ikki hayot va asarlar bir-biri yonida. Har bir voqeani bossangiz, uning g'oyalar xaritasidagi o'rni ko'rsatiladi.</p>
-<div class="tl" id="tl"></div>
+<!-- ============ BO'LIM: IKKI ADIB (asarlar: content.js, wf va wz) ============ -->
+<section class="band alt" id="adiblar"><div class="wrap">
+  <p class="kicker">Ikki adib</p>
+  <h2>Bir g'oya, ikki yo'l</h2>
+  <div class="duo">
+    <article class="figure wst">
+      <figure class="ph wst"><img src="img/franklin.jpg" alt="Benjamin Franklin, J.S.Duplessis portreti" loading="lazy"><figcaption>J.S.Duplessis, taxm. 1785</figcaption></figure>
+      <div>
+        <p class="tag w">Amerika · XVIII asr</p>
+        <h3>Benjamin Franklin</h3>
+        <div class="yrs">1706, Boston — 1790, Filadelfiya</div>
+        <p>Matbaachi, publitsist, olim va davlat arbobi. Amerika ma'rifat davrida hokimiyat tanqidini eng o'tkir ifodalagan mualliflardan biri.</p>
+        <ul id="msF"></ul>
+      </div>
+    </article>
+    <article class="figure est">
+      <figure class="ph est"><img src="img/fitrat-portret.jpg" alt="Abdurauf Fitrat, 1908-yil" loading="lazy"><figcaption>Buxoro, 1908</figcaption></figure>
+      <div>
+        <p class="tag e">Turkiston · XX asr boshi</p>
+        <h3>Abdurauf Fitrat</h3>
+        <div class="yrs">1886, Buxoro — 1938, Toshkent</div>
+        <p>Shoir, dramaturg, adabiyotshunos professor, jadidchilik peshqadami. Buxoro Xalq Respublikasida maorif va xorijiya noziri. Qatag'on qurboni.</p>
+        <ul id="msZ"></ul>
+      </div>
+    </article>
+  </div>
+  <div class="group">
+    <figure class="ph est"><img src="img/fitrat-1908.jpg" alt="Abdurauf Fitrat maslakdoshlari bilan, Buxoro, 1908" loading="lazy"><figcaption>Fitrat (markazda) maslakdoshlari bilan. Buxoro, 1908</figcaption></figure>
+    <div class="txt"><p class="kicker" style="color:var(--seam)">Ma'rifat — jamoaviy ish</p><h3>Junto va "Tarbiyai atfol"</h3><p>Franklin 1727-yilda o'z-o'zini tarbiyalash to'garagi Junto'ni tuzgan. Fitratning buxorolik maslakdoshlari ham 1910-yilda yashirin "Tarbiyai atfol" jamiyatini tuzib, iqtidorli yoshlarni Istanbulga o'qishga yuborgan. Ikkala harakatda ham ma'rifat kichik do'stlar davrasidan boshlanadi.</p></div>
+  </div>
 </div></section>
 
-<!-- ============ BO'LIM: G'OYALAR XARITASI (ro'yxat: content.js, 1-bo'lim) ============ -->
-<section class="band" id="goyalar" style="background:var(--card)"><div class="wrap">
-<h2>G'oyalar xaritasi: o'xshash — farqli — sabab</h2>
-<p class="lead">Qiyos o'qini tanlang: ikki adib bir g'oyani qanday talqin qilgani va farqning tarixiy sababi ketma-ket ochiladi.</p>
-<div class="chips" id="chips"></div>
-<div class="cmp" id="cmp"></div>
+<!-- ============ BO'LIM: ADABIYOT VA SIYOSAT (juftliklar: content.js, siyosat) ============ -->
+<section class="band" id="siyosat"><div class="wrap">
+  <div class="politics-head">
+    <div>
+      <p class="kicker">Adabiyot orqali siyosat</p>
+      <h2>Qalam hokimiyatga javob beradi</h2>
+    </div>
+    <p class="lead">Qiyosiy adabiyotshunoslik adabiyotni faqat adabiyot bilan emas, siyosat, tarix va din bilan ham qiyoslaydi (H.Remak). Franklin ham, Fitrat ham hokimiyat bilan ochiq bahslasha olmagan joyda adabiyot tilida gapirgan: niqob, satira, tarixiy drama orqali.</p>
+  </div>
+  <div class="triptych">
+    <figure class="ph wst"><img src="img/declaration.jpg" alt="J.Trumbull, Mustaqillik deklaratsiyasi" loading="lazy"><figcaption>J.Trumbull, "Mustaqillik deklaratsiyasi", 1819. Franklin loyihani taqdim etuvchilar orasida.</figcaption></figure>
+    <figure class="ph est"><img src="img/buxoro-amir.jpg" alt="Buxoro amiri Olimxon" loading="lazy" style="object-position:50% 22%"><figcaption>Buxoro amiri Olimxon, 1911. Fitrat tanqid qilgan mutlaq hokimiyat.</figcaption></figure>
+    <figure class="ph est"><img src="img/buxoro-zindon.jpg" alt="Buxoro zindoni" loading="lazy"><figcaption>Buxoro zindoni, 1911. Istibdodning ko'rinishi.</figcaption></figure>
+  </div>
+  <div class="pairs" id="pairs"></div>
+  <div class="method">
+    <div><b>Tipologik qiyos</b>V.Jirmunskiy: o'xshash ijtimoiy bosqich o'xshash adabiy hodisani tug'diradi, ta'sir bo'lmasa ham.</div>
+    <div><b>Fanlararo qiyos</b>H.Remak: adabiyot siyosat, din va tarix bilan bir tizimda o'rganiladi.</div>
+    <div><b>Niqob poetikasi</b>Begona hukmdor, chet ellik sayyoh, o'tmish voqeasi: senzura ostida haqiqatni aytish usuli.</div>
+  </div>
 </div></section>
 
-<!-- ============ BO'LIM: QO'LYOZMALAR (ro'yxat: content.js, 3-bo'lim) ============ -->
-<section class="band" id="stol"><div class="wrap">
-<h2>Raqamli "Ikki qo'lyozma" stoli</h2>
-<p class="lead">Asosiy asarlar va ulardagi niqob (persona) usuli. Niqob yorlig'i ikki adibning eng yaqin poetik nuqtasini ko'rsatadi.</p>
-<div class="desk">
-<div class="ms" style="border-top:4px solid var(--red)"><h3>Franklin</h3><ul id="msF"></ul></div>
-<div class="ms" style="border-top:4px solid var(--tq)"><h3>Fitrat</h3><ul id="msZ"></ul></div>
-</div>
+<!-- ============ BO'LIM: REJA BEKATLARI (bekatlar va boblar: content.js) ============ -->
+<section class="band alt" id="yol"><div class="wrap">
+  <div class="road-head">
+    <div>
+      <p class="kicker">Ma'rifat yo'li · dissertatsiya rejasi bo'yicha</p>
+      <h2>To'qqiz bekat, uch bob</h2>
+      <p class="lead" style="margin:0">Har bir bekat rejadagi bitta paragraf: asosiy g'oya, Franklin, Fitrat, qiyosiy xulosa va muhokama uchun savol.</p>
+    </div>
+    <div class="progress"><span class="note" id="progT">0 / 9 bekat o'tildi</span><div class="bar"><i id="prog"></i></div></div>
+  </div>
+  <div class="bobtabs" role="tablist" id="bobtabs"></div>
+  <p class="bobname" id="bobname"></p>
+  <div class="stations" id="stations"></div>
+  <div class="final">
+    <figure class="ph est"><img src="img/buxoro-hovli.jpg" alt="Buxoro hovlisi, 1911" loading="lazy"><figcaption>Buxoro, 1911</figcaption></figure>
+    <div class="txt"><p class="kicker" style="color:var(--seam)">Umumiy xulosa</p><p id="umumiyX"></p></div>
+  </div>
 </div></section>
 
-<!-- ============ BO'LIM: MAQOLA: despotik hokimiyat (matn shu yerda) ============ -->
+<!-- ============ BO'LIM: MAQOLA — despotik hokimiyat (matn shu yerda) ============ -->
 <section class="band" id="maqola"><div class="wrap">
-<p class="note" style="margin:0 0 6px;color:var(--red);font-weight:700;letter-spacing:.06em">FITRAT TAVALLUDINING 140 YILLIGIGA</p>
+<p class="kicker">Fitrat tavalludining 140 yilligiga · maqola</p>
 <h2>Despotik hokimiyat tanqidi: "Abulfayzxon" va Franklin pamfletlari</h2>
 <p class="lead">Fitratning "Abulfayzxon" tarixiy dramasi (1924) va Franklinning 1773-yilgi ikki siyosiy pamfleti tipologik qiyosda. Bu yerda bevosita ta'sir emas, zulmning turli shakllarida bir xil qonuniyatni ko'rgan ikki adib qiyoslanadi.</p>
 <div class="abs">
@@ -220,17 +425,17 @@ footer{background:var(--lapd);color:#c5d3f5;font-size:14px}
 </div>
 <div class="dsp">
 <details open><summary><span>1</span>Hokimiyat qonuniyligining inqirozi</summary><div class="dg">
-<div class="f"><q>Xon hazrat! Dunyoda har kim o'z kuchiga qarabgina o'run tutadir</q><small>Fitrat, "Abulfayzxon" [5; 205]</small><p>Qonuniylik sulolaviy va diniy: xon nomigagina xon, qozi esa kuch egasiga fatvo beradi.</p></div>
-<div class="z"><q>a great Empire, like a great Cake, is most easily diminished at the Edges</q><small>Franklin, "Rules…" [8]</small><p>Qonuniylik huquqqa tayanadi: fuqarolik huquqlari, sud mustaqilligi, vakillik.</p></div></div></details>
+<div class="z"><q>a great Empire, like a great Cake, is most easily diminished at the Edges</q><small>Franklin, "Rules…" [8]</small><p>Qonuniylik huquqqa tayanadi: fuqarolik huquqlari, sud mustaqilligi, vakillik.</p></div>
+<div class="f"><q>Xon hazrat! Dunyoda har kim o'z kuchiga qarabgina o'run tutadir</q><small>Fitrat, "Abulfayzxon" [5; 205]</small><p>Qonuniylik sulolaviy va diniy: xon nomigagina xon, qozi esa kuch egasiga fatvo beradi.</p></div></div></details>
 <details><summary><span>2</span>Zo'ravonlikning axloqiy bahosi</summary><div class="dg">
-<div class="f"><q>Podshohliq qon bilan sug'orilaturgan bir og'ochdir</q><small>Fitrat, "Abulfayzxon" [5; 183]</small><p>Fojia orqali: zo'ravonlik zanjiri tuzumning o'zini yeb bitiradi.</p></div>
-<div class="z"><q>Such is our Pleasure</q><small>Franklin, "An Edict…" [7]</small><p>Satira orqali: qonun o'rnida hukmdorning xohishi turadi.</p></div></div></details>
+<div class="z"><q>Such is our Pleasure</q><small>Franklin, "An Edict…" [7]</small><p>Satira orqali: qonun o'rnida hukmdorning xohishi turadi.</p></div>
+<div class="f"><q>Podshohliq qon bilan sug'orilaturgan bir og'ochdir</q><small>Fitrat, "Abulfayzxon" [5; 183]</small><p>Fojia orqali: zo'ravonlik zanjiri tuzumning o'zini yeb bitiradi.</p></div></div></details>
 <details><summary><span>3</span>Ichki parchalanish va tashqi kuch</summary><div class="dg">
-<div class="f"><q>Har o'lkani urushub olmoq siyosat emas. Urush choralarning eng so'nggisidir</q><small>Nodirshoh tilidan [5; 198]</small><p>Saroydagi bo'linish yurtni begona hukmdorga topshiradi.</p></div>
-<div class="z"><q>Opposition to your Edicts is Treason</q><small>Franklin, "Rules…" [9]</small><p>Imperiya parchalanishni o'zi tezlashtiradi; mustamlakalar uchun bu mustaqillik istiqboli.</p></div></div></details>
+<div class="z"><q>Opposition to your Edicts is Treason</q><small>Franklin, "Rules…" [9]</small><p>Imperiya parchalanishni o'zi tezlashtiradi; mustamlakalar uchun bu mustaqillik istiqboli.</p></div>
+<div class="f"><q>Har o'lkani urushub olmoq siyosat emas. Urush choralarning eng so'nggisidir</q><small>Nodirshoh tilidan [5; 198]</small><p>Saroydagi bo'linish yurtni begona hukmdorga topshiradi.</p></div></div></details>
 <details><summary><span>4</span>Niqob: umumiy badiiy vosita</summary><div class="dg">
-<div class="f"><q>O'tmish va begona yurt voqeasi</q><small>Tarixiy niqob</small><p>XVIII asr Buxorosi orqali zamondoshlarga saboq aytiladi.</p></div>
-<div class="z"><q>a modern Simpleton</q><small>Soxta muallif niqobi</small><p>O'quvchi o'z hukumatini begona hukmdor qiyofasida ko'radi.</p></div></div></details>
+<div class="z"><q>a modern Simpleton</q><small>Soxta muallif niqobi</small><p>O'quvchi o'z hukumatini begona hukmdor qiyofasida ko'radi.</p></div>
+<div class="f"><q>O'tmish va begona yurt voqeasi</q><small>Tarixiy niqob</small><p>XVIII asr Buxorosi orqali zamondoshlarga saboq aytiladi.</p></div></div></details>
 </div>
 <div class="sum"><b>Xulosa.</b> Ikki adib ham despotik tuzum tashqi zarbadan emas, ichki tanazzuldan yemirilishini ko'rsatadi. Fitrat milliy davlatchilik tanazzulga yuz tutgan davrda, Franklin yangi davlat tug'ilishi arafasida yozgan. Umumiy xulosa: adolatsiz kuch oxir-oqibat o'zini o'zi yo'q qiladi.</div>
 <details class="src"><summary>Maqolada foydalanilgan manbalar</summary><ol>
@@ -252,149 +457,199 @@ footer{background:var(--lapd);color:#c5d3f5;font-size:14px}
 <p class="note">Muallif: Ilyasova Nadira Dosmurat qizi, O'zbekiston davlat jahon tillari universiteti mustaqil tadqiqotchisi.</p>
 </div></section>
 
-<!-- ============ BO'LIM: MA'RIFAT YO'LI (boblar: content.js, 4-bo'lim) ============ -->
-<section class="band" id="yol" style="background:var(--card)"><div class="wrap">
-<h2>Ma'rifat yo'li: dissertatsiya bekatlari</h2>
-<p class="lead">Har bir bob bitta bekat: 60 soniyalik video, qisqa slaydlar, asosiy xulosa va bitta savol. Bekatni o'tganingizni belgilang.</p>
-<div class="bar"><i id="prog"></i></div>
-<div class="road" id="road"></div>
-<p class="note">Bob va paragraf nomlari dissertatsiya rejasi kelgach aniq matn bilan almashtiriladi.</p>
+<!-- ============ BO'LIM: VAQT CHIZIG'I (content.js, ev) ============ -->
+<section class="band alt" id="vaqt"><div class="wrap">
+  <p class="kicker">Vaqt chizig'i</p>
+  <h2>Ikki hayot yonma-yon</h2>
+  <p class="lead">Voqeani bossangiz, g'oyalar xaritasidagi tegishli qiyos o'qi ochiladi.</p>
+  <div class="tl" id="tl"></div>
 </div></section>
 
-<!-- ============ BO'LIM: KIMNIKI? O'YINI (savollar: content.js, 5-bo'lim) ============ -->
-<section class="band" id="oyin"><div class="wrap">
-<div class="quiz">
-<p style="margin:0;color:#c5d3f5">Kimniki? · <span id="qn"></span></p>
-<h3 id="qq"></h3>
-<div class="qa"><button data-a="F">Franklin</button><button data-a="Z">Fitrat</button></div>
-<div class="qx" id="qx" aria-live="polite"></div>
-<button class="btn" id="qnext" style="border-color:#fff;color:#fff">Keyingi savol</button>
-<span id="qs" style="margin-left:12px"></span>
-</div>
+<!-- ============ BO'LIM: G'OYALAR XARITASI (content.js, axes) ============ -->
+<section class="band" id="goyalar"><div class="wrap">
+  <p class="kicker">G'oyalar xaritasi</p>
+  <h2>O'xshash, farqli va sababi</h2>
+  <p class="lead">Qiyos o'qini tanlang.</p>
+  <div class="chips" id="chips"></div>
+  <div class="cmp" id="cmp"></div>
 </div></section>
 
-<!-- ============ BO'LIM: 13 FAZILAT (content.js, 6-bo'lim) ============ -->
-<section class="band" id="fazilat" style="background:var(--tqs)"><div class="wrap">
-<h2>O'zingni sinab ko'r: 13 fazilat haftasi</h2>
-<p class="lead">Franklin "Avtobiografiya"sida fazilatlarni jadval asosida, haftama-hafta mashq qilganini tasvirlaydi. Shu usulni 7 kun sinab ko'ring: har kuni fazilatga amal qilgan bo'lsangiz, katakchani belgilang.</p>
-<div class="scroll"><table class="vt" id="vt"></table></div>
-<p class="note">Fazilat nomlarining o'zbekcha tarjimasi tadqiqotchiniki. Belgilar faqat sizning brauzeringizda saqlanadi.</p>
+<!-- ============ BO'LIM: KIMNIKI? O'YINI (content.js, qs) ============ -->
+<section class="band alt" id="oyin"><div class="wrap">
+  <div class="quiz">
+    <figure class="ph est"><img src="img/buxoro-labihovuz.jpg" alt="Buxoro, Labi hovuz, 1911" loading="lazy"><figcaption>Buxoro, Labi hovuz, 1911</figcaption></figure>
+    <div class="qbody">
+      <p class="kicker" style="color:var(--seam)">Kimniki? · <span id="qn"></span></p>
+      <h3 id="qq"></h3>
+      <div class="qa"><button data-a="F">Franklin</button><button data-a="Z">Fitrat</button></div>
+      <div class="qx" id="qx" aria-live="polite"></div>
+      <button class="btn" id="qnext">Keyingi savol</button> <span id="qs" style="margin-left:12px"></span>
+    </div>
+  </div>
 </div></section>
 
-<!-- ============ BO'LIM: SAVOL BERING (javoblar: content.js, 7-bo'lim) ============ -->
-<section class="band" id="savol"><div class="wrap">
-<h2>Savol bering</h2>
-<p class="lead">Ikki adib, asarlar yoki qiyos haqida so'rang. Javoblar faqat shu sayt materiallaridan olinadi.</p>
-<form class="ask" id="askf"><input id="askq" placeholder="Masalan: Munozara, niqob, ta'lim islohoti, Abulfayzxon" aria-label="Savolingiz"><button class="btn on">So'rash</button></form>
-<div class="ans" id="ans">Kalit so'z kiriting: javob shu yerda chiqadi.</div>
-<p class="note">Keyingi bosqichda bu bo'limga dissertatsiya matniga tayanadigan AI yordamchi ulanadi.</p>
+<!-- ============ BO'LIM: 13 FAZILAT (content.js, vs) ============ -->
+<section class="band" id="fazilat"><div class="wrap">
+  <p class="kicker">Franklin usuli</p>
+  <h2>O'zingni sinab ko'r: 13 fazilat haftasi</h2>
+  <p class="lead">Franklin "Avtobiografiya"sida fazilatlarni jadval asosida, haftama-hafta mashq qilganini tasvirlaydi. 7 kun sinab ko'ring: amal qilgan kuningizni belgilang.</p>
+  <div class="scroll"><table class="vt" id="vt"></table></div>
+  <p class="note">Fazilat nomlarining o'zbekcha tarjimasi tadqiqotchiniki. Belgilar faqat sizning brauzeringizda saqlanadi.</p>
 </div></section>
 
-<!-- ============ BO'LIM: O'QITUVCHILARGA (adabiyotlar: content.js, 8-bo'lim) ============ -->
-<section class="band" id="ustoz" style="background:var(--card)"><div class="wrap">
-<h2>O'qituvchilar va tadqiqotchilar burchagi</h2>
-<div class="grid3">
-<div class="box"><h3>Dars ishlanmasi: "Niqob ortidagi ma'rifatparvar"</h3><ol>
-<li>Kirish (5 daq.): ikki shahar panoramasi bilan savol qo'yish.</li>
-<li>Matn bilan ishlash (15 daq.): Poor Richard va "Hind sayyohi" niqoblarini taqqoslash.</li>
-<li>Guruh ishi (15 daq.): "O'xshash — farqli — sabab" jadvalini to'ldirish.</li>
-<li>Yakun (10 daq.): "Kimniki?" o'yini va xulosa.</li></ol></div>
-<div class="box"><h3>Asosiy adabiyotlar</h3><ul id="refs"></ul></div>
-<div class="box"><h3>Fikr-mulohaza</h3><p class="note" style="margin-top:0">Saytdan darsda yoki ishda foydalangan bo'lsangiz, yozib qoldiring.</p>
-<form id="fb"><textarea id="fbt" aria-label="Fikringiz"></textarea><button class="btn on" style="margin-top:8px">Saqlash</button></form>
-<p class="note" id="fbm">Hozircha javob shu brauzerda saqlanadi. Javoblarni yig'ish uchun keyinroq forma havolasi qo'shiladi.</p></div>
-</div>
+<!-- ============ BO'LIM: SAVOL BERING (content.js, savolJavob) ============ -->
+<section class="band alt" id="savol"><div class="wrap">
+  <p class="kicker">Savol bering</p>
+  <h2>Sayt materiallaridan javob</h2>
+  <form class="ask" id="askf"><input id="askq" placeholder="Masalan: Munozara, Hind ixtilolchilari, niqob, yangilik" aria-label="Savolingiz"><button class="btn on">So'rash</button></form>
+  <div class="ans" id="ans">Kalit so'z kiriting: javob shu yerda chiqadi.</div>
+</div></section>
+
+<!-- ============ BO'LIM: O'QITUVCHILARGA (content.js, refs) ============ -->
+<section class="band" id="ustoz"><div class="wrap">
+  <p class="kicker">O'qituvchilar va tadqiqotchilar</p>
+  <h2>Darsda foydalanish uchun</h2>
+  <div class="grid3">
+    <div class="box"><h3>Dars ishlanmasi: "Niqob ortidagi ma'rifatparvar"</h3><ol>
+      <li>Kirish (5 daq.): ikki shahar panoramasi bilan savol qo'yish.</li>
+      <li>Matn bilan ishlash (15 daq.): Poor Richard va "Hind sayyohi bayonoti" niqoblarini taqqoslash.</li>
+      <li>Guruh ishi (15 daq.): "O'xshash — farqli — sabab" jadvalini to'ldirish.</li>
+      <li>Yakun (10 daq.): "Kimniki?" o'yini va bekat savollari.</li></ol></div>
+    <div class="box"><h3>Asosiy adabiyotlar</h3><ul id="refs"></ul></div>
+    <div class="box"><h3>Fikr-mulohaza</h3><p class="note" style="margin-top:0">Saytdan darsda foydalangan bo'lsangiz, yozib qoldiring.</p>
+      <form id="fb"><textarea id="fbt" aria-label="Fikringiz"></textarea><button class="btn on" style="margin-top:8px">Saqlash</button></form>
+      <p class="note" id="fbm">Hozircha fikr shu brauzerda saqlanadi.</p></div>
+  </div>
+  <h3 style="margin-top:44px">Rasmlar manbasi</h3>
+  <p class="note">Barcha rasmlar Wikimedia Commons'dan olingan, jamoat mulki (public domain).</p>
+  <ol class="credits">
+    <li>Benjamin Franklin. J.S.Duplessis portreti, taxm. 1785.</li>
+    <li>Abdurauf Fitrat maslakdoshlari bilan. Buxoro, 1908.</li>
+    <li>An East Prospect of the City of Philadelphia. Scull va Heap asosida, 1768.</li>
+    <li>W.R.Birch, "Views of Philadelphia", 1800: shahar porti, High Street, kutubxona.</li>
+    <li>J.Trumbull, "Declaration of Independence", 1819.</li>
+    <li>S.M.Prokudin-Gorskiy, Buxoro rangli suratlari, 1905–1915 (AQSH Kongressi kutubxonasi).</li>
+    <li>Fitrat, "Qiyomat", 1935-yilgi nashr sahifasi.</li>
+  </ol>
 </div></section>
 
 <!-- ============ PASTKI QISM (footer) ============ -->
-<footer class="band"><div class="wrap">
-<p style="margin:0">"Ikki uyg'onish — ikki qit'a" · 10.00.06 – Qiyosiy adabiyotshunoslik, chog'ishtirma tilshunoslik va tarjimashunoslik ixtisosligi bo'yicha tadqiqotning amaliy platformasi.</p>
-<p style="margin:8px 0 0">Doimiy manzil: <a href="https://ikki-uygonish.vercel.app" style="color:#fff">ikki-uygonish.vercel.app</a></p>
+<footer><div class="wrap">
+  <p style="margin:0">"Ikki uyg'onish — ikki qit'a" · <span id="footIx"></span>. Tadqiqotning amaliy platformasi.</p>
+  <p style="margin:0">Muallif: <span id="footM"></span> · Doimiy manzil: <a href="https://ikki-uygonish.vercel.app">ikki-uygonish.vercel.app</a></p>
 </div></footer>
 
 <script src="content.js"></script>
 <script>
 {
+const S=window.SAYT;
 const $=s=>document.querySelector(s);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
-/* split slider */
-const sp=$('#split'),hd=$('#handle');
-const setX=p=>{p=Math.max(4,Math.min(96,p));sp.style.setProperty('--x',p+'%');hd.setAttribute('aria-valuenow',Math.round(p))};
+/* hero slider */
+const sp=$('#split'),sm=$('#seam');
+const setX=p=>{p=Math.max(4,Math.min(96,p));sp.style.setProperty('--x',p+'%');sp.style.setProperty('--ex',Math.max(0,(p-30)/70*100)+'%');sm.setAttribute('aria-valuenow',Math.round(p))};
 let drag=false;
 const mv=e=>{if(!drag)return;const r=sp.getBoundingClientRect();setX((e.clientX-r.left)/r.width*100)};
-sp.addEventListener('pointerdown',e=>{drag=true;sp.setPointerCapture(e.pointerId);mv(e)});
-sp.addEventListener('pointermove',mv);sp.addEventListener('pointerup',()=>drag=false);
-hd.addEventListener('keydown',e=>{const v=+hd.getAttribute('aria-valuenow');if(e.key==='ArrowLeft')setX(v-5);if(e.key==='ArrowRight')setX(v+5)});
+sp.addEventListener('pointerdown',e=>{drag=true;try{sp.setPointerCapture(e.pointerId)}catch(_){}mv(e)});
+sp.addEventListener('pointermove',mv);sp.addEventListener('pointerup',()=>drag=false);sp.addEventListener('pointercancel',()=>drag=false);
+sm.addEventListener('keydown',e=>{const v=+sm.getAttribute('aria-valuenow');if(e.key==='ArrowLeft'){setX(v-5);e.preventDefault()}if(e.key==='ArrowRight'){setX(v+5);e.preventDefault()}});
 
-/* ideas (qiyos o'qlari) */
-const axes=SAYT.axes;
+/* mavzu */
+$('#mavzuT').textContent=S.mavzu;
+$('#mavzuI').textContent=S.mavzuIzoh;
+$('#mavzuMeta').innerHTML=`<span><b>${esc(S.muallif)}</b></span><span>${esc(S.muassasa)}</span><span>${esc(S.ixtisoslik)}</span>`;
+$('#pillars').innerHTML=S.tadqiqot.map(x=>`<div><h3>${esc(x.k)}</h3><p>${esc(x.t)}</p></div>`).join('');
+$('#footIx').textContent=S.ixtisoslik;$('#footM').textContent=S.muallif;
+const bobOf=r=>Math.max(0,Math.min(S.boblar.length-1,parseInt(r,10)-1||0));
+const inBob=i=>S.bekatlar.filter(s=>bobOf(s.raqam)===i);
+$('#plan').innerHTML=S.boblar.map((b,i)=>`<section><div class="bn">${esc(b.bob)} BOB</div><h3>${esc(b.nom)}</h3><ol>${inBob(i).map(s=>`<li><button data-go="${esc(s.raqam)}"><b>${esc(s.raqam)}</b><span>${esc(s.nom)}</span></button></li>`).join('')}<li><button data-go="x${i}"><b>✓</b><span>${esc(b.bob)} bob bo'yicha xulosa</span></button></li></ol></section>`).join('');
+
+/* adiblar */
+const li=w=>`<li><b>${esc(w[0])}</b> <em>${esc(w[1])}</em>${w[2]==='niqob'?'<span class="pill">niqob</span>':''}</li>`;
+$('#msF').innerHTML=S.wf.map(li).join('');$('#msZ').innerHTML=S.wz.map(li).join('');
+
+/* siyosat */
+$('#pairs').innerHTML=S.siyosat.map(p=>`<div class="pair"><div class="side f"><small>Franklin</small><b>${esc(p.f)}</b></div><div class="mid">${esc(p.m)}</div><div class="side z"><small>Fitrat</small><b>${esc(p.z)}</b></div><p class="t">${esc(p.t)}</p></div>`).join('');
+
+/* reja bekatlari */
+let done=store.get('bekat2',[]);if(!Array.isArray(done))done=[];
 let cur=0;
-const showAx=i=>{cur=i;
+const total=S.bekatlar.length;
+$('#bobtabs').innerHTML=S.boblar.map((b,i)=>`<button role="tab" aria-selected="${i===0}" data-i="${i}"><b>${esc(b.bob)} BOB</b><span>${inBob(i).map(s=>esc(s.raqam)).join(' · ')}</span></button>`).join('');
+const fig=(src,cap,cls)=>`<figure class="ph ${cls}"><img src="${esc(src)}" alt="${esc(cap)}" loading="lazy"><figcaption>${esc(cap)}</figcaption></figure>`;
+const drawRoad=()=>{
+  const b=S.boblar[cur];
+  $('#bobname').textContent=b.bob+' BOB. '+b.nom;
+  document.querySelectorAll('#bobtabs button').forEach((t,i)=>t.setAttribute('aria-selected',i===cur));
+  const nav=`<div class="bobnav">${cur>0?`<button class="btn" data-bob="${cur-1}">← ${esc(S.boblar[cur-1].bob)} bob</button>`:'<span></span>'}${cur<S.boblar.length-1?`<button class="btn on" data-bob="${cur+1}">${esc(S.boblar[cur+1].bob)} bobga o'tish →</button>`:''}</div>`;
+  $('#stations').innerHTML=inBob(cur).map(s=>{const d=done.includes(s.raqam);return `<article class="station${d?' done':''}" id="b${esc(s.raqam)}">
+  <div class="st-pics">${fig(s.rF,s.iF,'wst')}${fig(s.rZ,s.iZ,'est')}</div>
+  <div class="st-body">
+   <div class="st-top"><span class="st-num">${esc(s.raqam)}</span><div><h3>${esc(s.nom)}</h3><p class="st-idea">${esc(s.g)}</p></div></div>
+   <div class="st-cols"><div class="f"><small>Franklin</small>${esc(s.f)}</div><div class="z"><small>Fitrat</small>${esc(s.z)}</div></div>
+   <p class="st-q"><b>Qiyosiy xulosa</b>${esc(s.q)}</p>
+   <div class="st-foot"><p><b>Savol:</b> ${esc(s.savol)}</p><button class="btn${d?' on':''}" data-done="${esc(s.raqam)}" aria-pressed="${d}">${d?"O'tildi ✓":"Bekatni o'tdim"}</button></div>
+  </div></article>`}).join('')+`<div class="bobx" id="bx${cur}"><b>${esc(b.bob)} bob bo'yicha xulosa</b><p>${esc(b.xulosa)}</p></div>`+nav;
+  $('#prog').style.width=done.length/total*100+'%';
+  $('#progT').textContent=`${done.length} / ${total} bekat o'tildi`;
+};
+const goTo=id=>{const el=document.getElementById(id)||$('#yol');el.scrollIntoView({behavior:'smooth',block:'start'})};
+$('#bobtabs').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;cur=+t.dataset.i;drawRoad()});
+$('#stations').addEventListener('click',e=>{
+  const nb=e.target.closest('[data-bob]');if(nb){cur=+nb.dataset.bob;drawRoad();goTo('bobtabs');return}
+  const t=e.target.closest('[data-done]');if(!t)return;const r=t.dataset.done;done=done.includes(r)?done.filter(x=>x!==r):[...done,r];store.set('bekat2',done);drawRoad()});
+$('#plan').addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(!t)return;const g=t.dataset.go;cur=g[0]==='x'?+g.slice(1):bobOf(g);drawRoad();goTo(g[0]==='x'?'bx'+cur:'b'+g)});
+$('#umumiyX').textContent=S.umumiyXulosa;
+drawRoad();
+
+/* maqola tillari */
+$('#absl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#absl button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.abs>div[data-l]').forEach(d=>d.hidden=d.dataset.l!==b.dataset.l)});
+
+/* g'oyalar xaritasi */
+const axes=S.axes;
+const showAx=i=>{
 $('#chips').innerHTML=axes.map((a,j)=>`<button class="btn${j===i?' on':''}" data-i="${j}">${esc(a.n)}</button>`).join('');
 const a=axes[i];
-$('#cmp').innerHTML=`<div class="f"><div class="k">1 · Franklin</div><p>${esc(a.f)}</p></div><div class="z"><div class="k">2 · Fitrat</div><p>${esc(a.z)}</p></div><div class="s"><div class="k">3 · Farq sababi</div><p>${esc(a.s)}</p></div>`;
-[...$('#cmp').children].forEach((d,j)=>setTimeout(()=>d.classList.add('show'),120+j*260));};
+$('#cmp').innerHTML=`<div class="f pre"><div class="k">Franklin</div><p>${esc(a.f)}</p></div><div class="z pre"><div class="k">Fitrat</div><p>${esc(a.z)}</p></div><div class="s pre"><div class="k">Farq sababi</div><p>${esc(a.s)}</p></div>`;
+[...$('#cmp').children].forEach((d,j)=>setTimeout(()=>d.classList.remove('pre'),80+j*200));};
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showAx(+b.dataset.i)});
 showAx(0);
 
-/* timeline */
-const ev=SAYT.ev;
-const F=ev.filter(e=>e[1]==="F"),Z=ev.filter(e=>e[1]==="Z"),n=Math.max(F.length,Z.length);
-const cell=(e,c)=>e?`<div class="ev ${c}" ${e[3]?`data-ax="${esc(e[3])}" tabindex="0"`:''}><b>${esc(e[2])}</b>${e[3]?`<small>${esc(e[3])} →</small>`:''}</div>`:`<div class="ev empty"></div>`;
-let h=`<div class="h">Benjamin Franklin</div><div class="h"></div><div class="h">Abdurauf Fitrat</div>`;
+/* vaqt chizig'i */
+const F=S.ev.filter(e=>e[1]==="F"),Z=S.ev.filter(e=>e[1]==="Z"),n=Math.max(F.length,Z.length);
+const cell=(e,c)=>e?`<div class="ev ${c}" ${e[3]?`data-ax="${esc(e[3])}" tabindex="0" role="button"`:''}><b>${esc(e[2])}</b>${e[3]?`<small>${esc(e[3])} →</small>`:''}</div>`:`<div class="ev empty"></div>`;
+let h=`<div class="h w">Benjamin Franklin</div><div class="h"></div><div class="h e">Abdurauf Fitrat</div>`;
 for(let i=0;i<n;i++){const a=F[i],b=Z[i];h+=cell(a,'tf')+`<div class="yr">${a?a[0]:''}${a&&b?' · ':''}${b?b[0]:''}</div>`+cell(b,'tz')}
 $('#tl').innerHTML=h;
-const goAx=t=>{const ax=t.closest('[data-ax]');if(!ax)return;showAx(axes.findIndex(a=>a.n===ax.dataset.ax));$('#goyalar').scrollIntoView()};
+const goAx=t=>{const ax=t.closest('[data-ax]');if(!ax)return;const i=axes.findIndex(a=>a.n===ax.dataset.ax);if(i<0)return;showAx(i);$('#goyalar').scrollIntoView({behavior:'smooth'})};
 $('#tl').addEventListener('click',e=>goAx(e.target));
 $('#tl').addEventListener('keydown',e=>{if(e.key==='Enter')goAx(e.target)});
 
-/* manuscripts */
-const wf=SAYT.wf;
-const wz=SAYT.wz;
-const li=w=>`<li><b>${esc(w[0])}</b> <em>${esc(w[1])}</em>${w[2]==='niqob'?'<span class="pill">niqob</span>':''}</li>`;
-$('#msF').innerHTML=wf.map(li).join('');$('#msZ').innerHTML=wz.map(li).join('');
-
-/* journey */
-const st=SAYT.st;
-let done=store.get('bekat',[]);
-const drawRoad=()=>{$('#road').innerHTML=st.map((s,i)=>`<div class="st${done.includes(i)?' done':''}"><div class="dot">${i+1}</div><div class="sc"><h3>${esc(s[0])}: ${esc(s[1])}</h3>
-<div class="media"><div><b>▶ Video</b>60 soniyalik rolik joyi</div><div><b>Slaydlar</b>5–7 slaydlik taqdimot joyi</div><div><b>Asosiy xulosa</b>Bobning bir jumlalik natijasi</div></div>
-<button class="btn${done.includes(i)?' on':''}" data-i="${i}">${done.includes(i)?"O'tildi ✓":"Bekatni o'tdim"}</button></div></div>`).join('');
-$('#prog').style.width=done.length/st.length*100+'%'};
-$('#road').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;done=done.includes(i)?done.filter(x=>x!==i):[...done,i];store.set('bekat',done);drawRoad()});
-drawRoad();
-
-/* quiz */
-const qs=SAYT.qs;
-let qi=0,sc=0,ans=false;
+/* o'yin */
+const qs=S.qs;let qi=0,sc=0,ans=false;
 const showQ=()=>{ans=false;$('#qn').textContent=`${qi+1} / ${qs.length}`;$('#qq').textContent=qs[qi][0];$('#qx').textContent='';document.querySelectorAll('.qa button').forEach(b=>b.className='');$('#qs').textContent=`Ball: ${sc}`};
 document.querySelector('.qa').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||ans)return;ans=true;const ok=b.dataset.a===qs[qi][1];if(ok)sc++;b.className=ok?'ok':'no';
 $('#qx').textContent=(ok?"To'g'ri! ":"Aslida "+(qs[qi][1]==='F'?'Franklin':'Fitrat')+". ")+qs[qi][2];$('#qs').textContent=`Ball: ${sc}`});
 $('#qnext').addEventListener('click',()=>{qi=(qi+1)%qs.length;if(qi===0)sc=0;showQ()});
 showQ();
 
-/* virtues */
-const vs=SAYT.vs;
+/* 13 fazilat */
 let vk=store.get('fazilat',{});
-$('#vt').innerHTML=`<tr><th>Fazilat</th>${[1,2,3,4,5,6,7].map(d=>`<th>${d}-kun</th>`).join('')}</tr>`+vs.map((v,i)=>`<tr><td>${esc(v)}</td>${[0,1,2,3,4,5,6].map(d=>`<td><input type="checkbox" aria-label="${esc(v)}, ${d+1}-kun" data-k="${i}-${d}" ${vk[i+'-'+d]?'checked':''}></td>`).join('')}</tr>`).join('');
+$('#vt').innerHTML=`<tr><th>Fazilat</th>${[1,2,3,4,5,6,7].map(d=>`<th>${d}-kun</th>`).join('')}</tr>`+S.vs.map((v,i)=>`<tr><td>${esc(v)}</td>${[0,1,2,3,4,5,6].map(d=>`<td><input type="checkbox" aria-label="${esc(v)}, ${d+1}-kun" data-k="${i}-${d}" ${vk[i+'-'+d]?'checked':''}></td>`).join('')}</tr>`).join('');
 $('#vt').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;vk[k]=e.target.checked;store.set('fazilat',vk)});
 
-/* ask (local knowledge) */
-const kb=[...axes.map(a=>({k:a.n,t:`${a.n}. Franklin: ${a.f} Fitrat: ${a.z} Farq sababi: ${a.s}`})),...SAYT.savolJavob];
+/* savol bering */
+const kb=[...axes.map(a=>({k:a.n,t:`${a.n}. Franklin: ${a.f} Fitrat: ${a.z} Farq sababi: ${a.s}`})),
+ ...S.bekatlar.map(s=>({k:s.raqam+' '+s.nom,t:`${s.raqam}. ${s.nom} — ${s.q}`})),
+ ...S.tadqiqot.map(x=>({k:x.k,t:`${x.k}. ${x.t}`})),...S.savolJavob];
 $('#askf').addEventListener('submit',e=>{e.preventDefault();const q=$('#askq').value.toLowerCase().trim();const ws=q.split(/\s+/).filter(w=>w.length>2);
 const hits=kb.map(x=>({x,s:ws.filter(w=>(x.k+' '+x.t).toLowerCase().includes(w.slice(0,Math.max(4,w.length-2)))).length})).filter(h=>h.s).sort((a,b)=>b.s-a.s).slice(0,2);
-$('#ans').innerHTML=hits.length?hits.map(h=>`<p style="margin:0 0 10px">${esc(h.x.t)}</p>`).join(''):"Bu savolga hozircha material yo'q. Boshqa kalit so'z bilan urinib ko'ring: niqob, satira, ta'lim, Munozara, fazilat."});
+$('#ans').innerHTML=hits.length?hits.map(h=>`<p style="margin:0 0 10px">${esc(h.x.t)}</p>`).join(''):"Bu savolga hozircha material yo'q. Boshqa kalit so'z bilan urinib ko'ring: Munozara, niqob, satira, yangilik, Hind ixtilolchilari."});
 
-/* refs */
-const refs=SAYT.refs;
-$('#refs').innerHTML=refs.map(r=>`<li style="margin-bottom:6px">${esc(r)}</li>`).join('');
-
-/* maqola: annotatsiya tillari */
-$('#absl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#absl button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.abs>div[data-l]').forEach(d=>d.hidden=d.dataset.l!==b.dataset.l)});
-
-/* feedback */
+/* adabiyotlar, fikr */
+$('#refs').innerHTML=S.refs.map(r=>`<li>${esc(r)}</li>`).join('');
 $('#fbt').value=store.get('fikr','');
 $('#fb').addEventListener('submit',e=>{e.preventDefault();store.set('fikr',$('#fbt').value);$('#fbm').textContent="Saqlandi. Rahmat!"});
 }

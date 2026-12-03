@@ -11,8 +11,9 @@ GitHub'da faylni o'zgartirsangiz, sayt taxminan 1 daqiqada **o'zi yangilanadi**.
 
 | Fayl | Ichida nima bor |
 |---|---|
-| `content.js` | Ro'yxatlar: vaqt chizig'i, g'oyalar xaritasi, asarlar, boblar, "Kimniki?" savollari, 13 fazilat, "Savol bering" javoblari, adabiyotlar |
-| `index.html` | Bo'lim sarlavhalari va matnlari, "Maqola" bo'limi, dizayn |
+| `content.js` | Mavzu, dolzarblik va ilmiy yangilik, boblar, 9 ta bekat (reja paragraflari), adabiyot va siyosat juftliklari, vaqt chizig'i, g'oyalar xaritasi, asarlar, "Kimniki?" savollari, 13 fazilat, "Savol bering" javoblari, adabiyotlar |
+| `index.html` | Bo'lim sarlavhalari, "Maqola" bo'limi, rasmlar manbasi, dizayn |
+| `img/` | Rasmlar (Wikimedia Commons, jamoat mulki). Yangi rasm qo'shsangiz, shu papkaga yuklang |
 | `vercel.json`, `.gitignore` | Sozlamalar, ularga tegmang |
 
 `index.html` ichida har bir bo'lim oldida `<!-- ==== BO'LIM: ... ==== -->` belgisi bor. Shu so'zni qidirsangiz (Ctrl+F), kerakli joyni tez topasiz.
@@ -36,19 +37,28 @@ Shu papkada Claude'ga nima o'zgarishi kerakligini yozing, masalan "1-bob nomini 
 
 ## Misollar (`content.js` da)
 
-**Dissertatsiya bobi nomini o'zgartirish** (4-bo'lim, `st:`):
+**Bob nomini o'zgartirish** (`boblar:` bo'limi):
 ```js
-["1-bob","Ma'rifatparvarlik va milliy uyg'onish: nazariy-metodologik asoslar"],
+{bob:"I", nom:"MAʼRIFATPARVARLIK VA MILLIY UYGʻONISHNING ADABIY-NAZARIY ASOSLARI",
 ```
-Ikkinchi qo'shtirnoq ichidagi matnni almashtiring.
+`nom:` dan keyingi qo'shtirnoq ichidagi matnni almashtiring.
 
-**O'yinga yangi savol qo'shish** (5-bo'lim, `qs:`). Mavjud qatordan nusxa olib, ro'yxatning oxiriga qo'shing:
+**Bekat matnini o'zgartirish** (`bekatlar:` bo'limi). Har bir bekatda:
+- `raqam` — paragraf raqami ("2.1"), `nom` — rejadagi nomi;
+- `g` — asosiy g'oya, `f` — Franklin, `z` — Fitrat, `q` — qiyosiy xulosa, `savol` — muhokama savoli;
+- `rF`, `iF` — Franklin tomonidagi rasm va uning izohi; `rZ`, `iZ` — Fitrat tomonidagi rasm va izohi.
+
+Rasmni almashtirish: rasmni `img/` papkasiga yuklang (GitHub'da **Add file → Upload files**), so'ng `rF:"img/yangi-rasm.jpg"` deb yozing.
+
+**Dolzarblik yoki ilmiy yangilik matni** (`tadqiqot:` bo'limi): `t:` dan keyingi matnni o'zgartiring.
+
+**O'yinga yangi savol qo'shish** (`qs:` bo'limi). Mavjud qatordan nusxa olib, ro'yxatning oxiriga qo'shing:
 ```js
 ["Savol matni", "Z", "Izoh: asar nomi, yili."],
 ```
 `"F"` Franklin, `"Z"` Fitrat degani.
 
-**Vaqt chizig'iga voqea qo'shish** (2-bo'lim, `ev:`):
+**Vaqt chizig'iga voqea qo'shish** (`ev:` bo'limi):
 ```js
 [1917,"Z","Voqea nomi",0],
 ```
