@@ -18,6 +18,19 @@
           "value": "noindex"
         }
       ]
+    },
+    {
+      "source": "/taqdimot/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "attachment"
+        }
+      ]
     }
   ]
 }

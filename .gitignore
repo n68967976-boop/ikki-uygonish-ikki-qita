@@ -1,4 +1,3 @@
 *.docx
 .vercel/
 node_modules/
-/taqdimot/

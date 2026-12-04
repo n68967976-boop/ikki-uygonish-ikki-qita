@@ -18,7 +18,7 @@ mavzu: "Amerika va özbek adabiyotida maʼrifatparvarlik va milliy uyğoniş ğo
 mavzuIzoh: "(B.Franklin va A.Fitrat asarlari misolida)",
 muallif: "Ilyasova Nadira Dosmurat qizi",
 muassasa: "Özbekiston davlat jahon tillari universiteti",
-ixtisoslik: "10.00.06 – Qiyosiy adabiyotşunoslik, çoğiştirma tilşunoslik va tarjimaşunoslik",
+ixtisoslik: "10.00.06 – Qiyosiy adabiyotşunoslik va tarjimaşunoslik",
 
 /* ---------- 1. TADQIQOT: dolzarblik, yangilik, maqsad, metod ---------- */
 tadqiqot: [
@@ -34,7 +34,7 @@ tadqiqot: [
    f = Franklin, z = Fitrat, q = qiyosiy xulosa, savol = auditoriyaga savol,
    rF / rZ = rasm fayli, iF / iZ = rasm izohi. */
 boblar: [
- {bob:"I", nom:"MAʼRIFATPARVARLIK VA MILLIY UYĞONIŞNING ADABIY-NAZARIY ASOSLARI",
+ {bob:"I", nom:"MAʼRIFATPARVARLIK VA MILLIY UYĞONIŞNING ADABIY-NAZARIY ASOSLARI", taqdimot:"taqdimot/I-bob-xulosa.pptx",
   xulosa:"Amerika ma'rifatparvarligi va Turkiston jadidçiligi bevosita aloqasiz, ammo öxşaş omillar (mustamlaka qaramligi, an'anaviy institutlar inqirozi, taşqi ma'rifiy tajriba, matbuot, ma'rifatdan siyosiy talabga ösiş) natijasida şakllangan tarixiy-tipologik hodisalardir. Franklinning \"özini özi yaratgan inson\" modeli individual va pragmatik, Fitratning ideali jamoaviy: şaxs kamoloti millat najotining şarti. Janrlar vazifasiga köra beşta umumiy guruhga birlaşadi, lirika esa faqat Fitratda yetakçi; niqob Franklinda xalqona-hajviy, Fitratda \"nufuzli begona\" şaklida, poetik tafakkur esa \"kitob\" va \"hayqiriq\" metaforalarida namoyon böladi."},
  {bob:"II", nom:"FRANKLIN VA FITRAT ASARLARIDA MAʼRIFAT VA IJTIMOIY ISLOHOTLAR TALQINI",
   xulosa:"Ikkala adib uçun ma'rifat amaliy islohot dasturi: Franklinda fuqarolik taşabbusi va şaxsiy namuna, Fitratda maktab, matbuot va davlat islohoti. Ilm va axloq ular nazarida bir-birisiz yaşamaydi."},

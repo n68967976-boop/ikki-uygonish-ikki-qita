@@ -225,6 +225,8 @@ details.full>summary{cursor:pointer;padding:12px 16px;font-weight:700;color:var(
 .bobx{border-radius:18px;padding:22px 24px;background:var(--night);color:var(--on-night)}
 .bobx b{font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--seam);display:block;margin-bottom:6px}
 .bobx p{margin:0;color:var(--on-night)}
+.bobx a.ppt{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;padding:8px 18px;border-radius:999px;background:var(--seam);color:var(--night);font-weight:700;text-decoration:none}
+.bobx a.ppt:focus-visible{outline:3px solid var(--on-night);outline-offset:2px}
 .bobnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .final{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);border-radius:20px;overflow:hidden;background:var(--night);color:var(--on-night)}
 .final .ph{min-height:240px}
@@ -630,7 +632,7 @@ const drawRoad=()=>{
    <p class="st-q"><b>Qiyosiy xulosa</b>${esc(s.q)}</p>
    ${s.qoralama?`<details class="full" data-sec="${esc(s.qoralama.matn)}"><summary>${esc(s.raqam)}-paragrafning töliq matni (qoralama)</summary><div class="full-body">Yuklanmoqda…</div></details>`:''}
    <div class="st-foot"><p><b>Savol:</b> ${esc(s.savol)}</p><button class="btn${d?' on':''}" data-done="${esc(s.raqam)}" aria-pressed="${d}">${d?"Ötildi ✓":"Bekatni ötdim"}</button></div>
-  </div></article>`}).join('')+`<div class="bobx" id="bx${cur}"><b>${esc(b.bob)} bob böyiça xulosa</b><p>${esc(b.xulosa)}</p>${inBob(cur).some(x=>x.qoralama)?`<details class="full" data-sec="xulosa"><summary>Bob xulosalarining töliq matni (qoralama)</summary><div class="full-body">Yuklanmoqda…</div></details><details class="full" data-sec="adabiyot"><summary>Bobda foydalanilgan adabiyotlar</summary><div class="full-body">Yuklanmoqda…</div></details>`:''}</div>`+nav;
+  </div></article>`}).join('')+`<div class="bobx" id="bx${cur}"><b>${esc(b.bob)} bob böyiça xulosa</b><p>${esc(b.xulosa)}</p>${b.taqdimot?`<a class="ppt" href="${esc(b.taqdimot)}" download>${esc(b.bob)} bob xulosasi taqdimoti (PowerPoint, 14 slayd) ↓</a>`:''}${inBob(cur).some(x=>x.qoralama)?`<details class="full" data-sec="xulosa"><summary>Bob xulosalarining töliq matni (qoralama)</summary><div class="full-body">Yuklanmoqda…</div></details><details class="full" data-sec="adabiyot"><summary>Bobda foydalanilgan adabiyotlar</summary><div class="full-body">Yuklanmoqda…</div></details>`:''}</div>`+nav;
   $('#prog').style.width=done.length/total*100+'%';
   $('#progT').textContent=`${done.length} / ${total} bekat ötildi`;
 };

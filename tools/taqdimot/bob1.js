@@ -110,7 +110,7 @@ pres.addSection({ title: 'Kiriş' });
   s.addText([
     { text: 'Ilyasova Nadira Dosmurat qizi', options: { bold: true, breakLine: true } },
     { text: 'Özbekiston davlat jahon tillari universiteti', options: { breakLine: true } },
-    { text: '10.00.06 – Qiyosiy adabiyotşunoslik' },
+    { text: '10.00.06 – Qiyosiy adabiyotşunoslik va tarjimaşunoslik' },
   ], { x: 7.0, y: 5.75, w: 5.8, h: 0.95, fontSize: 13, color: C.background2, margin: 0, isTextBox: true, valign: 'top' });
   s.addNotes('Taqdimot dissertatsiyaning I bobi qoralamasi asosida tayyorlangan. Qoralama ilmiy rahbar tekshiruvida.');
 }
