@@ -20,6 +20,8 @@ ui: {
   srcPol: "Literature and politics",
   srcRes: "About the research",
   srcFaq: "Additional",
+  srcTime: "Timeline",
+  srcWork: "Works",
   srcArt: "Article",
   srcDraft: r=>"Chapter I draft, section "+r,
   srcDraftSum: "Chapter I draft, conclusions",

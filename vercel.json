@@ -11,6 +11,15 @@
       ]
     },
     {
+      "source": "/((?:index|kirish)(?:\\.html)?|content\\.js|lang/(?:.*)|)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
       "source": "/data/(.*)",
       "headers": [
         {
