@@ -302,6 +302,12 @@ details.full>summary{cursor:pointer;padding:12px 16px;font-weight:700;color:var(
 .vt input{width:22px;height:22px;accent-color:var(--tq)}
 .ask{display:flex;gap:8px;flex-wrap:wrap}
 .ask input{flex:1 1 240px;min-height:48px;font:inherit;font-size:16px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.askx{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.askx .chip{font:inherit;font-size:13.5px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer;min-height:36px}
+.askx .chip:hover,.askx .chip:focus-visible{color:var(--ink);border-color:var(--gold);outline:none}
+.ans .hit{margin:0 0 14px}.ans .hit p{margin:0}
+.ans .src{font:500 11.5px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.ans mark{background:color-mix(in srgb,var(--seam) 35%,transparent);color:inherit;border-radius:3px;padding:0 1px}
 .ans{margin-top:14px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;min-height:60px}
 .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px}
 .box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
@@ -529,7 +535,8 @@ footer a{color:var(--seam)}
   <p class="kicker" data-t="kSavol">Savol bering</p>
   <h2 data-t="hSavol">Sayt materiallaridan javob</h2>
   <form class="ask" id="askf"><input id="askq" data-ta="placeholder:askPh|aria-label:askAria" placeholder="Masalan: Franklin va Fitratda niqob qanday vazifani bajaradi?" aria-label="Savolingiz"><button class="btn on" data-t="askBtn">Söraş</button></form>
-  <div class="ans" id="ans" data-t="ansInit" aria-live="polite">Savolingizni odatdagidek yozing, kalit söz şart emas. Javob sayt materiallari va I bob qoralamasi asosida tayyorlanadi.</div>
+  <div class="askx" id="askx" data-ta="aria-label:askExL" aria-label="Misol savollar"></div>
+  <div class="ans" id="ans" data-t="ansInit" aria-live="polite">Savolni oddiy söz bilan yozing yoki kalit söz kiriting. Sayt materiallari va I bob qoralamasidan eng mos 3 parça manbasi (bekat, paragraf) bilan körsatiladi.</div>
 </div></section>
 
 <!-- ============ BO'LIM: O'QITUVCHILARGA (content.js, refs) ============ -->
@@ -705,25 +712,80 @@ $('#vt').innerHTML=`<tr><th>${U('fazTh','Fazilat')}</th>${[1,2,3,4,5,6,7].map(d=
 $('#vt').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;vk[k]=e.target.checked;store.set('fazilat',vk)});
 
 /* savol bering */
-const nrm=t=>t.toLowerCase().replace(/[ʻʼ‘’`]/g,"'").replace(/ö/g,"o'").replace(/ğ/g,"g'").replace(/ş/g,'sh').replace(/ç/g,'ch').trim();
-const kb=[...axes.map(a=>({k:a.n,t:`${a.n}. ${U('shortF','Franklin')}: ${a.f} ${U('shortZ','Fitrat')}: ${a.z} ${U('farq','Farq sababi')}: ${a.s}`})),
- ...S.bekatlar.map(s=>({k:s.raqam+' '+s.nom,t:`${s.raqam}. ${s.nom} — ${s.q}`})),
- ...S.tadqiqot.map(x=>({k:x.k,t:`${x.k}. ${x.t}`})),...S.savolJavob];
-const localAns=raw=>{const q=nrm(raw);const ws=q.split(/\s+/).filter(w=>w.length>2);
-const hits=kb.map(x=>({x,s:ws.filter(w=>nrm(x.k+' '+x.t).includes(w.slice(0,Math.max(4,w.length-2)))).length})).filter(h=>h.s).sort((a,b)=>b.s-a.s).slice(0,2);
-$('#ans').innerHTML=hits.length?hits.map(h=>`<p style="margin:0 0 10px">${esc(h.x.t)}</p>`).join(''):esc(U('noAns',"Bu savolga hozirça material yöq. Boşqa kalit söz bilan urinib köring: Munozara, niqob, satira, yangilik, Hind ixtilolçilari."))};
+/* savol bering: bepul qidiruv. Sayt matnlari va I bob qoralamasi xatboşilarga bölinadi,
+   savolga eng mos 3 parça BM25 bilan topilib, manbasi (bekat, paragraf) bilan körsatiladi. */
+const nrm=t=>String(t).toLowerCase().replace(/ö/g,'o').replace(/ğ/g,'g').replace(/ş/g,'sh').replace(/ç/g,'ch').replace(/ё/g,'е').replace(/[ʻʼ‘’`'´]/g,'');
+const STOP=new Set(('va bu bilan uchun qanda nima nimal nega qaysi haqid orqal hamda ham deb edi kabi yoki lekin ammo uning ular bolga bolad bolib qilad qilga etad etgan mumki asari asarl ning dagi shu bunda qand necha kim kimla nimad nimag '+
+ 'что как поче како кака каку каки это для или при его она они так чем где когд кото межд роль игра '+
+ 'what how why the and does did for with that this are was were which who whom from into about their there role play plays between').split(' '));
+const stem=w=>{if(/^\d+$/.test(w))return w;if(/[а-я]/.test(w))return w.slice(0,4);if(w.length>4&&w.endsWith('s'))w=w.slice(0,-1);return w.length>5?w.slice(0,5):w};
+const toks=t=>nrm(t).split(/[^\p{L}\p{N}]+/u).filter(w=>w.length>2||/^\d{3,4}$/.test(w)).map(stem).filter(w=>!STOP.has(w));
+const WRE=/[\p{L}\p{N}ʻʼ‘’`'´]+/gu;
+
+let IDX=null;
+const buildIdx=async()=>{if(IDX)return IDX;
+  const P=[];const add=(src,text,extra='',uz=false)=>{text=String(text||'').trim();if(text.length>20)P.push({src,text,uz,tk:toks(text+' '+extra)})};
+  const F=U('shortF','Franklin'),Z=U('shortZ','Fitrat');
+  S.bekatlar.forEach(s=>{const l=U('srcBekat',r=>r+'-bekat',s.raqam)+' · '+(s.nom.length>72?s.nom.slice(0,70).replace(/\s+\S*$/,'')+'…':s.nom);
+    add(l,`${s.g} ${F}: ${s.f} ${Z}: ${s.z} ${U('qxul','Qiyosiy xulosa')}: ${s.q}`,s.nom);
+    if(s.qoralama&&s.qoralama.tezislar)add(l+' · '+U('tezisH','Asosiy tezislar'),s.qoralama.tezislar.join(' • '),s.nom)});
+  S.boblar.forEach(b=>add(U('bobSum',x=>x+' bob böyiça xulosa',b.bob),b.xulosa,b.nom));
+  add(U('srcAll','Umumiy xulosa'),S.umumiyXulosa);
+  S.axes.forEach(a=>add(U('srcMap','Ğoyalar xaritasi')+' · '+a.n,`${F}: ${a.f} ${Z}: ${a.z} ${U('farq','Farq sababi')}: ${a.s}`,a.n));
+  S.siyosat.forEach(p=>add(U('srcPol','Adabiyot va siyosat')+' · '+p.m,`${F}: ${p.f}. ${Z}: ${p.z}. ${p.t}`,p.m));
+  S.tadqiqot.forEach(x=>add(U('srcRes','Tadqiqot haqida')+' · '+x.k,x.t,x.k));
+  S.savolJavob.forEach(x=>add(U('srcFaq',"Qöşimça ma'lumot"),x.t,x.k));
+  document.querySelectorAll('#maqola p').forEach(p=>add(U('srcArt','Maqola'),p.textContent));
+  const j=await loadBob1();
+  if(j)['1.1','1.2','1.3','xulosa'].forEach(k=>{const base=k==='xulosa'?U('srcDraftSum','I bob qoralamasi, xulosalar'):U('srcDraft',r=>'I bob qoralamasi, '+r+'-paragraf',k);
+    let h='',li=[];const flush=()=>{if(li.length){add(base+(h?' · '+h:''),li.join(' • '),h,true);li=[]}};
+    (j[k]||[]).forEach(x=>{if(x.h!=null){flush();h=x.h;return}if(x.li!=null){li.push(x.li);return}flush();
+      if(x.jadval)add(base+(h?' · '+h:''),x.jadval.map(r=>r.join(' | ')).join(' • '),h,true);
+      else add(base+(h?' · '+h:''),(x.b?x.b+' ':'')+(x.p||''),h,true)});flush()});
+  const df=new Map();P.forEach(p=>{p.tf=new Map();p.tk.forEach(w=>p.tf.set(w,(p.tf.get(w)||0)+1));p.tf.forEach((_,w)=>df.set(w,(df.get(w)||0)+1))});
+  const avg=P.reduce((s,p)=>s+p.tk.length,0)/Math.max(1,P.length);
+  return IDX={P,df,avg,N:P.length}};
+
+/* parçadan eng mos jumlalarni (≈650 belgi) olib, topilgan sözlarni belgilaymiz */
+const snippet=(text,terms)=>{const ss=text.split(/(?<=[.!?…;])\s+/);const hit=s=>{let n=0;(s.match(WRE)||[]).forEach(w=>{if(terms.has(stem(nrm(w).replace(/[^\p{L}\p{N}]/gu,''))))n++});return n};
+  let best=0,bi=0;ss.forEach((s,i)=>{const n=hit(s);if(n>best){best=n;bi=i}});
+  let a=bi,b=bi,len=ss[bi].length;
+  while(len<650&&(a>0||b<ss.length-1)){if(b<ss.length-1&&(a===0||hit(ss[b+1])>=hit(ss[a-1]))){b++;len+=ss[b].length}else{a--;len+=ss[a].length}}
+  const out=ss.slice(a,b+1).join(' ');
+  return (a>0?'… ':'')+esc(out).replace(WRE,w=>terms.has(stem(nrm(w).replace(/[^\p{L}\p{N}]/gu,'')))?`<mark>${w}</mark>`:w)+(b<ss.length-1?' …':'')};
+
+const localAns=async(raw,note='')=>{const q=[...new Set(toks(raw))];
+  const none=()=>{$('#ans').innerHTML=note+`<p style="margin:0">${esc(U('noAns',"Bu savolga mos parça topilmadi. Boşqa söz bilan urinib köring: Munozara, niqob, satira, Jirmunskiy, komil inson, Hind ixtilolçilari."))}</p>`};
+  if(!q.length)return none();
+  const {P,df,avg,N}=await buildIdx();
+  const idf=w=>Math.log(1+(N-(df.get(w)||0)+.5)/((df.get(w)||0)+.5));
+  let hits=P.map(p=>{let s=0,m=0;q.forEach(w=>{const f=p.tf.get(w);if(f){m++;s+=idf(w)*f*2.2/(f+1.2*(.25+.75*p.tk.length/avg))}});return{p,s:s*(1+m/q.length),m}}).filter(h=>h.s>0);
+  if(!hits.length)return none();
+  const need=Math.min(2,q.length);const strong=hits.filter(h=>h.m>=need);const weak=!strong.length;
+  hits=(weak?hits:strong).sort((x,y)=>y.s-x.s);
+  const seen=new Set(),top=[];for(const h of hits){const k=h.p.text.slice(0,80);if(seen.has(k))continue;seen.add(k);top.push(h);if(top.length===3)break}
+  const terms=new Set(q);
+  $('#ans').innerHTML=note+(weak?`<p class="note" style="margin:0 0 10px">${esc(U('weakNote','Aniq moslik topilmadi; savolingizdagi ayrim sözlar uçragan eng yaqin parçalar:'))}</p>`:'')+
+    top.map(h=>`<div class="hit"><div class="src">${esc(h.p.src)}</div><p>${snippet(h.p.text,terms)}</p></div>`).join('')+
+    (L!=='uz'&&top.some(h=>h.p.uz)?`<p class="note" style="margin:6px 0 0">${esc(U('uzNote','Qoralama matni özbek tilida.'))}</p>`:'')+
+    `<p class="note" style="margin:6px 0 0">${esc(U('srchNote','Javob sayt matnlaridan avtomatik topilgan parçalar. Töliq matnni tegişli bekat yoki paragrafda öqing.'))}</p>`};
+
+/* misol savollar */
+{const ex=U('askEx',['Franklin va Fitratda niqob qanday vazifani bajaradi?','Jirmunskiy tipologik qiyos','komil inson','Munozara asari nima haqida?']);
+ $('#askx').innerHTML=ex.map(t=>`<button type="button" class="chip">${esc(t)}</button>`).join('');
+ $('#askx').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#askq').value=b.textContent;$('#askf').requestSubmit()})}
 /* sun'iy intellekt javobi (api/savol.js); sozlanmagan yoki xato bölsa, kalit söz qidiruvi */
 const paras=t=>t.split(/\n{2,}/).map(x=>`<p style="margin:0 0 10px">${esc(x.trim()).replace(/\n/g,'<br>')}</p>`).join('');
 let asking=false;
 $('#askf').addEventListener('submit',async e=>{e.preventDefault();const raw=$('#askq').value.trim();if(!raw||asking)return;
   asking=true;const btn=$('#askf button');btn.disabled=true;$('#ans').setAttribute('aria-busy','true');
-  $('#ans').innerHTML=`<p class="note" style="margin:0">${esc(U('thinking','Javob tayyorlanmoqda… (10–30 soniya)'))}</p>`;
+  $('#ans').innerHTML=`<p class="note" style="margin:0">${esc(U('thinking','Javob qidirilmoqda…'))}</p>`;
   try{const r=await fetch('/api/savol',{method:'POST',headers:{'content-type':'application/json'},credentials:'same-origin',body:JSON.stringify({savol:raw,til:L})});
     const j=await r.json().catch(()=>({}));
     if(r.ok&&j.javob)$('#ans').innerHTML=paras(j.javob)+`<p class="note" style="margin:8px 0 0">${esc(U('aiNote',"Javobni sun'iy intellekt (Claude) sayt materiallari asosida tayyorladi. Ilmiy işda manbaning özini tekşiring."))}</p>`;
     else if(r.status===400)$('#ans').innerHTML=`<p style="margin:0">${esc(U('tooShort','Savolni töliqroq yozing.'))}</p>`;
-    else{localAns(raw);if(j.xato!=='ai-sozlanmagan')$('#ans').insertAdjacentHTML('afterbegin',`<p class="note" style="margin:0 0 10px">${esc(U('aiDown',"Sun'iy intellekt hozir javob bera olmadi. Sayt matnlaridan topilgan javob:"))}</p>`)}
-  }catch(_){localAns(raw)}
+    else await localAns(raw,j.xato==='ai-sozlanmagan'?'':`<p class="note" style="margin:0 0 10px">${esc(U('aiDown',"Sun'iy intellekt hozir javob bera olmadi. Sayt matnlaridan topilgan javob:"))}</p>`);
+  }catch(_){await localAns(raw)}
   finally{asking=false;btn.disabled=false;$('#ans').removeAttribute('aria-busy')}});
 
 /* adabiyotlar, fikr */

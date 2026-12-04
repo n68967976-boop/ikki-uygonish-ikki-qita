@@ -112,8 +112,12 @@ Tarjima fayllari `content.js` bilan bir xil tartibda tuzilgan. `content.js` da m
 
 ---
 
-## "Savol bering": sun'iy intellekt javobi
+## "Savol bering": bepul qidiruv
+
+Hozir "Savol bering" bepul işlaydi, hech qanday kalit kerak emas. Qidiruv brauzerning özida bajariladi: sayt matnlari (bekatlar, tezislar, ğoyalar xaritasi, adabiyot va siyosat, tadqiqot, maqola) va I bob qoralamasi (`data/bob1.json`) xatboşilarga bölinadi, savolga eng mos 3 parça topiladi va manbasi (masalan, "1.2-bekat" yoki "I bob qoralamasi, 1.3-paragraf") bilan körsatiladi. Topilgan sözlar sariq rang bilan belgilanadi. Savolni oddiy gap bilan ham, kalit söz bilan ham yoziş mumkin. Yangi bob qoralamasi (masalan, `data/bob2.json`) qöşilganda, uni `index.html`dagi `buildIdx` ro'yxatiga qöşiş kerak.
+
+## "Savol bering": sun'iy intellekt javobi (ixtiyoriy)
 
 Savol odatdagi gap bilan yoziladi, kalit söz şart emas. Javobni `api/savol.js` Claude (Anthropic) orqali tayyorlaydi. U faqat sayt materiallariga tayanadi: `content.js`, I bob qoralamasi (`data/bob1.json`) va maqola. Javob tanlangan tilda (özbekça, ruscha, inglizça) beriladi.
 
-Işlaşi uçun Vercel → Project → Settings → Environment Variables'da `ANTHROPIC_API_KEY` bölişi kerak (kalit console.anthropic.com'da olinadi, puli şu hisobdan yeçiladi). Kalit yöq bölsa yoki xato bersa, sayt eski kalit söz qidiruviga qaytadi. Kim nima söraganini Vercel → Logs'da "savol:" yozuvi böyiça köriş mumkin.
+Işlaşi uçun Vercel → Project → Settings → Environment Variables'da `ANTHROPIC_API_KEY` bölişi kerak (kalit console.anthropic.com'da olinadi, puli şu hisobdan yeçiladi). Kalit yöq bölsa yoki xato bersa, sayt yuqoridagi bepul qidiruvdan foydalanadi. Kim nima söraganini Vercel → Logs'da "savol:" yozuvi böyiça köriş mumkin.

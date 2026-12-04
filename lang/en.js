@@ -10,7 +10,20 @@
 (window.I18N = window.I18N || {}).en = {
 
 ui: {
-  thinking: "Preparing an answer… (10–30 seconds)",
+  thinking: "Searching…",
+  weakNote: "No exact match; the closest passages containing some words of your question:",
+  uzNote: "The draft text is in Uzbek.",
+  srchNote: "These are passages found automatically in the site's texts. Read the full text in the relevant station or section.",
+  srcBekat: r=>"Station "+r,
+  srcAll: "General conclusion",
+  srcMap: "Map of ideas",
+  srcPol: "Literature and politics",
+  srcRes: "About the research",
+  srcFaq: "Additional",
+  srcArt: "Article",
+  srcDraft: r=>"Chapter I draft, section "+r,
+  srcDraftSum: "Chapter I draft, conclusions",
+  askEx: ["What role does the mask play in Franklin and Fitrat?","Zhirmunsky typological comparison","perfect man","What is Munozara about?"],
   aiNote: "This answer was prepared by AI (Claude) from the site's materials. For academic work, check the original source.",
   tooShort: "Please write the question in more detail.",
   aiDown: "The AI could not answer right now. Here is what the site's texts contain:",
@@ -39,7 +52,7 @@ ui: {
   aslida: n => "Actually, it was " + n + ".",
   fazTh: "Virtue",
   kun: d => "Day " + d,
-  noAns: "There is no material on this question yet. Try another keyword: Munozara, mask, satire, novelty, Indian Revolutionaries.",
+  noAns: "No matching passages found. Try other words: Munozara, mask, satire, Zhirmunsky, perfect man, Indian Revolutionaries.",
   saved: "Saved. Thank you!"
 },
 
@@ -130,10 +143,11 @@ html: {
   noteFaz: "Virtue names as in Franklin's Autobiography. Your ticks are stored only in your browser.",
   kSavol: "Ask a question",
   hSavol: "Answers from the site's materials",
+  askExL: "Example questions",
   askPh: "For example: what role does the mask play in Franklin and Fitrat?",
   askAria: "Your question",
   askBtn: "Ask",
-  ansInit: "Ask in your own words; no keywords needed. Answers are based on the site's materials and the Chapter I draft.",
+  ansInit: "Ask in your own words or type a keyword. You will see the 3 best-matching passages from the site's materials and the Chapter I draft, each with its source (station, section).",
   kUstoz: "Teachers and researchers",
   hUstoz: "For use in class",
   lesson: "<h3>Lesson plan: “The enlightener behind the mask”</h3><ol>" +
