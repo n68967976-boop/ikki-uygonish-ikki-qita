@@ -225,7 +225,7 @@ savolJavob: [
 refs: [
   "Жирмунский В.М. Сравнительное литературоведение: Восток и Запад. – Л.: Наука, 1979.",
   "Remak H. Comparative Literature, Its Definition and Function // Comparative Literature: Method and Perspective. – Carbondale, 1961.",
-  "Isaacson W. Benjamin Franklin: An American Life. – New York: Simon & Sçuster, 2003.",
+  "Isaacson W. Benjamin Franklin: An American Life. – New York: Simon & Schuster, 2003.",
   "Khalid A. The Politics of Muslim Cultural Reform: Jadidism in Central Asia. – Berkeley: University of California Press, 1998.",
   "Allworth E. Evading Reality: The Devices of 'Abdalrauf Fitrat. – Leiden: Brill, 2002.",
   "Qosimov B. Milliy uyğoniş: jasorat, ma'rifat, fidoyilik. – T.: Ma'naviyat, 2002.",
