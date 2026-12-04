@@ -10,6 +10,10 @@
 (window.I18N = window.I18N || {}).en = {
 
 ui: {
+  thinking: "Preparing an answer… (10–30 seconds)",
+  aiNote: "This answer was prepared by AI (Claude) from the site's materials. For academic work, check the original source.",
+  tooShort: "Please write the question in more detail.",
+  aiDown: "The AI could not answer right now. Here is what the site's texts contain:",
   title: "Two Awakenings, Two Continents",
   bobCaps: b => "CHAPTER " + b,
   bobSum: b => "Chapter " + b + " conclusions",
@@ -126,10 +130,10 @@ html: {
   noteFaz: "Virtue names as in Franklin's Autobiography. Your ticks are stored only in your browser.",
   kSavol: "Ask a question",
   hSavol: "Answers from the site's materials",
-  askPh: "For example: Munozara, Indian Revolutionaries, mask, novelty",
+  askPh: "For example: what role does the mask play in Franklin and Fitrat?",
   askAria: "Your question",
   askBtn: "Ask",
-  ansInit: "Type a keyword: the answer will appear here.",
+  ansInit: "Ask in your own words; no keywords needed. Answers are based on the site's materials and the Chapter I draft.",
   kUstoz: "Teachers and researchers",
   hUstoz: "For use in class",
   lesson: "<h3>Lesson plan: “The enlightener behind the mask”</h3><ol>" +

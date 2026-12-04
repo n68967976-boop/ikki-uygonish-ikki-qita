@@ -1,5 +1,8 @@
 {
   "name": "ikki-uygonish",
   "private": true,
-  "type": "module"
+  "type": "module",
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.12.0"
+  }
 }

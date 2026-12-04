@@ -32,5 +32,11 @@
         }
       ]
     }
-  ]
+  ],
+  "functions": {
+    "api/savol.js": {
+      "maxDuration": 60,
+      "includeFiles": "{content.js,index.html,data/bob1.json}"
+    }
+  }
 }

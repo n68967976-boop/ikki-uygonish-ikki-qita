@@ -109,3 +109,11 @@ Yuqori menyudagi **Öz / Ру / En** tugmasi butun saytni almaştiradi, tanlov b
 | `lang/en.js` | Inglizça tarjima |
 
 Tarjima fayllari `content.js` bilan bir xil tartibda tuzilgan. `content.js` da matnni özgartirsangiz, şu matnning ruscha va inglizça tarjimasini ham yangilang, aks holda u tilda eski tarjima turadi. Bob qoralamasining töliq matni va videolar faqat özbekça.
+
+---
+
+## "Savol bering": sun'iy intellekt javobi
+
+Savol odatdagi gap bilan yoziladi, kalit söz şart emas. Javobni `api/savol.js` Claude (Anthropic) orqali tayyorlaydi. U faqat sayt materiallariga tayanadi: `content.js`, I bob qoralamasi (`data/bob1.json`) va maqola. Javob tanlangan tilda (özbekça, ruscha, inglizça) beriladi.
+
+Işlaşi uçun Vercel → Project → Settings → Environment Variables'da `ANTHROPIC_API_KEY` bölişi kerak (kalit console.anthropic.com'da olinadi, puli şu hisobdan yeçiladi). Kalit yöq bölsa yoki xato bersa, sayt eski kalit söz qidiruviga qaytadi. Kim nima söraganini Vercel → Logs'da "savol:" yozuvi böyiça köriş mumkin.

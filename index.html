@@ -528,8 +528,8 @@ footer a{color:var(--seam)}
 <section class="band alt" id="savol"><div class="wrap">
   <p class="kicker" data-t="kSavol">Savol bering</p>
   <h2 data-t="hSavol">Sayt materiallaridan javob</h2>
-  <form class="ask" id="askf"><input id="askq" data-ta="placeholder:askPh|aria-label:askAria" placeholder="Masalan: Munozara, Hind ixtilolçilari, niqob, yangilik" aria-label="Savolingiz"><button class="btn on" data-t="askBtn">Söraş</button></form>
-  <div class="ans" id="ans" data-t="ansInit">Kalit söz kiriting: javob şu yerda çiqadi.</div>
+  <form class="ask" id="askf"><input id="askq" data-ta="placeholder:askPh|aria-label:askAria" placeholder="Masalan: Franklin va Fitratda niqob qanday vazifani bajaradi?" aria-label="Savolingiz"><button class="btn on" data-t="askBtn">Söraş</button></form>
+  <div class="ans" id="ans" data-t="ansInit" aria-live="polite">Savolingizni odatdagidek yozing, kalit söz şart emas. Javob sayt materiallari va I bob qoralamasi asosida tayyorlanadi.</div>
 </div></section>
 
 <!-- ============ BO'LIM: O'QITUVCHILARGA (content.js, refs) ============ -->
@@ -709,9 +709,22 @@ const nrm=t=>t.toLowerCase().replace(/[ʻʼ‘’`]/g,"'").replace(/ö/g,"o'").r
 const kb=[...axes.map(a=>({k:a.n,t:`${a.n}. ${U('shortF','Franklin')}: ${a.f} ${U('shortZ','Fitrat')}: ${a.z} ${U('farq','Farq sababi')}: ${a.s}`})),
  ...S.bekatlar.map(s=>({k:s.raqam+' '+s.nom,t:`${s.raqam}. ${s.nom} — ${s.q}`})),
  ...S.tadqiqot.map(x=>({k:x.k,t:`${x.k}. ${x.t}`})),...S.savolJavob];
-$('#askf').addEventListener('submit',e=>{e.preventDefault();const q=nrm($('#askq').value);const ws=q.split(/\s+/).filter(w=>w.length>2);
+const localAns=raw=>{const q=nrm(raw);const ws=q.split(/\s+/).filter(w=>w.length>2);
 const hits=kb.map(x=>({x,s:ws.filter(w=>nrm(x.k+' '+x.t).includes(w.slice(0,Math.max(4,w.length-2)))).length})).filter(h=>h.s).sort((a,b)=>b.s-a.s).slice(0,2);
-$('#ans').innerHTML=hits.length?hits.map(h=>`<p style="margin:0 0 10px">${esc(h.x.t)}</p>`).join(''):esc(U('noAns',"Bu savolga hozirça material yöq. Boşqa kalit söz bilan urinib köring: Munozara, niqob, satira, yangilik, Hind ixtilolçilari."))});
+$('#ans').innerHTML=hits.length?hits.map(h=>`<p style="margin:0 0 10px">${esc(h.x.t)}</p>`).join(''):esc(U('noAns',"Bu savolga hozirça material yöq. Boşqa kalit söz bilan urinib köring: Munozara, niqob, satira, yangilik, Hind ixtilolçilari."))};
+/* sun'iy intellekt javobi (api/savol.js); sozlanmagan yoki xato bölsa, kalit söz qidiruvi */
+const paras=t=>t.split(/\n{2,}/).map(x=>`<p style="margin:0 0 10px">${esc(x.trim()).replace(/\n/g,'<br>')}</p>`).join('');
+let asking=false;
+$('#askf').addEventListener('submit',async e=>{e.preventDefault();const raw=$('#askq').value.trim();if(!raw||asking)return;
+  asking=true;const btn=$('#askf button');btn.disabled=true;$('#ans').setAttribute('aria-busy','true');
+  $('#ans').innerHTML=`<p class="note" style="margin:0">${esc(U('thinking','Javob tayyorlanmoqda… (10–30 soniya)'))}</p>`;
+  try{const r=await fetch('/api/savol',{method:'POST',headers:{'content-type':'application/json'},credentials:'same-origin',body:JSON.stringify({savol:raw,til:L})});
+    const j=await r.json().catch(()=>({}));
+    if(r.ok&&j.javob)$('#ans').innerHTML=paras(j.javob)+`<p class="note" style="margin:8px 0 0">${esc(U('aiNote',"Javobni sun'iy intellekt (Claude) sayt materiallari asosida tayyorladi. Ilmiy işda manbaning özini tekşiring."))}</p>`;
+    else if(r.status===400)$('#ans').innerHTML=`<p style="margin:0">${esc(U('tooShort','Savolni töliqroq yozing.'))}</p>`;
+    else{localAns(raw);if(j.xato!=='ai-sozlanmagan')$('#ans').insertAdjacentHTML('afterbegin',`<p class="note" style="margin:0 0 10px">${esc(U('aiDown',"Sun'iy intellekt hozir javob bera olmadi. Sayt matnlaridan topilgan javob:"))}</p>`)}
+  }catch(_){localAns(raw)}
+  finally{asking=false;btn.disabled=false;$('#ans').removeAttribute('aria-busy')}});
 
 /* adabiyotlar, fikr */
 $('#refs').innerHTML=S.refs.map(r=>`<li>${esc(r)}</li>`).join('');
