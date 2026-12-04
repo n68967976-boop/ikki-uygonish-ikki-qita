@@ -22,12 +22,31 @@ def fix(t):
     t = t.replace("SH", "Ş").replace("Sh", "Ş").replace("sh", "ş").replace("CH", "Ç").replace("Ch", "Ç").replace("ch", "ç")
     return t.replace("ʼ", "’").replace("'", "’")
 
+ONES = ["", "bir", "ikki", "uch", "to'rt", "besh", "olti", "yetti", "sakkiz", "to'qqiz"]
+TENS = ["", "o'n", "yigirma", "o'ttiz", "qirq", "ellik", "oltmish", "yetmish", "sakson", "to'qson"]
+def cardinal(n):
+    """Uzbek number words: 1743 -> 'bir ming yetti yuz qirq uch'."""
+    if n == 0: return "nol"
+    w = []
+    if n >= 1000: w += [cardinal(n // 1000), "ming"]; n %= 1000
+    if n >= 100: w += ([ONES[n // 100]] if n // 100 > 1 else ["bir"]) + ["yuz"]; n %= 100
+    if n >= 10: w.append(TENS[n // 10]); n %= 10
+    if n: w.append(ONES[n])
+    return " ".join(w)
+def ordinal(n):
+    """Uzbek ordinal: -nchi after a vowel, -inchi after a consonant (uchinchi, ikkinchi, yigirmanchi)."""
+    c = cardinal(n)
+    return c + ("nchi" if c[-1] in "aeiou" else "inchi")
+
 RESPELL = {"Silence Dogood": "Saylens Dugud", "Richard Saunders": "Richard Sonders", "Historicus": "Historikus"}
 def speech(t):
     """Narration text for the Uzbek voice: standard spelling with proper ʻ/ʼ marks (clearer than ASCII ', and the
     voice drops ş/ç if given the new alphabet), phonetic spelling of foreign names, year ranges spelled out."""
     for a, b in RESPELL.items(): t = t.replace(a, b)
     t = re.sub(r"(\d{4})[–-](\d{4})-yillar(da)?", lambda m: m.group(1) + "-yildan " + m.group(2) + "-yilgacha", t) #-yildan -yilgacha", t)
+    # "1743-yilda" -> "bir ming yetti yuz qirq uchinchi yilda", "4-iyulda" -> "to'rtinchi iyulda"
+    t = re.sub(r"(\d+)-(?=[^\W\d_])", lambda m: ordinal(int(m.group(1))) + " ", t)
+    t = re.sub(r"\d+", lambda m: cardinal(int(m.group(0))), t)
     for q in ("'", "‘", "’"):
         t = t.replace("o" + q, "oʻ").replace("O" + q, "Oʻ").replace("g" + q, "gʻ").replace("G" + q, "Gʻ")
     return t.replace("'", "ʼ").replace("’", "ʼ")

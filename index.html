@@ -66,6 +66,10 @@ nav.top b{flex:none;font-family:var(--display);font-size:19px;white-space:nowrap
 nav.top b span{color:var(--gold)}
 nav.top a{flex:none;text-decoration:none;color:var(--ink);font-size:14.5px;padding:9px 11px;border-radius:8px}
 nav.top a:hover{background:var(--surface)}
+.langs{flex:none;display:flex;gap:2px;margin-right:10px;padding:3px;border:1px solid var(--line);border-radius:999px}
+.langs button{min-height:36px;min-width:40px;padding:0 10px;border:0;border-radius:999px;background:none;color:var(--ink);font:600 13.5px var(--mono);cursor:pointer}
+.langs button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.langs button:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
 
 /* ---------- hero ---------- */
 .hero{position:relative;background:var(--night);color:var(--on-night)}
@@ -315,32 +319,33 @@ footer a{color:var(--seam)}
 </head>
 <body>
 
-<nav class="top" aria-label="Bölimlar"><div class="wrap">
-<b>Ikki uyğoniş <span>·</span> ikki qit'a</b>
-<a href="#mavzu">Tadqiqot</a><a href="#adiblar">Ikki adib</a><a href="#siyosat">Adabiyot va siyosat</a><a href="#yol">Reja bekatlari</a><a href="#maqola">Maqola</a><a href="#vaqt">Vaqt çiziği</a><a href="#goyalar">Ğoyalar xaritasi</a><a href="#oyin">Kimniki?</a><a href="#fazilat">13 fazilat</a><a href="#savol">Savol bering</a><a href="#ustoz">Öqituvçilarga</a>
+<nav class="top" aria-label="Bölimlar" data-ta="aria-label:nav"><div class="wrap">
+<b data-t="brand">Ikki uyğoniş <span>·</span> ikki qit'a</b>
+<span class="langs" id="langs" role="group" aria-label="Til / Язык / Language"><button type="button" data-til="uz" lang="uz" aria-label="Özbekça">Öz</button><button type="button" data-til="ru" lang="ru" aria-label="Русский">Ру</button><button type="button" data-til="en" lang="en" aria-label="English">En</button></span>
+<a href="#mavzu" data-t="n1">Tadqiqot</a><a href="#adiblar" data-t="n2">Ikki adib</a><a href="#siyosat" data-t="n3">Adabiyot va siyosat</a><a href="#yol" data-t="n4">Reja bekatlari</a><a href="#maqola" data-t="n5">Maqola</a><a href="#vaqt" data-t="n6">Vaqt çiziği</a><a href="#goyalar" data-t="n7">Ğoyalar xaritasi</a><a href="#oyin" data-t="n8">Kimniki?</a><a href="#fazilat" data-t="n9">13 fazilat</a><a href="#savol" data-t="n10">Savol bering</a><a href="#ustoz" data-t="n11">Öqituvçilarga</a>
 </div></nav>
 
 <!-- ============ BOSH QISM: ikki shahar panoramasi ============ -->
 <header class="hero">
 <div class="split" id="split" style="--x:50%">
-  <img class="west-img" src="img/phila-prospect.jpg" alt="Filadelfiyaning şarqiy manzarasi, XVIII asr gravyurasi">
-  <img class="east-img" src="img/buxoro-kalon.jpg" alt="Buxoro, Minorai Kalon, S.Prokudin-Gorskiy rangli surati">
-  <div class="place l">Filadelfiya · 1768</div>
-  <div class="place r">Buxoro · 1911</div>
-  <div class="seam" id="seam" role="slider" tabindex="0" aria-label="Ikki şahar örtasidagi çegara" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span>⇆</span></div>
+  <img class="west-img" src="img/phila-prospect.jpg" data-ta="alt:heroAltW" alt="Filadelfiyaning şarqiy manzarasi, XVIII asr gravyurasi">
+  <img class="east-img" src="img/buxoro-kalon.jpg" data-ta="alt:heroAltE" alt="Buxoro, Minorai Kalon, S.Prokudin-Gorskiy rangli surati">
+  <div class="place l" data-t="placeW">Filadelfiya · 1768</div>
+  <div class="place r" data-t="placeE">Buxoro · 1911</div>
+  <div class="seam" id="seam" role="slider" tabindex="0" aria-label="Ikki şahar örtasidagi çegara" data-ta="aria-label:seam" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span>⇆</span></div>
   <div class="hero-text"><div class="wrap">
-    <figure class="portrait"><img src="img/franklin.jpg" alt="Benjamin Franklin portreti"><figcaption>Benjamin Franklin</figcaption></figure>
+    <figure class="portrait"><img src="img/franklin.jpg" alt="Benjamin Franklin portreti" data-ta="alt:altFr"><figcaption data-t="nameF">Benjamin Franklin</figcaption></figure>
     <div>
-      <h1>Ikki uyğoniş,<br><em>ikki qit'a</em></h1>
-      <p class="hero-sub">Benjamin Franklin va Abdurauf Fitrat: Amerika ma'rifatparvarligi va özbek milliy uyğonişi qiyosiy adabiyotşunoslik nigohida</p>
+      <h1 data-t="h1">Ikki uyğoniş,<br><em>ikki qit'a</em></h1>
+      <p class="hero-sub" data-t="heroSub">Benjamin Franklin va Abdurauf Fitrat: Amerika ma'rifatparvarligi va özbek milliy uyğonişi qiyosiy adabiyotşunoslik nigohida</p>
     </div>
-    <figure class="portrait"><img src="img/fitrat-portret.jpg" alt="Abdurauf Fitrat, 1908-yilgi surat"><figcaption>Abdurauf Fitrat</figcaption></figure>
+    <figure class="portrait"><img src="img/fitrat-portret.jpg" alt="Abdurauf Fitrat, 1908-yilgi surat" data-ta="alt:altFz"><figcaption data-t="nameZ">Abdurauf Fitrat</figcaption></figure>
   </div></div>
 </div>
 <div class="hero-foot"><div class="wrap">
-  <div><strong>1706–1790</strong>Benjamin Franklin: noşir, olim, diplomat, Amerika ma'rifatparvari</div>
-  <div><strong>1886–1938</strong>Abdurauf Fitrat: şoir, dramaturg, olim, jadid islohotçisi</div>
-  <div><strong>Tipologik qiyos</strong>Bevosita ta'sir emas: öxşaş tarixiy bosqiçda tuğilgan öxşaş ğoyalar</div>
+  <div data-t="hf1"><strong>1706–1790</strong>Benjamin Franklin: noşir, olim, diplomat, Amerika ma'rifatparvari</div>
+  <div data-t="hf2"><strong>1886–1938</strong>Abdurauf Fitrat: şoir, dramaturg, olim, jadid islohotçisi</div>
+  <div data-t="hf3"><strong>Tipologik qiyos</strong>Bevosita ta'sir emas: öxşaş tarixiy bosqiçda tuğilgan öxşaş ğoyalar</div>
 </div></div>
 </header>
 
@@ -348,7 +353,7 @@ footer a{color:var(--seam)}
 <section class="band" id="mavzu"><div class="wrap">
   <div class="thesis">
     <div>
-      <p class="kicker">Dissertatsiya mavzusi</p>
+      <p class="kicker" data-t="kMavzu">Dissertatsiya mavzusi</p>
       <h2 id="mavzuT"></h2>
       <p class="lead" id="mavzuI"></p>
       <div class="meta" id="mavzuMeta"></div>
@@ -356,40 +361,40 @@ footer a{color:var(--seam)}
     <div class="pillars" id="pillars"></div>
   </div>
   <div class="plan-h">
-    <p class="kicker">Dissertatsiya rejasi · bandni bossangiz, bekatga ötasiz</p>
+    <p class="kicker" data-t="kPlan">Dissertatsiya rejasi · bandni bossangiz, bekatga ötasiz</p>
   </div>
-  <div class="plan" id="plan" aria-label="Dissertatsiya rejasi"></div>
+  <div class="plan" id="plan" aria-label="Dissertatsiya rejasi" data-ta="aria-label:planAria"></div>
 </div></section>
 
 <!-- ============ BO'LIM: IKKI ADIB (asarlar: content.js, wf va wz) ============ -->
 <section class="band alt" id="adiblar"><div class="wrap">
-  <p class="kicker">Ikki adib</p>
-  <h2>Bir ğoya, ikki yöl</h2>
+  <p class="kicker" data-t="kAdib">Ikki adib</p>
+  <h2 data-t="hAdib">Bir ğoya, ikki yöl</h2>
   <div class="duo">
     <article class="figure wst">
-      <figure class="ph wst"><img src="img/franklin.jpg" alt="Benjamin Franklin, J.S.Duplessis portreti" loading="lazy"><figcaption>J.S.Duplessis, taxm. 1785</figcaption></figure>
+      <figure class="ph wst"><img src="img/franklin.jpg" alt="Benjamin Franklin, J.S.Duplessis portreti" data-ta="alt:altFr2" loading="lazy"><figcaption data-t="capFr">J.S.Duplessis, taxm. 1785</figcaption></figure>
       <div>
-        <p class="tag w">Amerika · XVIII asr</p>
-        <h3>Benjamin Franklin</h3>
-        <div class="yrs">1706, Boston — 1790, Filadelfiya</div>
-        <p>Matbaaçi, publitsist, olim va davlat arbobi. Amerika ma'rifat davrida hokimiyat tanqidini eng ötkir ifodalagan mualliflardan biri.</p>
+        <p class="tag w" data-t="tagW">Amerika · XVIII asr</p>
+        <h3 data-t="nameF">Benjamin Franklin</h3>
+        <div class="yrs" data-t="yrsF">1706, Boston — 1790, Filadelfiya</div>
+        <p data-t="bioF">Matbaaçi, publitsist, olim va davlat arbobi. Amerika ma'rifat davrida hokimiyat tanqidini eng ötkir ifodalagan mualliflardan biri.</p>
         <ul id="msF"></ul>
       </div>
     </article>
     <article class="figure est">
-      <figure class="ph est"><img src="img/fitrat-portret.jpg" alt="Abdurauf Fitrat, 1908-yil" loading="lazy"><figcaption>Buxoro, 1908</figcaption></figure>
+      <figure class="ph est"><img src="img/fitrat-portret.jpg" alt="Abdurauf Fitrat, 1908-yil" data-ta="alt:altFz2" loading="lazy"><figcaption data-t="capFz">Buxoro, 1908</figcaption></figure>
       <div>
-        <p class="tag e">Turkiston · XX asr boşi</p>
-        <h3>Abdurauf Fitrat</h3>
-        <div class="yrs">1886, Buxoro — 1938, Toşkent</div>
-        <p>Şoir, dramaturg, adabiyotşunos professor, jadidçilik peşqadami. Buxoro Xalq Respublikasida maorif va xorijiya noziri. Qatağon qurboni.</p>
+        <p class="tag e" data-t="tagE">Turkiston · XX asr boşi</p>
+        <h3 data-t="nameZ">Abdurauf Fitrat</h3>
+        <div class="yrs" data-t="yrsZ">1886, Buxoro — 1938, Toşkent</div>
+        <p data-t="bioZ">Şoir, dramaturg, adabiyotşunos professor, jadidçilik peşqadami. Buxoro Xalq Respublikasida maorif va xorijiya noziri. Qatağon qurboni.</p>
         <ul id="msZ"></ul>
       </div>
     </article>
   </div>
   <div class="group">
-    <figure class="ph est"><img src="img/fitrat-1908.jpg" alt="Abdurauf Fitrat maslakdoşlari bilan, Buxoro, 1908" loading="lazy"><figcaption>Fitrat (markazda) maslakdoşlari bilan. Buxoro, 1908</figcaption></figure>
-    <div class="txt"><p class="kicker" style="color:var(--seam)">Ma'rifat — jamoaviy iş</p><h3>Junto va "Tarbiyai atfol"</h3><p>Franklin 1727-yilda öz-özini tarbiyalaş tögaragi Junto'ni tuzgan. Fitratning buxorolik maslakdoşlari ham 1910-yilda yaşirin "Tarbiyai atfol" jamiyatini tuzib, iqtidorli yoşlarni Istanbulga öqişga yuborgan. Ikkala harakatda ham ma'rifat kiçik döstlar davrasidan boşlanadi.</p></div>
+    <figure class="ph est"><img src="img/fitrat-1908.jpg" alt="Abdurauf Fitrat maslakdoşlari bilan, Buxoro, 1908" data-ta="alt:altGroup" loading="lazy"><figcaption data-t="capGroup">Fitrat (markazda) maslakdoşlari bilan. Buxoro, 1908</figcaption></figure>
+    <div class="txt" data-t="groupTxt"><p class="kicker" style="color:var(--seam)">Ma'rifat — jamoaviy iş</p><h3>Junto va "Tarbiyai atfol"</h3><p>Franklin 1727-yilda öz-özini tarbiyalaş tögaragi Junto'ni tuzgan. Fitratning buxorolik maslakdoşlari ham 1910-yilda yaşirin "Tarbiyai atfol" jamiyatini tuzib, iqtidorli yoşlarni Istanbulga öqişga yuborgan. Ikkala harakatda ham ma'rifat kiçik döstlar davrasidan boşlanadi.</p></div>
   </div>
 </div></section>
 
@@ -397,21 +402,21 @@ footer a{color:var(--seam)}
 <section class="band" id="siyosat"><div class="wrap">
   <div class="politics-head">
     <div>
-      <p class="kicker">Adabiyot orqali siyosat</p>
-      <h2>Qalam hokimiyatga javob beradi</h2>
+      <p class="kicker" data-t="kSiy">Adabiyot orqali siyosat</p>
+      <h2 data-t="hSiy">Qalam hokimiyatga javob beradi</h2>
     </div>
-    <p class="lead">Qiyosiy adabiyotşunoslik adabiyotni faqat adabiyot bilan emas, siyosat, tarix va din bilan ham qiyoslaydi (H.Remak). Franklin ham, Fitrat ham hokimiyat bilan oçiq bahslaşa olmagan joyda adabiyot tilida gapirgan: niqob, satira, tarixiy drama orqali.</p>
+    <p class="lead" data-t="leadSiy">Qiyosiy adabiyotşunoslik adabiyotni faqat adabiyot bilan emas, siyosat, tarix va din bilan ham qiyoslaydi (H.Remak). Franklin ham, Fitrat ham hokimiyat bilan oçiq bahslaşa olmagan joyda adabiyot tilida gapirgan: niqob, satira, tarixiy drama orqali.</p>
   </div>
   <div class="triptych">
-    <figure class="ph wst"><img src="img/declaration.jpg" alt="J.Trumbull, Mustaqillik deklaratsiyasi" loading="lazy"><figcaption>J.Trumbull, "Mustaqillik deklaratsiyasi", 1819. Franklin loyihani taqdim etuvçilar orasida.</figcaption></figure>
-    <figure class="ph est"><img src="img/buxoro-amir.jpg" alt="Buxoro amiri Olimxon" loading="lazy" style="object-position:50% 22%"><figcaption>Buxoro amiri Olimxon, 1911. Fitrat tanqid qilgan mutlaq hokimiyat.</figcaption></figure>
-    <figure class="ph est"><img src="img/buxoro-zindon.jpg" alt="Buxoro zindoni" loading="lazy"><figcaption>Buxoro zindoni, 1911. Istibdodning körinişi.</figcaption></figure>
+    <figure class="ph wst"><img src="img/declaration.jpg" alt="J.Trumbull, Mustaqillik deklaratsiyasi" data-ta="alt:altDecl" loading="lazy"><figcaption data-t="capDecl">J.Trumbull, "Mustaqillik deklaratsiyasi", 1819. Franklin loyihani taqdim etuvçilar orasida.</figcaption></figure>
+    <figure class="ph est"><img src="img/buxoro-amir.jpg" alt="Buxoro amiri Olimxon" data-ta="alt:altAmir" loading="lazy" style="object-position:50% 22%"><figcaption data-t="capAmir">Buxoro amiri Olimxon, 1911. Fitrat tanqid qilgan mutlaq hokimiyat.</figcaption></figure>
+    <figure class="ph est"><img src="img/buxoro-zindon.jpg" alt="Buxoro zindoni" data-ta="alt:altZindon" loading="lazy"><figcaption data-t="capZindon">Buxoro zindoni, 1911. Istibdodning körinişi.</figcaption></figure>
   </div>
   <div class="pairs" id="pairs"></div>
   <div class="method">
-    <div><b>Tipologik qiyos</b>V.Jirmunskiy: öxşaş ijtimoiy bosqiç öxşaş adabiy hodisani tuğdiradi, ta'sir bölmasa ham.</div>
-    <div><b>Fanlararo qiyos</b>H.Remak: adabiyot siyosat, din va tarix bilan bir tizimda örganiladi.</div>
-    <div><b>Niqob poetikasi</b>Begona hukmdor, çet ellik sayyoh, ötmiş voqeasi: senzura ostida haqiqatni aytiş usuli.</div>
+    <div data-t="m1"><b>Tipologik qiyos</b>V.Jirmunskiy: öxşaş ijtimoiy bosqiç öxşaş adabiy hodisani tuğdiradi, ta'sir bölmasa ham.</div>
+    <div data-t="m2"><b>Fanlararo qiyos</b>H.Remak: adabiyot siyosat, din va tarix bilan bir tizimda örganiladi.</div>
+    <div data-t="m3"><b>Niqob poetikasi</b>Begona hukmdor, çet ellik sayyoh, ötmiş voqeasi: senzura ostida haqiqatni aytiş usuli.</div>
   </div>
 </div></section>
 
@@ -419,9 +424,9 @@ footer a{color:var(--seam)}
 <section class="band alt" id="yol"><div class="wrap">
   <div class="road-head">
     <div>
-      <p class="kicker">Ma'rifat yöli · dissertatsiya rejasi böyiça</p>
-      <h2>Töqqiz bekat, uç bob</h2>
-      <p class="lead" style="margin:0">Har bir bekat rejadagi bitta paragraf: asosiy ğoya, Franklin, Fitrat, qiyosiy xulosa va muhokama uçun savol. I bob bekatlarida qoralama asosidagi videoma'ruza, tezislar va töliq matn bor.</p>
+      <p class="kicker" data-t="kYol">Ma'rifat yöli · dissertatsiya rejasi böyiça</p>
+      <h2 data-t="hYol">Töqqiz bekat, uç bob</h2>
+      <p class="lead" style="margin:0" data-t="leadYol">Har bir bekat rejadagi bitta paragraf: asosiy ğoya, Franklin, Fitrat, qiyosiy xulosa va muhokama uçun savol. I bob bekatlarida qoralama asosidagi videoma'ruza, tezislar va töliq matn bor.</p>
     </div>
     <div class="progress"><span class="note" id="progT">0 / 9 bekat ötildi</span><div class="bar"><i id="prog"></i></div></div>
   </div>
@@ -429,23 +434,23 @@ footer a{color:var(--seam)}
   <p class="bobname" id="bobname"></p>
   <div class="stations" id="stations"></div>
   <div class="final">
-    <figure class="ph est"><img src="img/buxoro-hovli.jpg" alt="Buxoro hovlisi, 1911" loading="lazy"><figcaption>Buxoro, 1911</figcaption></figure>
-    <div class="txt"><p class="kicker" style="color:var(--seam)">Umumiy xulosa</p><p id="umumiyX"></p></div>
+    <figure class="ph est"><img src="img/buxoro-hovli.jpg" alt="Buxoro hovlisi, 1911" data-ta="alt:altHovli" loading="lazy"><figcaption data-t="capHovli">Buxoro, 1911</figcaption></figure>
+    <div class="txt"><p class="kicker" style="color:var(--seam)" data-t="kUmumiy">Umumiy xulosa</p><p id="umumiyX"></p></div>
   </div>
 </div></section>
 
 <!-- ============ BO'LIM: MAQOLA — despotik hokimiyat (matn shu yerda) ============ -->
 <section class="band" id="maqola"><div class="wrap">
-<p class="kicker">Fitrat tavalludining 140 yilligiga · maqola</p>
-<h2>Despotik hokimiyat tanqidi: "Abulfayzxon" va Franklin pamfletlari</h2>
-<p class="lead">Fitratning "Abulfayzxon" tarixiy dramasi (1924) va Franklinning 1773-yilgi ikki siyosiy pamfleti tipologik qiyosda. Bu yerda bevosita ta'sir emas, zulmning turli şakllarida bir xil qonuniyatni körgan ikki adib qiyoslanadi.</p>
+<p class="kicker" data-t="kMaq">Fitrat tavalludining 140 yilligiga · maqola</p>
+<h2 data-t="hMaq">Despotik hokimiyat tanqidi: "Abulfayzxon" va Franklin pamfletlari</h2>
+<p class="lead" data-t="leadMaq">Fitratning "Abulfayzxon" tarixiy dramasi (1924) va Franklinning 1773-yilgi ikki siyosiy pamfleti tipologik qiyosda. Bu yerda bevosita ta'sir emas, zulmning turli şakllarida bir xil qonuniyatni körgan ikki adib qiyoslanadi.</p>
 <div class="abs">
 <div class="chips" id="absl" role="tablist"><button class="btn on" data-l="uz">Özbekça</button><button class="btn" data-l="ru">Русский</button><button class="btn" data-l="en">English</button></div>
 <div data-l="uz"><p><b>Annotatsiya.</b> Maqolada Fitratning "Abulfayzxon" tarixiy dramasi va B.Franklinning 1773-yilgi siyosiy pamfletlarida despotik hokimiyat tanqidi tipologik qiyoslanadi. Hokimiyat qonuniyligi inqirozi, zöravonlik oqibati va parçalaniş talqinidagi öxşaşlik va farqlar janr hamda tarixiy şaroit bilan izohlanadi.</p></div>
 <div data-l="ru" hidden><p><b>Аннотация.</b> В статье типологически сопоставляется критика деспотической власти в исторической драме Фитрата «Абульфайз-хан» и политических памфлетах Б.Франклина 1773 года. Сходства и различия в трактовке кризиса легитимности, последствий насилия и распада объясняются жанром и историческими условиями.</p></div>
 <div data-l="en" hidden><p><b>Abstract.</b> The article offers a typological comparison of the critique of despotic power in Fitrat's historical drama "Abulfayzkhan" and Benjamin Franklin's political pamphlets of 1773. Similarities and differences in treating the crisis of legitimacy, the consequences of violence and political fragmentation are explained by genre and historical context.</p></div>
 </div>
-<div class="dsp">
+<div class="dsp" data-t="dsp">
 <details open><summary><span>1</span>Hokimiyat qonuniyligining inqirozi</summary><div class="dg">
 <div class="z"><q>a great Empire, like a great Cake, is most easily diminished at the Edges</q><small>Franklin, "Rules…" [8]</small><p>Qonuniylik huquqqa tayanadi: fuqarolik huquqlari, sud mustaqilligi, vakillik.</p></div>
 <div class="f"><q>Xon hazrat! Dunyoda har kim öz kuçiga qarabgina örun tutadir</q><small>Fitrat, "Abulfayzxon" [5; 205]</small><p>Qonuniylik sulolaviy va diniy: xon nomigagina xon, qozi esa kuç egasiga fatvo beradi.</p></div></div></details>
@@ -459,8 +464,8 @@ footer a{color:var(--seam)}
 <div class="z"><q>a modern Simpleton</q><small>Soxta muallif niqobi</small><p>Öquvçi öz hukumatini begona hukmdor qiyofasida köradi.</p></div>
 <div class="f"><q>Ötmiş va begona yurt voqeasi</q><small>Tarixiy niqob</small><p>XVIII asr Buxorosi orqali zamondoşlarga saboq aytiladi.</p></div></div></details>
 </div>
-<div class="sum"><b>Xulosa.</b> Ikki adib ham despotik tuzum taşqi zarbadan emas, içki tanazzuldan yemirilişini körsatadi. Fitrat milliy davlatçilik tanazzulga yuz tutgan davrda, Franklin yangi davlat tuğilişi arafasida yozgan. Umumiy xulosa: adolatsiz kuç oxir-oqibat özini özi yöq qiladi.</div>
-<details class="src"><summary>Maqolada foydalanilgan manbalar</summary><ol>
+<div class="sum" data-t="maqSum"><b>Xulosa.</b> Ikki adib ham despotik tuzum taşqi zarbadan emas, içki tanazzuldan yemirilişini körsatadi. Fitrat milliy davlatçilik tanazzulga yuz tutgan davrda, Franklin yangi davlat tuğilişi arafasida yozgan. Umumiy xulosa: adolatsiz kuç oxir-oqibat özini özi yöq qiladi.</div>
+<details class="src"><summary data-t="maqSrc">Maqolada foydalanilgan manbalar</summary><ol>
 <li>ÖzR Prezidentining 2024-yil 19-iyuldagi PQ-270-son qarori. — <a href="https://lex.uz/docs/7027939" target="_blank" rel="noopener">lex.uz</a></li>
 <li>Davurboyeva N.A. Fitrat dramalarida milliy ozodlik ğoyasining talqini: filol. fan. nomz. … diss. — T., 1999.</li>
 <li>Declaration of Independence: A Transcription, 4 July 1776. — <a href="https://www.archives.gov/founding-docs/declaration-transcript" target="_blank" rel="noopener">National Archives</a></li>
@@ -476,22 +481,22 @@ footer a{color:var(--seam)}
 <li>Qosimov B. Abdurauf Fitrat (1886–1938). — <a href="https://ziyouz.uz/ilm-va-fan/adabiyot/milliy-uygonish/begali-qosimov-abdurauf-fitrat-1886-1938/" target="_blank" rel="noopener">Ziyouz.uz</a></li>
 <li>Xudoyberdiyev J.L. Amerika ma'rifatçilik davri va özbek jadid adabiyotida adabiy-siyosiy masalalar talqini: PhD diss. avtoref. — T.: ÖzDJTU, 2025.</li>
 </ol></details>
-<p class="note">Muallif: Ilyasova Nadira Dosmurat qizi, Özbekiston davlat jahon tillari universiteti mustaqil tadqiqotçisi.</p>
+<p class="note" data-t="maqAuthor">Muallif: Ilyasova Nadira Dosmurat qizi, Özbekiston davlat jahon tillari universiteti mustaqil tadqiqotçisi.</p>
 </div></section>
 
 <!-- ============ BO'LIM: VAQT CHIZIG'I (content.js, ev) ============ -->
 <section class="band alt" id="vaqt"><div class="wrap">
-  <p class="kicker">Vaqt çiziği</p>
-  <h2>Ikki hayot yonma-yon</h2>
-  <p class="lead">Voqeani bossangiz, ğoyalar xaritasidagi tegişli qiyos öqi oçiladi.</p>
+  <p class="kicker" data-t="kVaqt">Vaqt çiziği</p>
+  <h2 data-t="hVaqt">Ikki hayot yonma-yon</h2>
+  <p class="lead" data-t="leadVaqt">Voqeani bossangiz, ğoyalar xaritasidagi tegişli qiyos öqi oçiladi.</p>
   <div class="tl" id="tl"></div>
 </div></section>
 
 <!-- ============ BO'LIM: G'OYALAR XARITASI (content.js, axes) ============ -->
 <section class="band" id="goyalar"><div class="wrap">
-  <p class="kicker">Ğoyalar xaritasi</p>
-  <h2>Öxşaş, farqli va sababi</h2>
-  <p class="lead">Qiyos öqini tanlang.</p>
+  <p class="kicker" data-t="kGoya">Ğoyalar xaritasi</p>
+  <h2 data-t="hGoya">Öxşaş, farqli va sababi</h2>
+  <p class="lead" data-t="leadGoya">Qiyos öqini tanlang.</p>
   <div class="chips" id="chips"></div>
   <div class="cmp" id="cmp"></div>
 </div></section>
@@ -499,52 +504,52 @@ footer a{color:var(--seam)}
 <!-- ============ BO'LIM: KIMNIKI? O'YINI (content.js, qs) ============ -->
 <section class="band alt" id="oyin"><div class="wrap">
   <div class="quiz">
-    <figure class="ph est"><img src="img/buxoro-labihovuz.jpg" alt="Buxoro, Labi hovuz, 1911" loading="lazy"><figcaption>Buxoro, Labi hovuz, 1911</figcaption></figure>
+    <figure class="ph est"><img src="img/buxoro-labihovuz.jpg" alt="Buxoro, Labi hovuz, 1911" data-ta="alt:altLabi" loading="lazy"><figcaption data-t="capLabi">Buxoro, Labi hovuz, 1911</figcaption></figure>
     <div class="qbody">
-      <p class="kicker" style="color:var(--seam)">Kimniki? · <span id="qn"></span></p>
+      <p class="kicker" style="color:var(--seam)"><span data-t="kQuiz">Kimniki?</span> · <span id="qn"></span></p>
       <h3 id="qq"></h3>
-      <div class="qa"><button data-a="F">Franklin</button><button data-a="Z">Fitrat</button></div>
+      <div class="qa"><button data-a="F" data-t="shortF">Franklin</button><button data-a="Z" data-t="shortZ">Fitrat</button></div>
       <div class="qx" id="qx" aria-live="polite"></div>
-      <button class="btn" id="qnext">Keyingi savol</button> <span id="qs" style="margin-left:12px"></span>
+      <button class="btn" id="qnext" data-t="qNext">Keyingi savol</button> <span id="qs" style="margin-left:12px"></span>
     </div>
   </div>
 </div></section>
 
 <!-- ============ BO'LIM: 13 FAZILAT (content.js, vs) ============ -->
 <section class="band" id="fazilat"><div class="wrap">
-  <p class="kicker">Franklin usuli</p>
-  <h2>Özingni sinab kör: 13 fazilat haftasi</h2>
-  <p class="lead">Franklin "Avtobiografiya"sida fazilatlarni jadval asosida, haftama-hafta maşq qilganini tasvirlaydi. 7 kun sinab köring: amal qilgan kuningizni belgilang.</p>
+  <p class="kicker" data-t="kFaz">Franklin usuli</p>
+  <h2 data-t="hFaz">Özingni sinab kör: 13 fazilat haftasi</h2>
+  <p class="lead" data-t="leadFaz">Franklin "Avtobiografiya"sida fazilatlarni jadval asosida, haftama-hafta maşq qilganini tasvirlaydi. 7 kun sinab köring: amal qilgan kuningizni belgilang.</p>
   <div class="scroll"><table class="vt" id="vt"></table></div>
-  <p class="note">Fazilat nomlarining özbekça tarjimasi tadqiqotçiniki. Belgilar faqat sizning brauzeringizda saqlanadi.</p>
+  <p class="note" data-t="noteFaz">Fazilat nomlarining özbekça tarjimasi tadqiqotçiniki. Belgilar faqat sizning brauzeringizda saqlanadi.</p>
 </div></section>
 
 <!-- ============ BO'LIM: SAVOL BERING (content.js, savolJavob) ============ -->
 <section class="band alt" id="savol"><div class="wrap">
-  <p class="kicker">Savol bering</p>
-  <h2>Sayt materiallaridan javob</h2>
-  <form class="ask" id="askf"><input id="askq" placeholder="Masalan: Munozara, Hind ixtilolçilari, niqob, yangilik" aria-label="Savolingiz"><button class="btn on">Söraş</button></form>
-  <div class="ans" id="ans">Kalit söz kiriting: javob şu yerda çiqadi.</div>
+  <p class="kicker" data-t="kSavol">Savol bering</p>
+  <h2 data-t="hSavol">Sayt materiallaridan javob</h2>
+  <form class="ask" id="askf"><input id="askq" data-ta="placeholder:askPh|aria-label:askAria" placeholder="Masalan: Munozara, Hind ixtilolçilari, niqob, yangilik" aria-label="Savolingiz"><button class="btn on" data-t="askBtn">Söraş</button></form>
+  <div class="ans" id="ans" data-t="ansInit">Kalit söz kiriting: javob şu yerda çiqadi.</div>
 </div></section>
 
 <!-- ============ BO'LIM: O'QITUVCHILARGA (content.js, refs) ============ -->
 <section class="band" id="ustoz"><div class="wrap">
-  <p class="kicker">Öqituvçilar va tadqiqotçilar</p>
-  <h2>Darsda foydalaniş uçun</h2>
+  <p class="kicker" data-t="kUstoz">Öqituvçilar va tadqiqotçilar</p>
+  <h2 data-t="hUstoz">Darsda foydalaniş uçun</h2>
   <div class="grid3">
-    <div class="box"><h3>Dars işlanmasi: "Niqob ortidagi ma'rifatparvar"</h3><ol>
+    <div class="box" data-t="lesson"><h3>Dars işlanmasi: "Niqob ortidagi ma'rifatparvar"</h3><ol>
       <li>Kiriş (5 daq.): ikki şahar panoramasi bilan savol qöyiş.</li>
       <li>Matn bilan işlaş (15 daq.): Poor Richard va "Hind sayyohi bayonoti" niqoblarini taqqoslaş.</li>
       <li>Guruh işi (15 daq.): "Öxşaş — farqli — sabab" jadvalini töldiriş.</li>
       <li>Yakun (10 daq.): "Kimniki?" öyini va bekat savollari.</li></ol></div>
-    <div class="box"><h3>Asosiy adabiyotlar</h3><ul id="refs"></ul></div>
-    <div class="box"><h3>Fikr-mulohaza</h3><p class="note" style="margin-top:0">Saytdan darsda foydalangan bölsangiz, yozib qoldiring.</p>
-      <form id="fb"><textarea id="fbt" aria-label="Fikringiz"></textarea><button class="btn on" style="margin-top:8px">Saqlaş</button></form>
-      <p class="note" id="fbm">Hozirça fikr şu brauzerda saqlanadi.</p></div>
+    <div class="box"><h3 data-t="hRefs">Asosiy adabiyotlar</h3><ul id="refs"></ul></div>
+    <div class="box"><h3 data-t="hFb">Fikr-mulohaza</h3><p class="note" style="margin-top:0" data-t="fbNote">Saytdan darsda foydalangan bölsangiz, yozib qoldiring.</p>
+      <form id="fb"><textarea id="fbt" aria-label="Fikringiz" data-ta="aria-label:fbAria"></textarea><button class="btn on" style="margin-top:8px" data-t="fbBtn">Saqlaş</button></form>
+      <p class="note" id="fbm" data-t="fbm">Hozirça fikr şu brauzerda saqlanadi.</p></div>
   </div>
-  <h3 style="margin-top:44px">Rasmlar manbasi</h3>
-  <p class="note">Barça rasmlar Wikimedia Commons'dan olingan, jamoat mulki (public domain).</p>
-  <ol class="credits">
+  <h3 style="margin-top:44px" data-t="hCred">Rasmlar manbasi</h3>
+  <p class="note" data-t="noteCred">Barça rasmlar Wikimedia Commons'dan olingan, jamoat mulki (public domain).</p>
+  <ol class="credits" data-t="credits">
     <li>Benjamin Franklin. J.S.Duplessis portreti, taxm. 1785.</li>
     <li>Abdurauf Fitrat maslakdoşlari bilan. Buxoro, 1908.</li>
     <li>An East Prospect of the City of Philadelphia. Scull va Heap asosida, 1768.</li>
@@ -557,15 +562,32 @@ footer a{color:var(--seam)}
 
 <!-- ============ PASTKI QISM (footer) ============ -->
 <footer><div class="wrap">
-  <p style="margin:0">"Ikki uyğoniş — ikki qit'a" · <span id="footIx"></span>. Tadqiqotning amaliy platformasi.</p>
-  <p style="margin:0">Muallif: <span id="footM"></span> · Doimiy manzil: <a href="https://ikki-uygonish.vercel.app">ikki-uygonish.vercel.app</a> · <a href="/api/chiqish">Saytdan çiqiş</a></p>
+  <p style="margin:0" data-t="foot1">"Ikki uyğoniş — ikki qit'a" · <span id="footIx"></span>. Tadqiqotning amaliy platformasi.</p>
+  <p style="margin:0" data-t="foot2">Muallif: <span id="footM"></span> · Doimiy manzil: <a href="https://ikki-uygonish.vercel.app">ikki-uygonish.vercel.app</a> · <a href="/api/chiqish">Saytdan çiqiş</a></p>
 </div></footer>
 
 <script src="content.js"></script>
+<script src="lang/ru.js"></script>
+<script src="lang/en.js"></script>
 <script>
 {
-const S=window.SAYT;
 const $=s=>document.querySelector(s);
+/* til: ?til=ru|en yoki brauzerda saqlangan tanlov; tarjimalar lang/ru.js va lang/en.js da */
+const TILLAR=['uz','ru','en'];
+const L=(()=>{try{const q=new URLSearchParams(location.search).get('til');if(TILLAR.includes(q)){localStorage.setItem('til',q);return q}const v=localStorage.getItem('til');return TILLAR.includes(v)?v:'uz'}catch(e){return 'uz'}})();
+const D=L==='uz'?null:((window.I18N||{})[L]||null);
+const merge=(a,b)=>{if(b==null)return a;if(Array.isArray(a)&&Array.isArray(b))return a.map((x,i)=>i<b.length?merge(x,b[i]):x);if(a&&typeof a==='object'&&!Array.isArray(a)&&b&&typeof b==='object'){const o={...a};for(const k in b)o[k]=merge(a[k],b[k]);return o}return b};
+const S=D?merge(window.SAYT,D.sayt||{}):window.SAYT;
+const U=(k,uz,...a)=>{let v=uz;if(D){if(D.ui&&D.ui[k]!=null)v=D.ui[k];else if(D.html&&D.html[k]!=null)v=D.html[k]}return typeof v==='function'?v(...a):v};
+document.documentElement.lang=L;
+if(D){
+  if(D.ui&&D.ui.title)document.title=D.ui.title;
+  document.querySelectorAll('[data-t]').forEach(el=>{const v=D.html&&D.html[el.dataset.t];if(v!=null)el.innerHTML=v});
+  document.querySelectorAll('[data-ta]').forEach(el=>el.dataset.ta.split('|').forEach(p=>{const i=p.indexOf(':'),v=D.html&&D.html[p.slice(i+1)];if(v!=null)el.setAttribute(p.slice(0,i),v)}));
+}
+document.querySelectorAll('#langs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.til===L)));
+$('#langs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.til===L)return;try{localStorage.setItem('til',b.dataset.til)}catch(_){}
+  const u=new URL(location.href);u.searchParams.set('til',b.dataset.til);location.replace(u.href)});
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
@@ -586,24 +608,24 @@ $('#pillars').innerHTML=S.tadqiqot.map(x=>`<div><h3>${esc(x.k)}</h3><p>${esc(x.t
 $('#footIx').textContent=S.ixtisoslik;$('#footM').textContent=S.muallif;
 const bobOf=r=>Math.max(0,Math.min(S.boblar.length-1,parseInt(r,10)-1||0));
 const inBob=i=>S.bekatlar.filter(s=>bobOf(s.raqam)===i);
-$('#plan').innerHTML=S.boblar.map((b,i)=>`<section><div class="bn">${esc(b.bob)} BOB</div><h3>${esc(b.nom)}</h3><ol>${inBob(i).map(s=>`<li><button data-go="${esc(s.raqam)}"><b>${esc(s.raqam)}</b><span>${esc(s.nom)}</span></button></li>`).join('')}<li><button data-go="x${i}"><b>✓</b><span>${esc(b.bob)} bob böyiça xulosa</span></button></li></ol></section>`).join('');
+$('#plan').innerHTML=S.boblar.map((b,i)=>`<section><div class="bn">${esc(U('bobCaps',x=>x+' BOB',b.bob))}</div><h3>${esc(b.nom)}</h3><ol>${inBob(i).map(s=>`<li><button data-go="${esc(s.raqam)}"><b>${esc(s.raqam)}</b><span>${esc(s.nom)}</span></button></li>`).join('')}<li><button data-go="x${i}"><b>✓</b><span>${esc(U('bobSum',x=>x+' bob böyiça xulosa',b.bob))}</span></button></li></ol></section>`).join('');
 
 /* adiblar */
-const li=w=>`<li><b>${esc(w[0])}</b> <em>${esc(w[1])}</em>${w[2]==='niqob'?'<span class="pill">niqob</span>':''}</li>`;
+const li=w=>`<li><b>${esc(w[0])}</b> <em>${esc(w[1])}</em>${w[2]==='niqob'?'<span class="pill">'+esc(U('pill','niqob'))+'</span>':''}</li>`;
 $('#msF').innerHTML=S.wf.map(li).join('');$('#msZ').innerHTML=S.wz.map(li).join('');
 
 /* siyosat */
-$('#pairs').innerHTML=S.siyosat.map(p=>`<div class="pair"><div class="side f"><small>Franklin</small><b>${esc(p.f)}</b></div><div class="mid">${esc(p.m)}</div><div class="side z"><small>Fitrat</small><b>${esc(p.z)}</b></div><p class="t">${esc(p.t)}</p></div>`).join('');
+$('#pairs').innerHTML=S.siyosat.map(p=>`<div class="pair"><div class="side f"><small>${U('shortF','Franklin')}</small><b>${esc(p.f)}</b></div><div class="mid">${esc(p.m)}</div><div class="side z"><small>${U('shortZ','Fitrat')}</small><b>${esc(p.z)}</b></div><p class="t">${esc(p.t)}</p></div>`).join('');
 
 /* reja bekatlari */
 let done=store.get('bekat2',[]);if(!Array.isArray(done))done=[];
 let cur=0;
 const total=S.bekatlar.length;
-$('#bobtabs').innerHTML=S.boblar.map((b,i)=>`<button role="tab" aria-selected="${i===0}" data-i="${i}"><b>${esc(b.bob)} BOB</b><span>${inBob(i).map(s=>esc(s.raqam)).join(' · ')}</span></button>`).join('');
+$('#bobtabs').innerHTML=S.boblar.map((b,i)=>`<button role="tab" aria-selected="${i===0}" data-i="${i}"><b>${esc(U('bobCaps',x=>x+' BOB',b.bob))}</b><span>${inBob(i).map(s=>esc(s.raqam)).join(' · ')}</span></button>`).join('');
 const fig=(src,cap,cls)=>`<figure class="ph ${cls}"><img src="${esc(src)}" alt="${esc(cap)}" loading="lazy"><figcaption>${esc(cap)}</figcaption></figure>`;
 const draftBlock=s=>{const d=s.qoralama;return `<p class="draft-tag">${esc(d.holat)}</p>
-   <div class="st-media"><div><video controls preload="none" playsinline poster="${esc(d.poster)}"><source src="${esc(d.video)}" type="video/mp4"></video><p class="vcap">Videoma'ruza: ${esc(s.raqam)}-paragraf qoralamasi asosida, özbek tilida ovozli.</p></div>
-   <div><p class="tezis-h">Asosiy tezislar</p><ol class="tezis">${d.tezislar.map(t=>`<li>${esc(t)}</li>`).join('')}</ol></div></div>`};
+   <div class="st-media"><div><video controls preload="none" playsinline poster="${esc(d.poster)}"><source src="${esc(d.video)}" type="video/mp4"></video><p class="vcap">${esc(U('vcap',r=>"Videoma'ruza: "+r+"-paragraf qoralamasi asosida, özbek tilida ovozli.",s.raqam))}</p></div>
+   <div><p class="tezis-h">${U('tezisH','Asosiy tezislar')}</p><ol class="tezis">${d.tezislar.map(t=>`<li>${esc(t)}</li>`).join('')}</ol></div></div>`};
 let bob1=null;
 const loadBob1=()=>bob1||(bob1=fetch('data/bob1.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>{bob1=null;return null}));
 const blocksHtml=arr=>{let h='',ul=false;for(const x of arr){
@@ -616,25 +638,25 @@ const blocksHtml=arr=>{let h='',ul=false;for(const x of arr){
   return h+(ul?'</ul>':'')};
 document.addEventListener('toggle',async e=>{const d=e.target;if(!d.matches||!d.matches('details.full[data-sec]')||!d.open||d.dataset.ok)return;
   const j=await loadBob1();const box=d.querySelector('.full-body');
-  if(!j||!j[d.dataset.sec]){box.textContent="Matnni yuklab bölmadi. Sahifani yangilab köring.";return}
+  if(!j||!j[d.dataset.sec]){box.textContent=U('loadErr',"Matnni yuklab bölmadi. Sahifani yangilab köring.");return}
   box.innerHTML=`<p class="note">${esc(j.manba)}</p>`+blocksHtml(j[d.dataset.sec]);d.dataset.ok=1},true);
 const drawRoad=()=>{
   const b=S.boblar[cur];
-  $('#bobname').textContent=b.bob+' BOB. '+b.nom;
+  $('#bobname').textContent=U('bobCaps',x=>x+' BOB',b.bob)+'. '+b.nom;
   document.querySelectorAll('#bobtabs button').forEach((t,i)=>t.setAttribute('aria-selected',i===cur));
-  const nav=`<div class="bobnav">${cur>0?`<button class="btn" data-bob="${cur-1}">← ${esc(S.boblar[cur-1].bob)} bob</button>`:'<span></span>'}${cur<S.boblar.length-1?`<button class="btn on" data-bob="${cur+1}">${esc(S.boblar[cur+1].bob)} bobga ötiş →</button>`:''}</div>`;
+  const nav=`<div class="bobnav">${cur>0?`<button class="btn" data-bob="${cur-1}">← ${esc(U('bobPrev',x=>x+' bob',S.boblar[cur-1].bob))}</button>`:'<span></span>'}${cur<S.boblar.length-1?`<button class="btn on" data-bob="${cur+1}">${esc(U('bobNext',x=>x+' bobga ötiş',S.boblar[cur+1].bob))} →</button>`:''}</div>`;
   $('#stations').innerHTML=inBob(cur).map(s=>{const d=done.includes(s.raqam);return `<article class="station${d?' done':''}" id="b${esc(s.raqam)}">
   <div class="st-pics">${fig(s.rF,s.iF,'wst')}${fig(s.rZ,s.iZ,'est')}</div>
   <div class="st-body">
    <div class="st-top"><span class="st-num">${esc(s.raqam)}</span><div><h3>${esc(s.nom)}</h3><p class="st-idea">${esc(s.g)}</p></div></div>
    ${s.qoralama?draftBlock(s):''}
-   <div class="st-cols"><div class="f"><small>Franklin</small>${esc(s.f)}</div><div class="z"><small>Fitrat</small>${esc(s.z)}</div></div>
-   <p class="st-q"><b>Qiyosiy xulosa</b>${esc(s.q)}</p>
-   ${s.qoralama?`<details class="full" data-sec="${esc(s.qoralama.matn)}"><summary>${esc(s.raqam)}-paragrafning töliq matni (qoralama)</summary><div class="full-body">Yuklanmoqda…</div></details>`:''}
-   <div class="st-foot"><p><b>Savol:</b> ${esc(s.savol)}</p><button class="btn${d?' on':''}" data-done="${esc(s.raqam)}" aria-pressed="${d}">${d?"Ötildi ✓":"Bekatni ötdim"}</button></div>
-  </div></article>`}).join('')+`<div class="bobx" id="bx${cur}"><b>${esc(b.bob)} bob böyiça xulosa</b><p>${esc(b.xulosa)}</p>${b.taqdimot?`<a class="ppt" href="${esc(b.taqdimot)}" download>${esc(b.bob)} bob xulosasi taqdimoti (PowerPoint, 14 slayd) ↓</a>`:''}${inBob(cur).some(x=>x.qoralama)?`<details class="full" data-sec="xulosa"><summary>Bob xulosalarining töliq matni (qoralama)</summary><div class="full-body">Yuklanmoqda…</div></details><details class="full" data-sec="adabiyot"><summary>Bobda foydalanilgan adabiyotlar</summary><div class="full-body">Yuklanmoqda…</div></details>`:''}</div>`+nav;
+   <div class="st-cols"><div class="f"><small>${U('shortF','Franklin')}</small>${esc(s.f)}</div><div class="z"><small>${U('shortZ','Fitrat')}</small>${esc(s.z)}</div></div>
+   <p class="st-q"><b>${U('qxul','Qiyosiy xulosa')}</b>${esc(s.q)}</p>
+   ${s.qoralama?`<details class="full" data-sec="${esc(s.qoralama.matn)}"><summary>${esc(U('fullPar',r=>r+'-paragrafning töliq matni (qoralama)',s.raqam))}</summary><div class="full-body">${U('loading','Yuklanmoqda…')}</div></details>`:''}
+   <div class="st-foot"><p><b>${U('savolL','Savol:')}</b> ${esc(s.savol)}</p><button class="btn${d?' on':''}" data-done="${esc(s.raqam)}" aria-pressed="${d}">${d?U('done','Ötildi ✓'):U('undone','Bekatni ötdim')}</button></div>
+  </div></article>`}).join('')+`<div class="bobx" id="bx${cur}"><b>${esc(U('bobSum',x=>x+' bob böyiça xulosa',b.bob))}</b><p>${esc(b.xulosa)}</p>${b.taqdimot?`<a class="ppt" href="${esc(b.taqdimot)}" download>${esc(U('ppt',x=>x+' bob xulosasi taqdimoti (PowerPoint, 14 slayd)',b.bob))} ↓</a>`:''}${inBob(cur).some(x=>x.qoralama)?`<details class="full" data-sec="xulosa"><summary>${U('fullSum','Bob xulosalarining töliq matni (qoralama)')}</summary><div class="full-body">${U('loading','Yuklanmoqda…')}</div></details><details class="full" data-sec="adabiyot"><summary>${U('bobRefs','Bobda foydalanilgan adabiyotlar')}</summary><div class="full-body">${U('loading','Yuklanmoqda…')}</div></details>`:''}</div>`+nav;
   $('#prog').style.width=done.length/total*100+'%';
-  $('#progT').textContent=`${done.length} / ${total} bekat ötildi`;
+  $('#progT').textContent=`${done.length} / ${total} ${U('progT','bekat ötildi')}`;
 };
 const goTo=id=>{const el=document.getElementById(id)||$('#yol');el.scrollIntoView({behavior:'smooth',block:'start'})};
 $('#bobtabs').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;cur=+t.dataset.i;drawRoad()});
@@ -647,13 +669,14 @@ drawRoad();
 
 /* maqola tillari */
 $('#absl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#absl button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.abs>div[data-l]').forEach(d=>d.hidden=d.dataset.l!==b.dataset.l)});
+{const b=document.querySelector('#absl button[data-l="'+L+'"]');if(b&&L!=='uz')b.click()}
 
 /* g'oyalar xaritasi */
 const axes=S.axes;
 const showAx=i=>{
 $('#chips').innerHTML=axes.map((a,j)=>`<button class="btn${j===i?' on':''}" data-i="${j}">${esc(a.n)}</button>`).join('');
 const a=axes[i];
-$('#cmp').innerHTML=`<div class="f pre"><div class="k">Franklin</div><p>${esc(a.f)}</p></div><div class="z pre"><div class="k">Fitrat</div><p>${esc(a.z)}</p></div><div class="s pre"><div class="k">Farq sababi</div><p>${esc(a.s)}</p></div>`;
+$('#cmp').innerHTML=`<div class="f pre"><div class="k">${U('shortF','Franklin')}</div><p>${esc(a.f)}</p></div><div class="z pre"><div class="k">${U('shortZ','Fitrat')}</div><p>${esc(a.z)}</p></div><div class="s pre"><div class="k">${U('farq','Farq sababi')}</div><p>${esc(a.s)}</p></div>`;
 [...$('#cmp').children].forEach((d,j)=>setTimeout(()=>d.classList.remove('pre'),80+j*200));};
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showAx(+b.dataset.i)});
 showAx(0);
@@ -661,7 +684,7 @@ showAx(0);
 /* vaqt chizig'i */
 const F=S.ev.filter(e=>e[1]==="F"),Z=S.ev.filter(e=>e[1]==="Z"),n=Math.max(F.length,Z.length);
 const cell=(e,c)=>e?`<div class="ev ${c}" ${e[3]?`data-ax="${esc(e[3])}" tabindex="0" role="button"`:''}><b>${esc(e[2])}</b>${e[3]?`<small>${esc(e[3])} →</small>`:''}</div>`:`<div class="ev empty"></div>`;
-let h=`<div class="h w">Benjamin Franklin</div><div class="h"></div><div class="h e">Abdurauf Fitrat</div>`;
+let h=`<div class="h w">${U('nameF','Benjamin Franklin')}</div><div class="h"></div><div class="h e">${U('nameZ','Abdurauf Fitrat')}</div>`;
 for(let i=0;i<n;i++){const a=F[i],b=Z[i];h+=cell(a,'tf')+`<div class="yr">${a?a[0]:''}${a&&b?' · ':''}${b?b[0]:''}</div>`+cell(b,'tz')}
 $('#tl').innerHTML=h;
 const goAx=t=>{const ax=t.closest('[data-ax]');if(!ax)return;const i=axes.findIndex(a=>a.n===ax.dataset.ax);if(i<0)return;showAx(i);$('#goyalar').scrollIntoView({behavior:'smooth'})};
@@ -670,30 +693,30 @@ $('#tl').addEventListener('keydown',e=>{if(e.key==='Enter')goAx(e.target)});
 
 /* o'yin */
 const qs=S.qs;let qi=0,sc=0,ans=false;
-const showQ=()=>{ans=false;$('#qn').textContent=`${qi+1} / ${qs.length}`;$('#qq').textContent=qs[qi][0];$('#qx').textContent='';document.querySelectorAll('.qa button').forEach(b=>b.className='');$('#qs').textContent=`Ball: ${sc}`};
+const showQ=()=>{ans=false;$('#qn').textContent=`${qi+1} / ${qs.length}`;$('#qq').textContent=qs[qi][0];$('#qx').textContent='';document.querySelectorAll('.qa button').forEach(b=>b.className='');$('#qs').textContent=`${U('ball','Ball:')} ${sc}`};
 document.querySelector('.qa').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||ans)return;ans=true;const ok=b.dataset.a===qs[qi][1];if(ok)sc++;b.className=ok?'ok':'no';
-$('#qx').textContent=(ok?"Töğri! ":"Aslida "+(qs[qi][1]==='F'?'Franklin':'Fitrat')+". ")+qs[qi][2];$('#qs').textContent=`Ball: ${sc}`});
+$('#qx').textContent=(ok?U('ok','Töğri!')+' ':U('aslida',n=>'Aslida '+n+'.',qs[qi][1]==='F'?U('shortF','Franklin'):U('shortZ','Fitrat'))+' ')+qs[qi][2];$('#qs').textContent=`${U('ball','Ball:')} ${sc}`});
 $('#qnext').addEventListener('click',()=>{qi=(qi+1)%qs.length;if(qi===0)sc=0;showQ()});
 showQ();
 
 /* 13 fazilat */
 let vk=store.get('fazilat',{});
-$('#vt').innerHTML=`<tr><th>Fazilat</th>${[1,2,3,4,5,6,7].map(d=>`<th>${d}-kun</th>`).join('')}</tr>`+S.vs.map((v,i)=>`<tr><td>${esc(v)}</td>${[0,1,2,3,4,5,6].map(d=>`<td><input type="checkbox" aria-label="${esc(v)}, ${d+1}-kun" data-k="${i}-${d}" ${vk[i+'-'+d]?'checked':''}></td>`).join('')}</tr>`).join('');
+$('#vt').innerHTML=`<tr><th>${U('fazTh','Fazilat')}</th>${[1,2,3,4,5,6,7].map(d=>`<th>${U('kun',x=>x+'-kun',d)}</th>`).join('')}</tr>`+S.vs.map((v,i)=>`<tr><td>${esc(v)}</td>${[0,1,2,3,4,5,6].map(d=>`<td><input type="checkbox" aria-label="${esc(v)}, ${U('kun',x=>x+'-kun',d+1)}" data-k="${i}-${d}" ${vk[i+'-'+d]?'checked':''}></td>`).join('')}</tr>`).join('');
 $('#vt').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;vk[k]=e.target.checked;store.set('fazilat',vk)});
 
 /* savol bering */
 const nrm=t=>t.toLowerCase().replace(/[ʻʼ‘’`]/g,"'").replace(/ö/g,"o'").replace(/ğ/g,"g'").replace(/ş/g,'sh').replace(/ç/g,'ch').trim();
-const kb=[...axes.map(a=>({k:a.n,t:`${a.n}. Franklin: ${a.f} Fitrat: ${a.z} Farq sababi: ${a.s}`})),
+const kb=[...axes.map(a=>({k:a.n,t:`${a.n}. ${U('shortF','Franklin')}: ${a.f} ${U('shortZ','Fitrat')}: ${a.z} ${U('farq','Farq sababi')}: ${a.s}`})),
  ...S.bekatlar.map(s=>({k:s.raqam+' '+s.nom,t:`${s.raqam}. ${s.nom} — ${s.q}`})),
  ...S.tadqiqot.map(x=>({k:x.k,t:`${x.k}. ${x.t}`})),...S.savolJavob];
 $('#askf').addEventListener('submit',e=>{e.preventDefault();const q=nrm($('#askq').value);const ws=q.split(/\s+/).filter(w=>w.length>2);
 const hits=kb.map(x=>({x,s:ws.filter(w=>nrm(x.k+' '+x.t).includes(w.slice(0,Math.max(4,w.length-2)))).length})).filter(h=>h.s).sort((a,b)=>b.s-a.s).slice(0,2);
-$('#ans').innerHTML=hits.length?hits.map(h=>`<p style="margin:0 0 10px">${esc(h.x.t)}</p>`).join(''):"Bu savolga hozirça material yöq. Boşqa kalit söz bilan urinib köring: Munozara, niqob, satira, yangilik, Hind ixtilolçilari."});
+$('#ans').innerHTML=hits.length?hits.map(h=>`<p style="margin:0 0 10px">${esc(h.x.t)}</p>`).join(''):esc(U('noAns',"Bu savolga hozirça material yöq. Boşqa kalit söz bilan urinib köring: Munozara, niqob, satira, yangilik, Hind ixtilolçilari."))});
 
 /* adabiyotlar, fikr */
 $('#refs').innerHTML=S.refs.map(r=>`<li>${esc(r)}</li>`).join('');
 $('#fbt').value=store.get('fikr','');
-$('#fb').addEventListener('submit',e=>{e.preventDefault();store.set('fikr',$('#fbt').value);$('#fbm').textContent="Saqlandi. Rahmat!"});
+$('#fb').addEventListener('submit',e=>{e.preventDefault();store.set('fikr',$('#fbt').value);$('#fbm').textContent=U('saved',"Saqlandi. Rahmat!")});
 }
 </script>
 </body>

@@ -150,7 +150,7 @@ ev: [
 [1727,"F","Junto tögaragi","Ta'lim islohoti"],
 [1729,"F","The Pennsylvania Gazette noşiri","Matbuot va ma'rifat"],
 [1731,"F","Filadelfiya obuna kutubxonasi","Ta'lim islohoti"],
-[1732,"F","Poor Riçard's Almanack","Niqob poetikasi"],
+[1732,"F","Poor Richard's Almanack","Niqob poetikasi"],
 [1749,"F","Yoşlar ta'limi haqida taklif","Ta'lim islohoti"],
 [1754,"F","\"Join, or Die\" karikaturasi","Milliy özlik"],
 [1771,"F","\"Avtobiografiya\" yozila boşlandi","Şaxs kamoloti"],
@@ -174,7 +174,7 @@ ev: [
    ["asar nomi", "yil", "niqob" | "satira" | "şaxs" | "drama" | "ilmiy" | "şe'r"] */
 wf: [
   ["Silence Dogood maktublari","1722","niqob"],
-  ["Poor Riçard's Almanack","1732–1758","niqob"],
+  ["Poor Richard's Almanack","1732–1758","niqob"],
   ["The Way to Wealth","1758","niqob"],
   ["Rules by Which a Great Empire May Be Reduced to a Small One","1773","satira"],
   ["An Edict by the King of Prussia","1773","satira"],

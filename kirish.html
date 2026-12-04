@@ -33,40 +33,60 @@ button:disabled{opacity:.6;cursor:wait}
 .msg{min-height:1.6em;margin:12px 0 0;font-size:14.5px}
 .msg.err{color:var(--west)}
 .note{font-size:13px;margin-top:26px;border-top:1px solid var(--line);padding-top:14px}
+.langs{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;margin:0 0 22px}
+.langs button{margin:0;width:auto;min-height:36px;min-width:44px;padding:0 12px;background:none;color:var(--on);font:600 13.5px "IBM Plex Mono",ui-monospace,monospace}
+.langs button[aria-pressed="true"]{background:var(--seam);color:#0f1830}
 @media(max-width:760px){body{grid-template-columns:1fr;grid-template-rows:180px auto}.pic::after{background:linear-gradient(180deg,rgba(15,24,48,.1),rgba(15,24,48,1))}}
 </style>
 </head>
 <body>
 <div class="pic" aria-hidden="true"><img src="/img/phila-prospect.jpg" alt=""><img src="/img/buxoro-kalon.jpg" alt=""><i></i></div>
 <main><div class="card">
-  <p class="k">Franklin · Fitrat · qiyosiy tadqiqot</p>
-  <h1>Ikki uyğoniş, <em>ikki qit'a</em></h1>
+  <div class="langs" id="langs" role="group" aria-label="Til / Язык / Language"><button type="button" data-til="uz" lang="uz" aria-label="Özbekça">Öz</button><button type="button" data-til="ru" lang="ru" aria-label="Русский">Ру</button><button type="button" data-til="en" lang="en" aria-label="English">En</button></div>
+  <p class="k" data-t="k">Franklin · Fitrat · qiyosiy tadqiqot</p>
+  <h1 data-t="h1">Ikki uyğoniş, <em>ikki qit'a</em></h1>
 
   <form id="f1">
-    <p>Saytga kiriş uçun familiyangiz, ismingiz va sayt parolini yozing. Parolni sayt muallifidan oling.</p>
-    <label for="fam">Familiya</label>
+    <p data-t="intro">Saytga kiriş uçun familiyangiz, ismingiz va sayt parolini yozing. Parolni sayt muallifidan oling.</p>
+    <label for="fam" data-t="fam">Familiya</label>
     <input id="fam" autocomplete="family-name" required minlength="2" maxlength="60">
-    <label for="ism" style="margin-top:12px">Ism</label>
+    <label for="ism" style="margin-top:12px" data-t="ism">Ism</label>
     <input id="ism" autocomplete="given-name" required minlength="2" maxlength="60">
-    <label for="parol" style="margin-top:12px">Parol</label>
+    <label for="parol" style="margin-top:12px" data-t="parol">Parol</label>
     <input id="parol" type="password" autocomplete="current-password" required>
-    <button id="b1">Kiriş</button>
+    <button id="b1" data-t="b1">Kiriş</button>
   </form>
 
   <p class="msg" id="msg" aria-live="polite"></p>
-  <p class="note">Sayt dissertatsiya qoralamalarini öz içiga oladi, şuning uçun faqat parolni bilganlarga oçiq. Kirganingizdan söng brauzeringiz sizni 30 kun eslab qoladi.</p>
+  <p class="note" data-t="note">Sayt dissertatsiya qoralamalarini öz içiga oladi, şuning uçun faqat parolni bilganlarga oçiq. Kirganingizdan söng brauzeringiz sizni 30 kun eslab qoladi.</p>
 </div></main>
 <script>
+const T={
+ ru:{title:"Вход — Два пробуждения, два континента",k:"Франклин · Фитрат · сравнительное исследование",h1:"Два пробуждения, <em>два континента</em>",
+  intro:"Чтобы войти, введите фамилию, имя и пароль сайта. Пароль можно получить у автора сайта.",fam:"Фамилия",ism:"Имя",parol:"Пароль",b1:"Войти",
+  note:"Сайт содержит черновики диссертации, поэтому он открыт только тем, кто знает пароль. После входа браузер запомнит вас на 30 дней.",
+  chk:"Проверка…",hi:"Добро пожаловать!",e401:"Неверный пароль.",e400:"Введите фамилию и имя.",e503:"Вход ещё не настроен. Обратитесь к владельцу сайта.",err:"Произошла ошибка. Попробуйте ещё раз."},
+ en:{title:"Sign in — Two Awakenings, Two Continents",k:"Franklin · Fitrat · a comparative study",h1:"Two awakenings, <em>two continents</em>",
+  intro:"To enter the site, type your surname, first name and the site password. You can get the password from the site's author.",fam:"Surname",ism:"First name",parol:"Password",b1:"Sign in",
+  note:"The site contains dissertation drafts, so it is open only to those who know the password. After you sign in, your browser will remember you for 30 days.",
+  chk:"Checking…",hi:"Welcome!",e401:"Wrong password.",e400:"Please type your surname and first name.",e503:"Sign-in is not set up yet. Please contact the site owner.",err:"Something went wrong. Please try again."}
+};
+const L=(()=>{try{const q=new URLSearchParams(location.search).get('til');if(q==='uz'||T[q]){localStorage.setItem('til',q);return q}const v=localStorage.getItem('til');return T[v]?v:'uz'}catch(e){return 'uz'}})();
+const D=T[L]||null, tr=(k,uz)=>D&&D[k]||uz;
+document.documentElement.lang=L;
+if(D){document.title=D.title;document.querySelectorAll('[data-t]').forEach(el=>{if(D[el.dataset.t])el.innerHTML=D[el.dataset.t]})}
+document.querySelectorAll('#langs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.til===L)));
+document.getElementById('langs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.til===L)return;try{localStorage.setItem('til',b.dataset.til)}catch(_){}const u=new URL(location.href);u.searchParams.set('til',b.dataset.til);location.replace(u.href)});
 const $=s=>document.querySelector(s), msg=(t,err)=>{$('#msg').textContent=t||'';$('#msg').className='msg'+(err?' err':'')};
 async function post(url,data){
   const r=await fetch(url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(data),credentials:'same-origin'});
   let j={};try{j=await r.json()}catch(e){}
-  if(!r.ok)throw new Error(j.xato||'Xatolik yuz berdi. Qayta urinib köring.');
+  if(!r.ok)throw new Error(D?(D['e'+r.status]||D.err):(j.xato||'Xatolik yuz berdi. Qayta urinib köring.'));
   return j;
 }
 $('#f1').addEventListener('submit',async e=>{
-  e.preventDefault();$('#b1').disabled=true;msg('Tekşirilmoqda…');
-  try{await post('/api/kirish',{familiya:$('#fam').value,ism:$('#ism').value,parol:$('#parol').value});msg('Xuş kelibsiz!');location.replace('/');}
+  e.preventDefault();$('#b1').disabled=true;msg(tr('chk','Tekşirilmoqda…'));
+  try{await post('/api/kirish',{familiya:$('#fam').value,ism:$('#ism').value,parol:$('#parol').value});msg(tr('hi','Xuş kelibsiz!'));location.replace('/');}
   catch(err){msg(err.message,true);$('#b1').disabled=false}
 });
 </script>

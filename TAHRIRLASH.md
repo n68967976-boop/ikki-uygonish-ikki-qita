@@ -95,3 +95,17 @@ Vercel → Project → Settings → Environment Variables:
 - `AUTH_SECRET` — tegmang. Uni o'zgartirsangiz, hamma qaytadan kirishi kerak bo'ladi.
 
 Kim kirganini Vercel → **Logs** bo'limida "kirdi:" yozuvi bo'yicha ko'rish mumkin (familiya va ism bilan). Noto'g'ri parol urinishlari "notogri parol:" deb yoziladi.
+
+---
+
+## Saytning 3 tili (özbekça, ruscha, inglizça)
+
+Yuqori menyudagi **Öz / Ру / En** tugmasi butun saytni almaştiradi, tanlov brauzerda eslab qolinadi. Havolaga `?til=ru` yoki `?til=en` qöşib ham yuboriş mumkin.
+
+| Fayl | Ichida nima bor |
+|---|---|
+| `content.js` | Özbekça asl matn |
+| `lang/ru.js` | Ruscha tarjima |
+| `lang/en.js` | Inglizça tarjima |
+
+Tarjima fayllari `content.js` bilan bir xil tartibda tuzilgan. `content.js` da matnni özgartirsangiz, şu matnning ruscha va inglizça tarjimasini ham yangilang, aks holda u tilda eski tarjima turadi. Bob qoralamasining töliq matni va videolar faqat özbekça.
